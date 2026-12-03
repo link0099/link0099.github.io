@@ -1,237 +1,82 @@
-<!DOCTYPE html>
-<html lang="zh-CN" dir="auto">
-
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
-	<meta name="generator" content="Hugo 0.115.3"><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="index, follow">
-<title>Tidex · Link&#39;Log</title>
-
-<meta name="description" content="一款 A 股盘后复盘工具。从大盘涨跌、短线情绪看到题材轮动和连板梯队，再把当天的判断写进隔日交易计划。">
-<meta name="author" content="">
-<link rel="canonical" href="https://link0099.github.io/projects/tidex/">
-<link href="../../assets/css/stylesheet.e8deea396b17de4c056534bd189e217afea8a0865bb611d4ac12ca979be6f760.css" integrity="sha256-6N7qOWsX3kwFZTS9GJ4hev6ooIZbthHUrBLKl5vm92A=" rel="preload stylesheet" as="style">
-<link rel="icon" href="../../favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-
-<meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="../../index.xml">
-<link rel="alternate" type="application/json" href="../../index.json">
-<noscript>
-    <style>
-        #theme-toggle,
-        .top-link {
-            display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
-        }
-
-    </style>
-</noscript>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7BWMPKQSSV"></script>
-<script>
-var doNotTrack = false;
-if (!doNotTrack) {
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
-	gtag('config', 'G-7BWMPKQSSV', { 'anonymize_ip': false });
-}
-</script>
-<meta property="og:title" content="Tidex · Link&#39;Log" />
-<meta property="og:description" content="一款 A 股盘后复盘工具。从大盘涨跌、短线情绪看到题材轮动和连板梯队，再把当天的判断写进隔日交易计划。" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://link0099.github.io/projects/tidex/" />
-
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Tidex · Link&#39;Log"/>
-<meta name="twitter:description" content="一款 A 股盘后复盘工具。从大盘涨跌、短线情绪看到题材轮动和连板梯队，再把当天的判断写进隔日交易计划。"/>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Link'Log",
-  "url": "https://link0099.github.io/",
-  "description": "",
-  "thumbnailUrl": "https://link0099.github.io/favicon.ico",
-  "sameAs": [
-      "https://weibo.com/u/2712974332", "https://www.douban.com/people/link1/?_i=7316222Bnfxc71", "https://www.instagram.com/linkxyc/", "https://www.strava.com/athletes/106109825", "https://twitter.com/linkxyc", "https://open.spotify.com/user/31c5yrtyjnhvuksejmtm6l4cvofq?si=055d93827af24cb5", "https://steamcommunity.com/profiles/76561198098022065/", "/index.xml"
-  ]
-}
-</script>
-<link rel="stylesheet" href="../../assets/portfolio/style.css"><script defer src="../../assets/portfolio/gallery.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-enter");setTimeout(()=>document.documentElement.classList.add("m-enter-done"),1500)}</script>
+  <title>Tidex | A 股盘后复盘工作台</title>
+  <meta name="description" content="Tidex 把大盘情绪、题材轮动、连板梯队和复盘计划放在同一个 A 股盘后工作台。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#111d23">
+  <meta property="og:title" content="Tidex | A 股盘后复盘工作台">
+  <meta property="og:description" content="从大盘、题材和个股看清今天，再写下明天的计划。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://link0099.github.io/projects/tidex/">
+  <meta property="og:image" content="https://link0099.github.io/assets/portfolio/tidex.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://link0099.github.io/projects/tidex/">
+  <link rel="icon" href="../../assets/portfolio/tidex.png">
+  <link rel="stylesheet" href="../../assets/showcase/showcase.css">
+  <link rel="stylesheet" href="../../assets/showcase/motion.css">
+  <script type="module" src="../../assets/showcase/motion.js"></script>
+  <script type="module" src="../../assets/showcase/moments/moments.js"></script>
+  <script src="../../assets/showcase/showcase.js" defer></script>
 </head>
-
-<body class="list" id="top">
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
-    }
-
-</script>
-
-<header class="header">
-    <nav class="nav">
-        <div class="logo">
-            <a href="../../index.html" accesskey="h" title="Link&#39;Log (Alt + H)">Link&#39;Log</a>
-            <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <ul id="menu">
-<li><a href="../../index.html" aria-current="location"><span class="active">关于我</span></a></li>
-<li><a href="../../blog/index.html"><span>博客（已停更）</span></a></li>
-</ul>
-    </nav>
-</header>
-<main class="main">
-    <header class="page-header"><h1>Tidex</h1></header>
-    <div class="project-detail">
-      <section class="project-gallery" aria-label="Tidex图集">
-        <div class="visual"><figure class="stage tide" aria-label="Tidex 品牌图"><img src="../../assets/portfolio/tidex.png" alt="Tidex 应用图标"><strong>Tidex</strong></figure>
-<figure class="stage diagram " aria-label="复盘里的三类信息" hidden><div class="flow"><strong>复盘里的三类信息</strong><span>行情数据</span><span>主观判断</span><span>个人记录</span></div></figure></div>
-        <div class="gallery-controls">
-          <button type="button" data-step="-1" aria-label="上一张图片">‹</button>
-          <span aria-live="polite" class="gallery-caption">1 / 2 · Tidex 品牌图</span>
-          <button type="button" data-step="1" aria-label="下一张图片">›</button>
-        </div>
-      </section>
-      <div class="project-copy">
-        <h2>项目介绍</h2>
-        <p>收盘后，哪些题材还在走强？昨天的连板股今天走到了几板？Tidex 把大盘、题材和个股放在同一套复盘流程里。看完行情，可以把自己的判断和隔日计划写在当天的笔记里，第二天再回来核对。</p>
-        <h2>主要功能</h2>
-        <ul>
-          <li><strong>大盘行情与短线情绪</strong>　从全市场涨跌分布看大盘，再结合涨停、跌停和炸板家数，观察短线交易的活跃程度。</li>
-          <li><strong>题材个股与轮动</strong>　查看一个题材里有哪些个股，再按交易日对照领涨题材，观察热点是延续还是切换。</li>
-          <li><strong>连板梯队与趋势</strong>　按连板高度查看当天的个股，回看近期哪些股票继续晋级、何时断板、是否出现反包。</li>
-          <li><strong>复盘笔记与隔日计划</strong>　按交易日分别写下当天的观察和次日计划，之后按日期回看当时的判断。</li>
-        </ul>
-      </div>
+<body class="tide-site">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="logotype tide-logo" href="index.html"><img src="../../assets/portfolio/tidex.png" alt="" width="32" height="32">Tidex</a>
+      <nav class="site-nav" aria-label="网站导航"><a href="#walkthrough">功能预览</a><a href="#workflow">复盘流程</a><a class="nav-return" href="../../index.html#work">回作品集</a></nav>
     </div>
-</main>
-    
-<footer class="footer">
-    <span>&copy; 2023 <a href="../../index.html">Link&#39;Log</a></span>
-    <span>
-        Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
-</footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
-    </svg>
-</a>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero tide-hero" aria-labelledby="tide-title" data-enter>
+      <div class="wrap tide-hero-inner">
+        <p class="kicker hero__eyebrow"><span class="kicker-line"></span> TIDEX / DESKTOP</p>
+        <h1 id="tide-title" data-enter-whole>A 股盘后<span>复盘工作台</span></h1>
+        <p class="lede hero__sub">看大盘、追题材、对照连板，最后把当天的判断写进下一交易日的计划。</p>
+        <div class="actions hero__actions"><a class="btn btn--primary" href="#walkthrough">查看功能预览</a></div>
+        <div class="tide-stage" data-enter-media>
+          <div class="stage-strip"><span class="stage-label"><i aria-hidden="true"></i>Tidex 工作台</span><span>界面示意 · 演示数据</span></div>
+          <img class="app-frame tide-window" src="../../assets/showcase/tidex-market.svg" alt="大盘复盘界面示意，左侧为功能导航，右侧展示涨跌分布和短线统计" width="1360" height="850" fetchpriority="high">
+        </div>
+      </div>
+    </section>
 
-<script>
-    let menu = document.getElementById('menu')
-    if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
-    }
+    <section class="showcase-section walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="kicker"><span class="kicker-line"></span> PRODUCT TOUR</p><h2 id="walkthrough-title">从行情看到计划</h2></div><p>切换模块，看看每一步要回答的问题。下方使用演示数据。</p></div>
+        <nav class="tour-tabs" aria-label="功能模块" data-tabs>
+          <a href="#t-market" id="tab-market">大盘行情</a>
+          <a href="#t-emotion" id="tab-emotion">短线情绪</a>
+          <a href="#t-rotation" id="tab-rotation">题材轮动</a>
+          <a href="#t-ladder" id="tab-ladder">连板梯队</a>
+          <a href="#t-notes" id="tab-notes">复盘笔记</a>
+        </nav>
+        <div class="tour-panels" data-panels>
+          <article class="tour-panel" id="t-market"><div class="tour-visual"><img src="../../assets/showcase/tidex-market.svg" alt="大盘行情界面示意，包含涨跌分布、市场成交额和涨跌停统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><p class="kicker">MARKET OVERVIEW</p><h3>上涨是普遍的，还是集中在少数股票？</h3><p>先对照全市场涨跌分布和主要指数，再看沪深京成交额与前一交易日的变化。指数和多数个股有时会走出不同方向。</p><ul><li>主要指数与全市场涨跌分布</li><li>沪深京成交额对照</li></ul></div></article>
+          <article class="tour-panel" id="t-emotion"><div class="tour-visual"><img src="../../assets/showcase/tidex-emotion.svg" alt="短线情绪界面示意，显示涨停、跌停、炸板和晋级统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><p class="kicker">SHORT-TERM SENTIMENT</p><h3>今天短线更活跃，还是更容易亏钱？</h3><p>把涨停、跌停和炸板放在一起看，再对照近期晋级和赚钱效应。竞价与收盘分开看，不把开盘时的强度当成全天结果。</p><ul><li>竞价与收盘强弱对照</li><li>涨停、跌停、炸板与晋级率</li></ul></div></article>
+          <article class="tour-panel" id="t-rotation"><div class="tour-visual"><img src="../../assets/showcase/tidex-rotation.svg" alt="题材轮动界面示意，按交易日对照各题材表现" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><p class="kicker">THEME ROTATION</p><h3>昨天的热点延续了吗？</h3><p>把多个交易日的题材并排看，分辨一个热点刚启动、正加强，还是已经分歧。找到题材后，再往下看哪些个股在领涨。</p><ul><li>题材表现的跨日对照</li><li>题材个股与影响题材标注</li></ul></div></article>
+          <article class="tour-panel" id="t-ladder"><div class="tour-visual"><img src="../../assets/showcase/tidex-ladder.svg" alt="连板梯队界面示意，按连板高度排列个股，并标出晋级和断板" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><p class="kicker">LIMIT-UP LADDER</p><h3>谁在晋级，谁已经断板？</h3><p>先按连板高度看当天个股，再回查近几天的走势，分辨持续晋级、断板与反包。结合题材和个股定位，理解它为什么值得跟踪。</p><ul><li>连板高度与梯队分布</li><li>晋级、断板、反包的历史轨迹</li></ul></div></article>
+          <article class="tour-panel" id="t-notes"><div class="tour-visual"><img src="../../assets/showcase/tidex-notes.svg" alt="复盘笔记界面示意，包含今日复盘、下一交易日计划和需要核对的条件" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><p class="kicker">REVIEW NOTES</p><h3>明天回看时，能验证今天的哪条判断？</h3><p>把今天的观察和下一交易日的计划分开写，明确还要看什么、什么情况下改变判断。等行情走出来，再回到原来的日期核对。</p><ul><li>按交易日整理复盘和隔日计划</li><li>按自己的方法记录和维护交易模式</li></ul></div></article>
+        </div>
+      </div>
+    </section>
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
-                    behavior: "smooth"
-                });
-            } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
-            }
-            if (id === "top") {
-                history.replaceState(null, null, " ");
-            } else {
-                history.pushState(null, null, `#${id}`);
-            }
-        });
-    });
-
-</script>
-<script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
-        }
-    };
-
-</script>
-<script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            document.body.classList.add('dark');
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
-</script>
+    <section class="showcase-section workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="kicker"><span class="kicker-line"></span> AFTER THE CLOSE</p><h2 id="workflow-title">一轮盘后复盘</h2></div><p>同一个交易日，分开保存市场发生的事、自己的判断，以及准备验证的计划。</p></div>
+        <ol class="workflow-list">
+          <li><span class="flow-index" aria-hidden="true">01</span><h3>先核对行情</h3><p>看涨跌分布、成交额和短线情绪，知道今天的市场是什么状态。</p></li>
+          <li><span class="flow-index" aria-hidden="true">02</span><h3>再记下判断</h3><p>把热点经过和关键个股放回时间线，写下你对延续或切换的解释。</p></li>
+          <li><span class="flow-index" aria-hidden="true">03</span><h3>最后写计划</h3><p>给下一交易日留下一份能检验的观察清单，第二天再回头核对。</p></li>
+        </ol>
+        <div class="workflow-close" data-moment="word-highlight"><p class="mo-wh__text">下一次复盘，<br><strong>从上一次的判断继续。</strong></p><a class="btn btn--secondary" href="../../index.html#work">返回 Link 的作品集</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-shell"><a class="logotype tide-logo" href="index.html"><img src="../../assets/portfolio/tidex.png" alt="" width="28" height="28">Tidex</a><nav aria-label="页脚导航"><a href="../../index.html">Link 的作品集</a><a href="../../blog/index.html">博客归档</a></nav></div></footer>
 </body>
-
 </html>
