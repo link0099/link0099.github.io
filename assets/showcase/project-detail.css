@@ -5,6 +5,21 @@
 }
 .detail-page { padding-block-end: var(--space-12); }
 .detail-intro { margin-block-end: var(--space-6); }
+.detail-return {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  margin-block-end: var(--space-3);
+  padding-inline: var(--space-3);
+  border-radius: .35rem;
+  background: var(--hover);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.detail-return:hover { background: #e1e5dd; color: var(--focus); }
 .detail-intro h1 {
   font-size: clamp(1.625rem, 2.15vw, 1.875rem);
   line-height: 1.25;
