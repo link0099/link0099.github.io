@@ -1,25 +1,8 @@
 /* Project details share the homepage's reading layout and typography. */
-.site-top.detail-top, .reading-wrap.detail-page {
+.reading-wrap.detail-page {
   width: min(68rem, calc(100% - 2 * var(--gutter)));
   margin-inline: max(var(--gutter), calc((100% - var(--page-width)) / 2)) auto;
 }
-.site-top.detail-top {
-  grid-template-columns: minmax(0, 1fr) auto;
-  padding-block-start: var(--space-4);
-  margin-block-end: var(--space-5);
-}
-.detail-top .site-name { color: var(--muted); font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
-.detail-top nav { grid-row: auto; }
-.detail-top nav .detail-back {
-  padding-inline: var(--space-3);
-  border-radius: .35rem;
-  background: var(--hover);
-  color: var(--ink);
-  font-size: .875rem;
-  font-weight: 550;
-  text-decoration: none;
-}
-.detail-top nav .detail-back:hover { color: var(--focus); background: #e1e5dd; }
 .detail-page { padding-block-end: var(--space-12); }
 .detail-intro { margin-block-end: var(--space-6); }
 .detail-intro h1 {
@@ -50,7 +33,12 @@
 .detail-split { display: grid; align-items: start; gap: var(--space-6); }
 .detail-split > * { min-inline-size: 0; }
 .detail-overview h2, .project-gallery h2 { margin-block-end: var(--space-3); }
-.detail-overview ul { max-inline-size: 26rem; }
+.detail-page .detail-overview ul {
+  max-inline-size: 26rem;
+  list-style: none;
+  padding-inline-start: 0;
+}
+.detail-page .detail-overview li + li { margin-block-start: var(--space-4); }
 .detail-overview li > b { display: block; color: var(--ink); font-weight: 660; }
 
 .project-gallery .visual {
@@ -59,6 +47,11 @@
   border-radius: var(--space-2);
   background: var(--hover);
 }
+.project-gallery .visual-art {
+  aspect-ratio: 960 / 671;
+  background: transparent;
+}
+.project-gallery .visual-art img { border-radius: var(--space-2); }
 .project-gallery figure {
   display: grid;
   place-items: center;
@@ -187,7 +180,7 @@
 
 @media (min-width: 54rem) {
   .detail-page h2 { font-size: 1.25rem; }
-  .detail-split { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-8); }
+  .detail-split { grid-template-columns: minmax(0, min(61%, 36rem)) minmax(0, 1fr); gap: var(--space-8); }
   .detail-walkthrough .detail-split { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
   .workflow-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
