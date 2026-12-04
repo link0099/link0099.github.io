@@ -46,7 +46,7 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
   padding-block-start: var(--space-4);
   margin-block-end: var(--space-8);
 }
-.site-name { justify-self: start; font-size: clamp(1.5rem, 2.25vw, 2.125rem); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
+.site-name { color: var(--ink); justify-self: start; font-size: clamp(1.5rem, 2.25vw, 2.125rem); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
 .site-top a { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: none; white-space: nowrap; }
 .site-top nav { display: flex; align-items: center; gap: clamp(var(--space-2), 1.7vw, var(--space-6)); font-size: .9375rem; color: var(--muted); }
 .site-top nav a:is([aria-current="page"], [aria-current="location"]) { color: var(--ink); font-weight: 650; }
