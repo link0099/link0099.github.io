@@ -1,72 +1,63 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="solid">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tidex | A 股盘后复盘工作台</title>
+  <title>Tidex | Link</title>
   <meta name="description" content="Tidex 把大盘情绪、题材轮动、连板梯队和复盘计划放在同一个 A 股盘后工作台。">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <meta name="theme-color" content="#111a2b">
-  <meta property="og:title" content="Tidex | A 股盘后复盘工作台">
-  <meta property="og:description" content="从大盘、题材和个股看清今天，再写下明天的计划。">
+  <meta name="theme-color" content="#fafaf9">
+  <meta property="og:title" content="Tidex | Link">
+  <meta property="og:description" content="Tidex 把大盘情绪、题材轮动、连板梯队和复盘计划放在同一个 A 股盘后工作台。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://link0099.github.io/projects/tidex/">
   <meta property="og:image" content="https://link0099.github.io/assets/portfolio/tidex.png">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://link0099.github.io/projects/tidex/">
   <link rel="icon" href="../../assets/portfolio/tidex.png">
-  <link rel="stylesheet" href="../../assets/showcase/showcase.css?v=studio-1">
+  <link rel="stylesheet" href="../../assets/showcase/portfolio-reading.css?v=grid-3">
+  <link rel="stylesheet" href="../../assets/showcase/project-detail.css?v=detail-1">
   <script src="../../assets/showcase/showcase.js" defer></script>
 </head>
-<body class="tide-site">
+<body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="site-header">
-    <div class="wrap nav-shell">
-      <a class="logotype tide-logo" href="index.html"><img src="../../assets/portfolio/tidex.png" alt="" width="32" height="32">Tidex</a>
-      <nav class="site-nav" aria-label="网站导航"><a href="#walkthrough">功能预览</a><a href="#workflow">复盘流程</a><a class="nav-return" href="../../index.html#work">回作品集</a></nav>
-    </div>
+  <header class="reading-wrap site-top detail-top">
+    <p class="site-name">Link</p>
+    <nav aria-label="网站导航"><a class="detail-back" href="../../index.html#work">返回项目</a></nav>
   </header>
-  <main id="main" tabindex="-1">
-    <section class="hero tide-hero" aria-labelledby="tide-title">
-      <div class="wrap tide-intro">
-        <h1 id="tide-title">A 股盘后复盘工作台</h1>
-        <p>看大盘、追题材、对照连板，把当天的判断写进下一交易日的计划。</p>
+
+  <main class="reading-wrap detail-page" id="main" tabindex="-1">
+    <header class="detail-intro">
+      <h1 class="project-title"><span>Tidex</span> <span class="project-tag">Mac</span> <span class="project-tag">Windows</span></h1>
+      <p>A 股盘后复盘工作台。看大盘、追题材、对照连板，把当天的判断写进下一交易日的计划。</p>
+    </header>
+
+    <section class="detail-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">功能预览</h2>
+      <p class="detail-note">界面示意，使用演示数据。</p>
+      <nav class="tour-tabs" aria-label="功能模块" data-tabs>
+        <a href="#t-market" id="tab-market">大盘行情</a>
+        <a href="#t-emotion" id="tab-emotion">短线情绪</a>
+        <a href="#t-rotation" id="tab-rotation">题材轮动</a>
+        <a href="#t-ladder" id="tab-ladder">连板梯队</a>
+        <a href="#t-notes" id="tab-notes">复盘笔记</a>
+      </nav>
+      <div class="tour-panels" data-panels>
+        <article class="tour-panel detail-split" id="t-market"><div class="tour-visual"><img src="../../assets/showcase/tidex-market.svg" alt="大盘行情界面示意，包含涨跌分布、市场成交额和涨跌停统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>上涨是普遍的，还是集中在少数股票？</h3><p>先对照全市场涨跌分布和主要指数，再看沪深京成交额与前一交易日的变化。指数和多数个股有时会走出不同方向。</p><ul><li>主要指数与全市场涨跌分布</li><li>沪深京成交额对照</li></ul></div></article>
+        <article class="tour-panel detail-split" id="t-emotion"><div class="tour-visual"><img src="../../assets/showcase/tidex-emotion.svg" alt="短线情绪界面示意，显示涨停、跌停、炸板和晋级统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>今天短线更活跃，还是更容易亏钱？</h3><p>把涨停、跌停和炸板放在一起看，再对照近期晋级和赚钱效应。竞价与收盘分开看，不把开盘时的强度当成全天结果。</p><ul><li>竞价与收盘强弱对照</li><li>涨停、跌停、炸板与晋级率</li></ul></div></article>
+        <article class="tour-panel detail-split" id="t-rotation"><div class="tour-visual"><img src="../../assets/showcase/tidex-rotation.svg" alt="题材轮动界面示意，按交易日对照各题材表现" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>昨天的热点延续了吗？</h3><p>把多个交易日的题材并排看，分辨一个热点刚启动、正加强，还是已经分歧。找到题材后，再往下看哪些个股在领涨。</p><ul><li>题材表现的跨日对照</li><li>题材个股与影响题材标注</li></ul></div></article>
+        <article class="tour-panel detail-split" id="t-ladder"><div class="tour-visual"><img src="../../assets/showcase/tidex-ladder.svg" alt="连板梯队界面示意，按连板高度排列个股，并标出晋级和断板" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>谁在晋级，谁已经断板？</h3><p>先按连板高度看当天个股，再回查近几天的走势，分辨持续晋级、断板与反包。结合题材和个股定位，理解它为什么值得跟踪。</p><ul><li>连板高度与梯队分布</li><li>晋级、断板、反包的历史轨迹</li></ul></div></article>
+        <article class="tour-panel detail-split" id="t-notes"><div class="tour-visual"><img src="../../assets/showcase/tidex-notes.svg" alt="复盘笔记界面示意，包含今日复盘、下一交易日计划和需要核对的条件" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>明天回看时，能验证今天的哪条判断？</h3><p>把今天的观察和下一交易日的计划分开写，明确还要看什么、什么情况下改变判断。等行情走出来，再回到原来的日期核对。</p><ul><li>按交易日整理复盘和隔日计划</li><li>按自己的方法记录和维护交易模式</li></ul></div></article>
       </div>
     </section>
 
-    <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
-      <div class="wrap section-inner">
-        <h2 id="walkthrough-title">功能预览</h2>
-        <p class="demo-note">界面示意，使用演示数据。</p>
-        <nav class="tour-tabs" aria-label="功能模块" data-tabs>
-          <a href="#t-market" id="tab-market">大盘行情</a>
-          <a href="#t-emotion" id="tab-emotion">短线情绪</a>
-          <a href="#t-rotation" id="tab-rotation">题材轮动</a>
-          <a href="#t-ladder" id="tab-ladder">连板梯队</a>
-          <a href="#t-notes" id="tab-notes">复盘笔记</a>
-        </nav>
-        <div class="tour-panels" data-panels>
-          <article class="tour-panel" id="t-market"><div class="tour-visual"><img src="../../assets/showcase/tidex-market.svg" alt="大盘行情界面示意，包含涨跌分布、市场成交额和涨跌停统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>上涨是普遍的，还是集中在少数股票？</h3><p>先对照全市场涨跌分布和主要指数，再看沪深京成交额与前一交易日的变化。指数和多数个股有时会走出不同方向。</p><ul><li>主要指数与全市场涨跌分布</li><li>沪深京成交额对照</li></ul></div></article>
-          <article class="tour-panel" id="t-emotion"><div class="tour-visual"><img src="../../assets/showcase/tidex-emotion.svg" alt="短线情绪界面示意，显示涨停、跌停、炸板和晋级统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>今天短线更活跃，还是更容易亏钱？</h3><p>把涨停、跌停和炸板放在一起看，再对照近期晋级和赚钱效应。竞价与收盘分开看，不把开盘时的强度当成全天结果。</p><ul><li>竞价与收盘强弱对照</li><li>涨停、跌停、炸板与晋级率</li></ul></div></article>
-          <article class="tour-panel" id="t-rotation"><div class="tour-visual"><img src="../../assets/showcase/tidex-rotation.svg" alt="题材轮动界面示意，按交易日对照各题材表现" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>昨天的热点延续了吗？</h3><p>把多个交易日的题材并排看，分辨一个热点刚启动、正加强，还是已经分歧。找到题材后，再往下看哪些个股在领涨。</p><ul><li>题材表现的跨日对照</li><li>题材个股与影响题材标注</li></ul></div></article>
-          <article class="tour-panel" id="t-ladder"><div class="tour-visual"><img src="../../assets/showcase/tidex-ladder.svg" alt="连板梯队界面示意，按连板高度排列个股，并标出晋级和断板" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>谁在晋级，谁已经断板？</h3><p>先按连板高度看当天个股，再回查近几天的走势，分辨持续晋级、断板与反包。结合题材和个股定位，理解它为什么值得跟踪。</p><ul><li>连板高度与梯队分布</li><li>晋级、断板、反包的历史轨迹</li></ul></div></article>
-          <article class="tour-panel" id="t-notes"><div class="tour-visual"><img src="../../assets/showcase/tidex-notes.svg" alt="复盘笔记界面示意，包含今日复盘、下一交易日计划和需要核对的条件" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>明天回看时，能验证今天的哪条判断？</h3><p>把今天的观察和下一交易日的计划分开写，明确还要看什么、什么情况下改变判断。等行情走出来，再回到原来的日期核对。</p><ul><li>按交易日整理复盘和隔日计划</li><li>按自己的方法记录和维护交易模式</li></ul></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
-      <div class="wrap section-inner">
-        <h2 id="workflow-title">一轮盘后复盘</h2>
-        <ol class="workflow-list">
-          <li><span class="flow-index" aria-hidden="true">01</span><h3>先核对行情</h3><p>看涨跌分布、成交额和短线情绪，知道今天的市场是什么状态。</p></li>
-          <li><span class="flow-index" aria-hidden="true">02</span><h3>再记下判断</h3><p>把热点经过和关键个股放回时间线，写下你对延续或切换的解释。</p></li>
-          <li><span class="flow-index" aria-hidden="true">03</span><h3>最后写计划</h3><p>给下一交易日留下一份能检验的观察清单，第二天再回头核对。</p></li>
-        </ol>
-      </div>
+    <section class="detail-workflow" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">一轮盘后复盘</h2>
+      <ol class="workflow-list">
+        <li><h3>先核对行情</h3><p>看涨跌分布、成交额和短线情绪，知道今天的市场是什么状态。</p></li>
+        <li><h3>再记下判断</h3><p>把热点经过和关键个股放回时间线，写下你对延续或切换的解释。</p></li>
+        <li><h3>最后写计划</h3><p>给下一交易日留下一份能检验的观察清单，第二天再回头核对。</p></li>
+      </ol>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-shell"><a class="logotype tide-logo" href="index.html"><img src="../../assets/portfolio/tidex.png" alt="" width="28" height="28">Tidex</a><nav aria-label="页脚导航"><a href="../../index.html">Link 的作品集</a><a href="../../blog/index.html">博客归档</a></nav></div></footer>
 </body>
 </html>
