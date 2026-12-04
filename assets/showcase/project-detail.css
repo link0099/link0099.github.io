@@ -1,12 +1,29 @@
 /* Project details share the homepage's reading layout and typography. */
-.site-top.detail-top { grid-template-columns: minmax(0, 1fr) auto; }
+.site-top.detail-top, .reading-wrap.detail-page {
+  width: min(68rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: max(var(--gutter), calc((100% - var(--page-width)) / 2)) auto;
+}
+.site-top.detail-top {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block-start: var(--space-4);
+  margin-block-end: var(--space-5);
+}
+.detail-top .site-name { color: var(--muted); font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
 .detail-top nav { grid-row: auto; }
-.detail-top nav .detail-back { text-decoration: underline; }
+.detail-top nav .detail-back {
+  padding-inline: var(--space-3);
+  border-radius: .35rem;
+  background: var(--hover);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+.detail-top nav .detail-back:hover { color: var(--focus); background: #e1e5dd; }
 .detail-page { padding-block-end: var(--space-12); }
-.detail-page > * { max-inline-size: 74rem; }
-.detail-intro { margin-block-end: var(--space-8); }
+.detail-intro { margin-block-end: var(--space-6); }
 .detail-intro h1 {
-  font-size: clamp(1.75rem, 2.9vw, 2.25rem);
+  font-size: clamp(1.625rem, 2.15vw, 1.875rem);
   line-height: 1.25;
   letter-spacing: -.025em;
   font-weight: 700;
@@ -15,17 +32,17 @@
 .detail-intro .project-tag { letter-spacing: normal; }
 .detail-intro p {
   margin-block-start: var(--space-2);
-  max-inline-size: 40rem;
-  line-height: 1.7;
+  max-inline-size: 39rem;
+  line-height: 1.625;
   text-wrap: pretty;
 }
 .detail-page h2 {
-  font-size: 1.375rem;
-  line-height: 1.4;
-  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 660;
   letter-spacing: -.015em;
 }
-.detail-page h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 660; }
+.detail-page h3 { font-size: 1rem; line-height: 1.5; font-weight: 650; }
 .detail-page section[id], .tour-panel { scroll-margin-block-start: var(--space-5); }
 .detail-page ul { margin: 0; padding-inline-start: 1.15rem; color: var(--prose); }
 .detail-page ul li + li { margin-block-start: var(--space-2); }
@@ -132,14 +149,15 @@
 .diagram .mapview::before { inset-block-start: 25%; inset-inline-start: 16%; }
 .diagram .mapview::after { inset-inline-end: 15%; inset-block-end: 22%; }
 
-.detail-walkthrough h2, .detail-workflow h2 { margin-block-end: var(--space-2); }
-.detail-note { color: var(--muted); font-size: .875rem; }
+.detail-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.detail-workflow h2 { margin-block-end: var(--space-2); }
+.detail-note { color: var(--muted); font-size: .8125rem; }
 .tour-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-2);
-  margin-block: var(--space-2) var(--space-4);
-  font-size: .9375rem;
+  margin-block: var(--space-2) var(--space-3);
+  font-size: .875rem;
 }
 .tour-tabs a {
   display: inline-flex;
@@ -157,7 +175,7 @@
 .tour-panel + .tour-panel:not([role="tabpanel"]) { margin-block-start: var(--space-6); }
 .tour-visual img { display: block; width: 100%; height: auto; border-radius: var(--space-2); }
 .tour-copy p { margin-block: var(--space-1) var(--space-3); max-inline-size: 24rem; }
-.detail-workflow { margin-block-start: var(--space-10); }
+.detail-workflow { margin-block-start: var(--space-8); }
 .workflow-list {
   display: grid;
   gap: var(--space-3);
@@ -168,9 +186,8 @@
 .workflow-list p { margin-block-start: var(--space-1); max-inline-size: 26rem; }
 
 @media (min-width: 54rem) {
-  .detail-intro { margin-block-end: var(--space-10); }
-  .detail-page h2 { font-size: 1.5rem; }
-  .detail-split { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(var(--space-8), 4vw, 4rem); }
+  .detail-page h2 { font-size: 1.25rem; }
+  .detail-split { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-8); }
   .detail-walkthrough .detail-split { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
   .workflow-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));

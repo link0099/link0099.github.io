@@ -19,7 +19,8 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --copy-width: 27rem;
-  --preview-width: clamp(4.5rem, 21vw, 7.5rem);
+  --preview-width: clamp(4.5rem, 20vw, 7rem);
+  --project-row-size: 6.25rem;
   --face: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
@@ -56,14 +57,19 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 .portfolio-layout { display: grid; row-gap: var(--space-8); padding-block-end: var(--space-12); }
 .project-section { display: grid; align-content: start; min-inline-size: 0; row-gap: var(--space-4); }
 .group-title { font-size: 1.5rem; line-height: 1.35; font-weight: 720; letter-spacing: -.025em; }
-.project-list, .career-list { display: grid; align-content: start; row-gap: var(--space-5); }
+.project-list, .career-list {
+  display: grid;
+  grid-auto-rows: minmax(var(--project-row-size), 1fr);
+  align-content: start;
+  row-gap: var(--space-2);
+}
 
 .project-row { min-inline-size: 0; overflow-wrap: anywhere; }
 .project-row.has-preview { display: grid; grid-template-columns: minmax(0, 1fr) var(--preview-width); align-items: start; gap: var(--space-3); }
 .project-row h3 { font-size: 1.125rem; line-height: 1.45; font-weight: 660; }
 .project-row p { margin-block-start: var(--space-1); max-inline-size: var(--copy-width); text-wrap: pretty; }
-.project-row .project-links { margin-block-start: 0; color: var(--muted); font-size: .875rem; }
-.project-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.project-heading-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.project-source { color: var(--muted); font-size: .875rem; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: .2em; white-space: nowrap; }
 .project-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
 .project-tag {
   padding: .15rem .45rem;
@@ -76,17 +82,22 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
   white-space: nowrap;
 }
 
-.project-row-link { display: block; position: relative; isolation: isolate; min-block-size: 2.75rem; text-decoration: none; border-radius: var(--space-2); }
-.project-row-link::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)); border-radius: inherit; pointer-events: none; background: var(--hover); opacity: 0; transition: opacity 150ms ease-out; }
+.project-row-link { display: block; position: relative; isolation: isolate; min-block-size: var(--project-row-size); block-size: 100%; padding-block: var(--space-2); text-decoration: none; border-radius: var(--space-2); }
+.project-row-link::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--space-2)); border-radius: inherit; pointer-events: none; background: var(--hover); opacity: 0; transition: opacity 150ms ease-out; }
 @media (hover: hover) { .project-row-link:hover::before { opacity: 1; } }
 .project-row-link:focus-visible::before { opacity: 1; }
 .project-row-link:hover { color: inherit; }
 .linked-title { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.project-row-link:hover .linked-title { color: var(--focus); text-decoration-color: currentColor; }
+.project-row-link:hover :is(.linked-title, .project-source) { color: var(--focus); text-decoration-color: currentColor; }
+.project-row-link:is(:hover, :focus-visible) .project-tag { background: #e1e5dd; }
 
 .preview { display: block; inline-size: 100%; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--space-2); background: var(--hover); }
 .preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .game-preview img { object-fit: cover; }
+
+@media (max-width: 32rem) {
+  :root { --project-row-size: 7.5rem; }
+}
 
 @media (max-width: 24rem) {
   .site-top { grid-template-columns: minmax(0, 1fr); }
@@ -94,37 +105,26 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 }
 
 @media (min-width: 54rem) {
-  :root { --preview-width: clamp(7.5rem, 10vw, 9rem); }
+  :root { --preview-width: clamp(7rem, 9vw, 8.25rem); }
   .site-top { padding-block-start: var(--space-6); margin-block-end: var(--space-8); }
   .portfolio-layout {
-    grid-template-columns: minmax(0, min(54%, 37rem)) minmax(0, 1fr);
-    gap: var(--space-4) clamp(var(--space-10), 5.75vw, 6rem);
+    grid-template-columns: minmax(0, min(55%, 33rem)) minmax(0, 1fr);
+    gap: var(--space-2) clamp(var(--space-8), 5vw, 4.5rem);
     align-items: start;
   }
   .project-section { row-gap: var(--space-4); }
   .group-title { font-size: 1.75rem; }
   .group-title { margin-block-end: var(--space-2); }
   .project-row h3 { font-size: 1.1875rem; }
-  .project-row.has-preview, .project-row.has-source {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--preview-width);
-    align-items: start;
-    gap: var(--space-5);
-  }
-  .project-row.has-source .project-links { align-self: start; }
-  .project-row.has-source .project-links a { margin-block-start: -.4375rem; }
-  .career-list .project-row p { max-inline-size: 25rem; }
-
-  /* Keep the first three entries in rhythm even without subgrid support. */
-  .project-list > :nth-child(-n+3), .career-list > * {
-    min-block-size: calc(var(--preview-width) * .625);
-  }
+  .project-row.has-preview { gap: var(--space-4); }
+  .project-heading-line + p { max-inline-size: 32rem; }
+  .career-list .project-row-link { max-inline-size: 27rem; }
 }
 
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 54rem) {
     /* One heading track, then one track per personal project. */
-    .portfolio-layout { grid-template-rows: auto repeat(5, auto); align-items: stretch; }
+    .portfolio-layout { grid-template-rows: auto repeat(5, minmax(var(--project-row-size), 1fr)); align-items: stretch; }
     .project-section, .project-list, .career-list { grid-template-rows: subgrid; align-content: normal; row-gap: normal; }
     #work { grid-column: 1; grid-row: 1 / -1; }
     .project-list { grid-row: 2 / -1; }
