@@ -64,7 +64,17 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 .project-row p { margin-block-start: var(--space-1); max-inline-size: var(--copy-width); text-wrap: pretty; }
 .project-row .project-links { margin-block-start: 0; color: var(--muted); font-size: .875rem; }
 .project-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-.status { display: inline-block; margin-inline-start: var(--space-2); color: var(--muted); font-size: .875rem; font-weight: 400; white-space: nowrap; }
+.project-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.project-tag {
+  padding: .15rem .45rem;
+  border-radius: .3rem;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.25;
+  font-weight: 500;
+  white-space: nowrap;
+}
 
 .project-row-link { display: block; position: relative; isolation: isolate; min-block-size: 2.75rem; text-decoration: none; border-radius: var(--space-2); }
 .project-row-link::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)); border-radius: inherit; pointer-events: none; background: var(--hover); opacity: 0; transition: opacity 150ms ease-out; }
