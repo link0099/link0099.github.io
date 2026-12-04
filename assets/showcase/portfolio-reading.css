@@ -85,8 +85,7 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 @media (hover: hover) { .project-row-link:hover::before { opacity: 1; } }
 .project-row-link:focus-visible::before { opacity: 1; }
 .project-row-link:hover { color: inherit; }
-.linked-title { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.project-row-link:hover .linked-title { color: var(--focus); text-decoration-color: currentColor; }
+.project-row-link:hover .linked-title { color: var(--focus); }
 .project-row-link:is(:hover, :focus-visible) .project-tag { background: #e1e5dd; }
 
 .preview { display: block; inline-size: 100%; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--space-2); background: var(--hover); }
