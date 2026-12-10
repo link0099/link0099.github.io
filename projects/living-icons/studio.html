@@ -5,156 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Living Icons 1.3.1 · 动效调试台</title>
-<style>*{box-sizing:border-box}
-:root{--base:#f5f5f3;--panel:#fdfdfc;--line:#dfdfdc;--ink:#202124;--muted:#555962;--sub:#efefed;--accent:#335c96;--accent-wash:#e9eef7;--plinth:#edeeef;--stage-soft:#e8effa;--radius:20px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
-:root[data-surface=dark]{--base:#171819;--panel:#1c1d1f;--line:#333538;--ink:#eeeff0;--muted:#a9acb3;--sub:#232426;--accent:#bacdf1;--accent-wash:#293344;--plinth:#191a1c;--stage-soft:#262e3c;color-scheme:dark}
-body{margin:0;background:var(--base);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-button,input{font:inherit}button{color:inherit;cursor:pointer}
-a{color:inherit;text-decoration:none}
-button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-p,h1,h2,h3{margin:0}
-.mast{max-width:1240px;height:67px;margin:0 auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand,.mast-end,.eyebrow,.plate,.context-label,.value,.version,.idx{font:600 10px/1.5 var(--mono);letter-spacing:.075em}
-.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}.brand i{width:10px;height:10px;flex:none;border-radius:56% 44% 48% 50%;background:var(--accent);transform:rotate(-23deg)}
-.brand span{font-weight:450;color:var(--muted)}.mast-end{display:flex;align-items:center;gap:17px;color:var(--muted)}.mast-end a{font:500 12px/1.5 system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
-.mast-end a:hover{color:var(--ink)}.version{border:1px solid var(--line);border-radius:20px;padding:3px 8px;white-space:nowrap}
-main{max-width:1240px;margin:0 auto;padding:0 36px}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:35px 0 30px;border-top:1px solid var(--line)}
-.eyebrow{color:var(--muted)}
-h1{font-size:clamp(38px,5.3vw,65px);line-height:1.13;letter-spacing:-.075em;font-weight:645;margin:7px 0 9px}
-.intro-copy{font-size:15px;color:var(--muted)}.intro-note{font-size:12px;color:var(--muted);padding-bottom:2px}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(342px,391px);gap:14px;align-items:stretch}
-.canvas,.inspector{border:1px solid var(--line);border-radius:var(--radius);min-width:0;background:var(--panel)}
-.canvas{position:relative;padding:20px;display:flex;flex-direction:column;scroll-margin-top:16px}
-.canvas-head,.caption,.inspector-head,.label-row,.collection-head,.page-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.canvas-meta,.state-current{color:var(--muted);display:flex;align-items:center;gap:7px;font-size:12px}
-.pulse,.state-current i{display:block;width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.switch{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--sub);border:1px solid var(--line)}
-.switch button{padding:3px 10px;background:none;border:1px solid transparent;border-radius:6px;font-size:12px;color:var(--muted);white-space:nowrap}
-.switch button[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line)}
-.plinth{min-height:256px;flex:1;margin:13px 0 15px;display:grid;place-items:center;isolation:isolate;position:relative;border:1px solid var(--line);border-radius:14px;
-  background:radial-gradient(ellipse closest-side at 50% 50%,var(--stage-soft),transparent 155%),var(--plinth)}
-.stage-scale{position:absolute;left:13px;bottom:10px;color:var(--muted);font-size:10px;pointer-events:none}
-#hero{z-index:1}
-.caption{min-height:64px;margin:0 2px 13px;align-items:end}.plate{font-size:10px;color:var(--muted);text-transform:uppercase}
-.caption h2{font-size:25px;font-weight:630;letter-spacing:-.05em}.caption #icon-trait{font-size:12px;color:var(--muted)}
-.state-current{padding:5px 8px;background:var(--sub);border:1px solid var(--line);border-radius:8px;font-size:11px;max-width:58%}
-.context{border:1px solid var(--line);border-radius:11px;background:var(--sub);display:flex;align-items:center;min-height:61px;gap:14px;padding:0 13px}
-.context-label{color:var(--muted);white-space:nowrap}.context-label span{color:var(--ink);display:block}
-.context-example{border-left:1px solid var(--line);padding-left:14px;display:flex;align-items:center;gap:7px;flex:1;min-width:0;height:43px}
-.context-example strong{font-size:15px;white-space:nowrap}.context-example #actual{flex:none;z-index:2}
-.context-example.cloud #actual{margin-left:-6px}
-.context-dashes{height:1px;flex:1;background:var(--line);margin-left:7px}
-.inspector{padding:19px 18px;display:flex;flex-direction:column}
-.inspector-head{align-items:end;margin-bottom:12px}.inspector-head h2{font-size:23px;line-height:1.43;letter-spacing:-.045em;font-weight:630}
-.text-button{padding:0;background:transparent;border:0;color:var(--accent);font-size:12px;text-underline-offset:4px}.text-button:hover{text-decoration:underline}
-.bar{border-top:1px solid var(--line);padding:12px 0}
-.label-row{margin-bottom:8px}.label-row h3{font-size:13px}.label-row>span{color:var(--muted);font-size:11px}
-.states{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-.states button,.quiet-button{padding:5px 2px;font-size:12px;border:1px solid var(--line);border-radius:7px;background:transparent;white-space:nowrap;color:var(--muted)}
-.states button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--accent-wash);font-weight:650}
-.quiet-button{background:var(--sub);padding:3px 7px;font-size:11px}
-.quick-tests{display:flex;gap:5px;margin-top:7px;align-items:center;flex-wrap:wrap}
-.check{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;white-space:nowrap}.check input{accent-color:var(--accent);margin:0;width:13px;height:13px}
-.ranges{display:grid;gap:6px}
-.range{display:grid;align-items:center;grid-template-columns:61px minmax(0,1fr) 55px;gap:9px;font-size:12px}
-.range label{white-space:nowrap;color:var(--muted)}.range output{justify-self:end;color:var(--ink);font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}.range input{width:100%;margin:0;accent-color:var(--accent)}
-details{margin-top:9px;border-top:1px solid var(--line);padding-top:7px}summary{cursor:pointer;font-size:11px;color:var(--muted);width:max-content}
-details .ranges{padding-top:7px}.fineprint{font-size:11px;color:var(--muted);margin-top:7px;min-height:17px}
-.inspector-foot{display:grid;grid-template-columns:1.2fr 1fr;gap:7px;padding-top:6px;margin-top:auto}
-.primary,.secondary{padding:8px 9px;font-size:12px;font-weight:640;border-radius:8px;border:1px solid var(--accent)}
-.primary{color:var(--panel);background:var(--accent)}.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
-.primary:hover{filter:brightness(1.07)}.secondary:hover,.quiet-button:hover{border-color:var(--accent)}
-.collection,.style-note{margin-top:32px}
-.collection-head{align-items:end;margin-bottom:13px}.collection-head h2{font-size:25px;font-weight:630;letter-spacing:-.045em}.collection-head>p{font-size:12px;color:var(--muted);text-align:right}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.card{appearance:none;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:left;padding:11px 14px 14px;min-width:0;overflow:hidden;display:grid;gap:3px}
-.card[aria-pressed=true]{background:var(--sub);border-color:var(--accent)}
-.card:hover{border-color:var(--accent)}
-.card .idx{color:var(--muted)}
-.card .sample{display:grid;height:100px;place-items:center}.card .sample living-icon{pointer-events:none}
-.card strong,.card span.sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card strong{font-size:14px;font-weight:620}.card span.sub{font-size:11px;color:var(--muted)}
-.to-stage{display:inline-block;margin-top:10px}
-.style-note{border-top:1px solid var(--line);padding-top:21px}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,4vw,48px)}
-.principles h3{font-size:14px;font-weight:650;margin:5px 0 4px}.principles p:last-child{font-size:12px;color:var(--muted)}
-.page-foot{color:var(--muted);border-top:1px solid var(--line);padding:14px 0 19px;margin-top:24px;font-size:11px}
-#toast{position:fixed;bottom:18px;right:18px;z-index:6;background:var(--ink);color:var(--panel);padding:9px 13px;border-radius:8px;opacity:0;pointer-events:none;font-size:12px;transition:opacity .16s}
-#toast.on{opacity:1}
-dialog{max-width:min(460px,calc(100% - 28px));width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:18px}
-dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}dialog textarea{width:100%;background:var(--sub);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
-@media(max-width:880px){.mast{padding:0 23px}main{padding:0 23px}}
-@media(max-width:730px){.workspace{grid-template-columns:1fr}.plinth{min-height:227px}.mast{padding:0 18px;height:57px}main{padding:0 18px}.intro{padding:28px 0 20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.principles{grid-template-columns:1fr;gap:13px}}
-@media(max-width:480px){.brand span{display:none}.mast-end{gap:10px}.mast-end a{font-size:10px}.intro{display:block}.intro-note{display:none}.canvas,.inspector{padding:13px}.collection-head{display:block}.collection-head>p{text-align:left;margin-top:3px}.range{grid-template-columns:58px minmax(0,1fr) 54px}.page-foot{align-items:start}.page-foot .text-button{text-align:right}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+<style>
+*{box-sizing:border-box}
+:root{--base:#f8f7f3;--ink:#24262b;--muted:#515965;--accent:#375d94;--light:rgba(102,138,190,.10);--line:#a0a6b0;--soft:#efeee9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
+:root[data-surface=dark]{--base:#161719;--ink:#f2f1ed;--muted:#adb1b9;--accent:#c2d6f4;--light:rgba(114,149,201,.10);--line:#737985;--soft:#232529;color-scheme:dark}
+body{margin:0;background:var(--base);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+p,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+.mast,main{max-width:1160px;margin:0 auto;padding-inline:clamp(20px,5.2vw,68px)}
+.mast{min-height:58px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.brand{font-size:16px;letter-spacing:-.03em;font-weight:690;white-space:nowrap}
+.mast-end{display:flex;align-items:center;gap:clamp(10px,2.5vw,24px);font-size:13px;color:var(--muted)}
+.mast-end a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.mast-end a:hover{text-decoration:underline;text-underline-offset:.28em}
+.version,.plate,.value{font:500 11px/1.45 var(--mono);letter-spacing:.035em}
+.intro{padding:18px 0 23px}.intro h1{font-size:clamp(29px,4vw,51px);line-height:1.12;letter-spacing:-.055em;font-weight:650}.intro-copy{font-size:14px;margin-top:8px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(320px,.86fr);grid-template-areas:"canvas inspector" "collection inspector";gap:26px clamp(29px,6.4vw,88px);align-items:start;padding-bottom:42px}
+.canvas{grid-area:canvas;min-width:0;scroll-margin-top:18px}.inspector{grid-area:inspector;min-width:0}.collection{grid-area:collection;min-width:0}
+.canvas-head,.inspector-head,.label-row,.collection-head{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.canvas-head h2,.inspector-head h2,.collection-head h2{font-size:21px;line-height:1.3;font-weight:640;letter-spacing:-.035em}
+.switch,.states,.quick-tests,.inspector-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(5px,1.15vw,12px)}
+.switch button,.states button,.quiet-button,.text-button,.primary,.secondary{padding:0 3px;min-height:40px;background:none;border:0;white-space:nowrap;color:var(--muted);font-size:13px}
+.switch button[aria-pressed=true],.states button[aria-pressed=true]{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.32em}
+.text-button,.primary{color:var(--accent);font-weight:620}.text-button:hover,.primary:hover,.secondary:hover,.quiet-button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+.preview-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.70fr);gap:clamp(10px,2.5vw,28px);align-items:end;margin:8px 0 9px}
+.plinth,.context{margin:0;min-width:0;text-align:center}
+.plinth-art,.context-example{display:flex;align-items:center;justify-content:center;min-height:clamp(165px,17vw,205px);position:relative}
+.plinth-art{isolation:isolate}.plinth-art::before{content:"";position:absolute;width:min(240px,100%);height:90%;background:radial-gradient(ellipse closest-side,var(--light),transparent);z-index:-1;pointer-events:none}
+.context-example{gap:4px}.context-example strong{font-size:14px;font-weight:640;white-space:nowrap}
+.stage-scale,.context-label,.plate,#icon-trait,.state-current,.collection-head p,.fineprint{color:var(--muted);font-size:12px}
+.context-label span{white-space:nowrap}
+.caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 16px;margin-top:14px}
+.caption-title{display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap}.caption h3{font-size:17px}.plate{letter-spacing:.06em}
+.collection-head{margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.card{display:grid;justify-items:center;min-width:0;border:0;background:none;padding:3px;color:var(--muted)}
+.card .sample{display:grid;height:50px;place-items:center;pointer-events:none;transition:transform 180ms ease}
+.card:is(:hover,:focus-visible) .sample{transform:translateY(-3px)}
+.card strong{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:12px;font-weight:550}
+.card[aria-pressed=true] strong{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.29em}
+.bar{margin-top:9px}.tune{margin-top:16px}
+.label-row h3{font-size:14px;font-weight:650}.label-row>span{color:var(--muted);font-size:12px}
+.states{gap:0 clamp(4px,1.1vw,10px)}.states button{padding-inline:4px}
+.quick-tests{gap:0 10px}.quiet-button{font-size:12px}
+.check{display:inline-flex;min-height:40px;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}.check input{accent-color:var(--accent);margin:0;width:14px;height:14px}
+.ranges{display:grid;gap:1px;margin-top:3px}
+.range{display:grid;min-height:34px;align-items:center;grid-template-columns:65px minmax(0,1fr) 56px;gap:10px;font-size:13px}
+.range label{color:var(--muted);white-space:nowrap}.range output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.range input{width:100%;min-height:28px;margin:0;accent-color:var(--accent)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:13px;line-height:2.25;min-height:36px;width:max-content}details .ranges{margin-block:4px}
+.fineprint{margin-top:5px}.inspector-foot{margin-top:9px;gap:0 14px}.source{margin-top:0}
+#toast{position:fixed;bottom:18px;right:18px;z-index:6;background:var(--ink);color:var(--base);padding:8px 11px;border-radius:6px;opacity:0;pointer-events:none;font-size:12px;transition:opacity 160ms ease}#toast.on{opacity:1}
+dialog{max-width:min(460px,calc(100% - 28px));width:100%;background:var(--base);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:17px}
+dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}dialog textarea{width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+@media(max-width:760px){.intro{padding:12px 0 17px}.workspace{grid-template-columns:1fr;grid-template-areas:"canvas" "inspector" "collection";gap:21px}.card .sample{height:47px}}
+@media(max-width:390px){.preview-pair{grid-template-columns:minmax(0,1fr) minmax(94px,.58fr);gap:7px}.context-example{flex-direction:column;gap:0}.plinth-art>living-icon{transform:scale(.82)}.range{grid-template-columns:61px minmax(0,1fr) 53px;gap:7px}.version{display:none}}
+@media(prefers-reduced-motion:reduce){.card .sample,#toast{transition:none}.card:is(:hover,:focus-visible) .sample{transform:none}}
 </style>
 </head>
 <body>
 <header class="mast">
-  <div class="brand"><i aria-hidden="true"></i> LIVING ICONS <span>STUDIO</span></div>
-  <nav class="mast-end" aria-label="调试台导航"><a href="#collection-title">图标图鉴</a><a href="#style-title">设计语言</a><span class="version">V1.3.1</span></nav>
+  <a class="brand" href="./">Living Icons</a>
+  <nav class="mast-end" aria-label="控制台导航"><a href="./">返回介绍</a><span class="version">1.3.1</span></nav>
 </header>
 <main>
-  <section class="intro" aria-labelledby="title">
-    <div class="lead"><p class="eyebrow">LIVING MINIMALISM / 生命化极简主义</p>
-      <h1 id="title">动效调试台</h1>
-      <p class="intro-copy">形态极简，运动有生命。</p>
-    </div>
-    <p class="intro-note">让功能物件用自己的方式运动。<br>在真实尺寸下看状态，调出喜欢的节奏。</p>
-  </section>
-  <section class="workspace" aria-label="动效工作区">
-    <div class="canvas" id="canvas" data-theme="dark">
+  <header class="intro"><h1>动效控制台</h1><p class="intro-copy">选一个图标，切换状态，调好再导出。</p></header>
+  <div class="workspace">
+    <section class="canvas" id="canvas" data-theme="dark" aria-labelledby="preview-title">
       <header class="canvas-head">
-        <div class="canvas-meta"><span class="pulse" aria-hidden="true"></span> 实时预览</div>
+        <h2 id="preview-title">实时预览</h2>
         <div class="switch" id="theme-switch" role="group" aria-label="预览主题"><button type="button" data-theme="light" aria-pressed="false">浅色</button><button type="button" data-theme="dark" aria-pressed="true">深色</button></div>
       </header>
-      <div class="plinth">
-        <span class="stage-scale" aria-hidden="true">放大预览</span>
-        <living-icon id="hero" icon="cloud" state="success" theme="dark" size="168" action></living-icon>
+      <div class="preview-pair">
+        <figure class="plinth">
+          <div class="plinth-art"><living-icon id="hero" icon="cloud" state="success" theme="dark" size="168" action></living-icon></div>
+          <figcaption class="stage-scale">放大预览</figcaption>
+        </figure>
+        <figure class="context">
+          <div class="context-example"><strong id="context-label">灵感</strong><living-icon id="actual" icon="cloud" state="success" theme="dark" size="84" action></living-icon></div>
+          <figcaption class="context-label">实际尺寸 · <span id="real-value">84 PX</span></figcaption>
+        </figure>
       </div>
       <div class="caption">
-        <div><p class="plate" id="artist">LIVING CLOUD</p><h2 id="icon-title">云同步</h2><p id="icon-trait">冰蓝 / 柔雾</p></div>
-        <div class="state-current"><i aria-hidden="true"></i><span id="live-message" aria-live="polite">所有灵感已云同步</span></div>
+        <div class="caption-title"><h3 id="icon-title">云同步</h3><span class="plate" id="artist" hidden>LIVING CLOUD</span><span id="icon-trait">冰蓝 · 柔雾</span></div>
+        <span class="state-current" id="live-message" aria-live="polite">所有灵感已云同步</span>
       </div>
-      <div class="context">
-        <div class="context-label">实际尺寸 <span id="real-value">84 PX</span></div>
-        <div class="context-example"><strong id="context-label">灵感</strong><living-icon id="actual" icon="cloud" state="success" theme="dark" size="84" action></living-icon><span class="context-dashes" aria-hidden="true"></span></div>
-      </div>
-    </div>
+    </section>
     <aside class="inspector" aria-labelledby="inspector-title">
-      <header class="inspector-head"><div><p class="eyebrow">MOTION CONTROLS</p><h2 id="inspector-title">参数</h2></div><button class="text-button" id="reset" type="button">恢复预设</button></header>
+      <header class="inspector-head"><h2 id="inspector-title">参数</h2><button class="text-button" id="reset" type="button">恢复预设</button></header>
       <div class="bar">
-        <div class="label-row"><h3 id="states-name">状态</h3><span>只影响预览</span></div>
+        <div class="label-row"><h3 id="states-name">状态</h3></div>
         <div id="states" class="states" role="group" aria-labelledby="states-name"></div>
         <div class="quick-tests"><button type="button" class="quiet-button" id="play-ok">演示成功</button><button type="button" class="quiet-button" id="play-error">演示失败</button><label class="check"><input type="checkbox" id="reduced"> 减少动效</label></div>
       </div>
       <div class="bar tune">
-        <div class="label-row"><h3 id="motion-name">动效</h3><span id="edit-target">调节完成态</span></div>
+        <div class="label-row"><h3 id="motion-name">动效</h3><span id="edit-target">正在调节完成态</span></div>
         <div class="ranges" id="ranges"></div>
         <details><summary>悬停和过渡</summary><div class="ranges" id="extras"></div></details>
-        <p class="fineprint" id="units">数值以实际尺寸为基准，主画布放大显示。</p>
+        <p class="fineprint" id="units">数值以实际尺寸为基准。</p>
       </div>
-      <footer class="inspector-foot">
-        <button type="button" class="primary" id="copy">复制配置 JSON</button>
+      <div class="inspector-foot">
+        <button type="button" class="primary" id="copy">复制 JSON</button>
         <button type="button" class="secondary" id="export">导出 HTML</button>
-      </footer>
+        <button type="button" class="secondary" id="runtime-download">下载 Web 组件</button>
+      </div>
     </aside>
-  </section>
-  <section class="collection" aria-labelledby="collection-title">
-    <header class="collection-head"><div><p class="eyebrow">THE ORIGINAL STUDIES</p><h2 id="collection-title">图标图鉴</h2></div><p>原版造型与材质。选中卡片，回到上方实时调参。</p></header>
-    <div class="cards" id="catalog" role="group" aria-label="九款图标"></div>
-    <a class="to-stage text-button" href="#canvas">回到实时预览 ↑</a>
-  </section>
-  <section class="style-note" aria-labelledby="style-title">
-    <header class="collection-head"><div><p class="eyebrow">LIVING MINIMALISM</p><h2 id="style-title">生动的物件，安静的界面</h2></div><p>高级感来自动静反差。</p></header>
-    <div class="principles">
-      <div><p class="eyebrow">01 / FORM</p><h3>形态极简 · 有机轻拟物</h3><p>饱满剪影，粉彩色块，双色柔渐变。用少量分面或一处局部高光交代体积。</p></div>
-      <div><p class="eyebrow">02 / MOTION</p><h3>自然运动 · 状态感知</h3><p>飞机滑行，铃铛惯性摆动，心形回弹。状态和悬停叠加在同一物件上，顺势过渡。</p></div>
-      <div><p class="eyebrow">03 / INTERFACE</p><h3>克制表达 · 静中有动</h3><p>背景、排版和参数控件保持安静。颜色与动效让给功能对象、有意义的状态和操作反馈。</p></div>
-    </div>
-  </section>
-  <footer class="page-foot"><span>Living Icons · Minimal in form. Alive in motion.</span><button type="button" class="text-button" id="runtime-download">下载 Web 组件源码</button></footer>
+    <section class="collection" aria-labelledby="collection-title">
+      <header class="collection-head"><h2 id="collection-title">图标</h2><p>9 款原版预设</p></header>
+      <div class="cards" id="catalog" role="group" aria-label="九款图标"></div>
+    </section>
+  </div>
 </main>
 <dialog id="copy-fallback" aria-labelledby="copy-title"><h2 id="copy-title">复制配置</h2><p>选中以下内容后可手动复制。</p><textarea readonly aria-label="配置 JSON" rows="12"></textarea><form method="dialog"><button class="primary">关闭</button></form></dialog>
 <div id="toast" role="status"></div>
@@ -608,7 +565,7 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     for(const [key,[input,output]] of Object.entries(ranges)){
       input.value=params[key];output.value=format(key,params[key]);input.disabled=!usable;
     }
-    $('units').textContent=usable?(reduced||systemReduce.matches?'减少动效已开启，仍可调参并导出。':'数值以实际尺寸为基准，主画布放大显示。'):'禁用态是静态的，且不会触发操作。';
+    $('units').textContent=usable?(reduced||systemReduce.matches?'减少动效已开启，仍可调参并导出。':'数值以实际尺寸为基准。'):'禁用态是静态的，且不会触发操作。';
   }
   function theme(){
     document.documentElement.dataset.surface=prefs.theme;
@@ -649,15 +606,14 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     row.append(label,input,output);ranges[key]=[input,output];
     (['hoverLift','hoverScale','transitionMs'].includes(key)?$('extras'):$('ranges')).append(row);
   }
-  for(const [index,icon] of api.catalog.entries()){
+  for(const icon of api.catalog){
     const btn=document.createElement('button');btn.className='card';btn.type='button';btn.dataset.icon=icon.id;
     btn.setAttribute('aria-label',icon.name+' · '+icon.en);
-    btn.innerHTML='<span class="idx"></span><span class="sample"></span><strong></strong><span class="sub"></span>';
-    btn.querySelector('.idx').textContent=String(index+1).padStart(2,'0');
+    btn.innerHTML='<span class="sample"></span><strong></strong>';
     const preview=document.createElement('living-icon');
-    preview.decorative=true;preview.icon=icon.id;preview.state=icon.defaultState;preview.size=icon.id==='cloud'?104:91;
+    preview.decorative=true;preview.icon=icon.id;preview.state=icon.defaultState;preview.size=icon.id==='cloud'?59:48;
     btn.querySelector('.sample').append(preview);
-    btn.querySelector('strong').textContent=icon.en;btn.querySelector('.sub').textContent=icon.name+' · '+icon.verb;
+    btn.querySelector('strong').textContent=icon.name;
     btn.addEventListener('click',()=>{interrupt();prefs.icon=icon.id;state=icon.defaultState;refresh();remember();});
     cards.append(btn);
   }
