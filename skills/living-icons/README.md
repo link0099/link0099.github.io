@@ -1,22 +1,49 @@
-# Living Icons · 1.3.1
+# Living Icons
 
-[English](README.en.md) · [Skill 介绍](https://link0099.github.io/projects/living-icons/) · [在线调参控制台](https://link0099.github.io/projects/living-icons/studio.html)
+[简体中文](README.zh-CN.md) · [Interactive demo](https://link0099.github.io/projects/living-icons/) · [Open Studio](https://link0099.github.io/projects/living-icons/studio.html)
 
-**形态极简，运动有生命。** 一套设计、调试和接入状态动效图标的 Agent Skill。支持中文和英文提示。
+**Minimal in form. Alive in motion.**
 
-- 九种原版图标：云、灯泡、纸、纸飞机、心形、水滴、铃铛、锁和更新。
-- 调整位移、伸缩、倾斜、周期与悬停，在原尺寸和放大视图里切换主题和状态。
-- 导出 JSON、可离线打开的 HTML 或 Web Component。组件不模拟业务进度，状态由应用提供。
+An Agent Skill and a dependency-free Web Component for UI status icons. A sync cloud drifts, a notification bell swings, and a paper plane glides. Each moves like the object it depicts, and the motion changes with the app’s real state.
 
-## 安装到支持 Agent Skills 的工具
+**Try it first:** open [Studio](https://link0099.github.io/projects/living-icons/studio.html), select the cloud, then switch between **Waiting**, **Active**, **Success**, and **Error**. Compare the actual-size and enlarged views, tune the motion, and export a preset as JSON, standalone HTML, or Web Component source.
 
-在仓库根目录执行：
+## Use it with an agent
+
+Copy the entire `living-icons` folder, including [`SKILL.md`](SKILL.md), into your tool’s skills directory. For tools that read `~/.agents/skills`, run this **from the existing website repository’s root** if you don’t already have Living Icons installed:
+
 ```bash
-mkdir -p "$HOME/.agents/skills"
-cp -R skills/living-icons "$HOME/.agents/skills/living-icons"
+target="$HOME/.agents/skills/living-icons"
+mkdir -p "$(dirname "$target")"
+if [ -e "$target" ]; then
+  printf '%s\n' "Living Icons already exists at $target. Back it up before updating."
+else
+  cp -R skills/living-icons "$target"
+fi
 ```
-若工具使用其他 Skill 目录，把整个 `living-icons` 文件夹（含 `SKILL.md`）复制到该目录，再重新打开会话。已有版本时先备份。可以直接说：“用 Living Icons 给我做一个同步状态图标，保留现有布局，先出交互预览。”
 
-## 接入
+Start a new agent session and try:
 
-浏览器和 Electron 可用 [Web Component](assets/living-icon.js)，React 可用 [适配器](assets/LivingIcon.jsx)。用 `label` 指定中英文提示；不要把浏览器组件直接用于微信小程序或原生 UI。见 [接入参考](references/integration.md)。
+> Use Living Icons to design a sync status icon for this interface. Keep the layout and show an interactive preview at the real display size before changing production code.
+
+English and Simplified Chinese prompts are supported. To run Studio offline, open the bundled [`studio.html`](studio.html) in a browser.
+
+## Use it in an app
+
+Copy [`assets/living-icon.js`](assets/living-icon.js) next to your page. The same SVG component works in browsers and Electron without additional libraries.
+
+```html
+<script src="./living-icon.js" defer></script>
+<living-icon icon="cloud" state="success" size="84" theme="auto"
+  label="All notes are synced"></living-icon>
+```
+
+The component supports six states: `idle`, `waiting`, `active`, `success`, `error`, and `disabled`. Set `state` from the actual result, and pass localized tooltip and screen-reader text through `label`. Hover and focus don’t change the business state. If a retry is available, enable `action` and handle `living-activate` in your app. The icon never starts or completes the operation itself.
+
+- **React:** copy [`LivingIcon.jsx`](assets/LivingIcon.jsx) and the runtime into the same directory.
+- **Native UI and WeChat Mini Programs:** use Studio as a visual reference; implement the behavior with native components.
+- **API, actions, motion values, and reduced-motion behavior:** see the [integration guide](references/integration.md).
+
+## Design references
+
+[Visual style](references/style.md) · [Motion vocabulary](references/motion.md) · [Agent instructions](SKILL.md)
