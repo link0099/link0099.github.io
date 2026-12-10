@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。">
-<title>Living Icons — 形态极简，运动有生命</title>
+<meta name="description" content="Interactive, tunable motion icons for real UI states.">
+<title>Living Icons — Minimal in form, alive in motion</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#161719;--ink:#f2f1ed;--sub:#adb1b9;--quiet:#989da7;--accent:#c2d6f4;--light:rgba(114,149,201,.09);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:dark}
@@ -64,47 +64,48 @@ h1 span{display:block}
 @media(max-width:700px){.mast{min-height:56px}.hero{grid-template-columns:1fr;gap:12px;padding-block:20px 32px}.stage{min-height:180px}.hero-actions{margin-top:8px}.usage{grid-template-columns:1fr;gap:17px}}
 @media(max-width:520px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px}.shell{padding-inline:22px}h1{font-size:clamp(39px,11vw,56px)}}
 @media(prefers-reduced-motion:reduce){.card-demo{transition:none}.icon-card:is(:hover,:focus-visible) .card-demo{transform:none}}
+.li-language{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}.li-language button{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit}.li-language button[aria-pressed=true]{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.3em}.li-language button:hover{color:var(--ink)}:root[lang=en] .hero h1{font-size:clamp(39px,5.26vw,73px);line-height:1.01;letter-spacing:-.064em}:root[lang=en] .hero h1 span{display:block}:root[lang=en] .range{grid-template-columns:105px minmax(0,1fr) 54px}:root[lang=en] .context-example strong{font-size:12px}.statebar button{font-size:12px}.inspector-foot{row-gap:0}.intro-copy{overflow-wrap:anywhere}@media(max-width:450px){.li-language{gap:8px}.li-language button{font-size:12px}.mast-nav,.mast-end{gap:9px}.mast-nav>.text-button,.mast-end>a{font-size:11px}:root[lang=en] .hero h1{font-size:clamp(33px,8.7vw,42px)}:root[lang=en] .range{grid-template-columns:91px minmax(0,1fr) 49px;gap:6px}:root[lang=en] .range label{white-space:normal}.hero-actions{column-gap:13px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="mast">
   <a class="logotype" href="#top">Living Icons</a>
-  <nav class="mast-nav" aria-label="页面导航">
-    <a href="../../">返回项目</a>
-    <button class="text-button" id="theme" type="button" aria-label="浅色模式">浅色模式</button>
+  <nav class="mast-nav" aria-label="Page navigation">
+    <div class="li-language" role="group" aria-label="Language / 语言"><button type="button" data-li-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-li-lang="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button></div>
+    <button class="text-button" id="theme" type="button" aria-label="Light mode">Light mode</button>
   </nav>
 </header>
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow">LIVING MINIMALISM · 1.3.1</p>
-      <h1 id="hero-title">形态极简<span>运动有生命</span></h1>
-      <p class="hero-copy">自然的动效，让等待、完成与异常一眼可读。</p>
+      <h1 id="hero-title">Minimal in form.<span>Alive in motion.</span></h1>
+      <p class="hero-copy">Natural motion makes waiting, success, and errors easy to read.</p>
       <div class="hero-actions">
-        <a class="primary" href="studio.html">打开控制台 <span aria-hidden="true">↗</span></a>
-        <a class="secondary" href="https://github.com/link0099/link0099.github.io/tree/main/skills/living-icons">GitHub 上的 Skill <span aria-hidden="true">↗</span></a>
+        <a class="primary" href="studio.html" data-li-link>Open Studio <span aria-hidden="true">↗</span></a>
+        <a class="secondary" href="https://github.com/link0099/link0099.github.io/tree/main/skills/living-icons">Skill on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="exhibit" id="exhibit">
       <div class="stage" id="motion-stage"><living-icon id="specimen" icon="mail" state="idle" theme="dark" size="188" action></living-icon></div>
-      <div class="exhibit-meta"><p class="exhibit-title" id="name">投递</p><span class="status" id="state-copy" aria-live="polite">可以投递</span></div>
-      <div class="statebar" id="statebar" role="group" aria-label="示例状态">
-        <button type="button" data-state="idle" aria-pressed="true">静息</button><button type="button" data-state="active" aria-pressed="false">处理中</button><button type="button" data-state="success" aria-pressed="false">完成</button><button type="button" data-state="error" aria-pressed="false">异常</button>
+      <div class="exhibit-meta"><p class="exhibit-title" id="name">Delivery</p><span class="status" id="state-copy" aria-live="polite">Ready to send</span></div>
+      <div class="statebar" id="statebar" role="group" aria-label="Preview state">
+        <button type="button" data-state="idle" aria-pressed="true">Idle</button><button type="button" data-state="active" aria-pressed="false">In progress</button><button type="button" data-state="success" aria-pressed="false">Success</button><button type="button" data-state="error" aria-pressed="false">Error</button>
       </div>
     </div>
   </section>
   <section class="section" aria-labelledby="gallery-title">
-    <header class="section-head"><h2 id="gallery-title">原版图标</h2><p class="section-aside">选一个图标，看看它怎么动。</p></header>
-    <div class="gallery" role="group" aria-label="原版九款图标" id="gallery"></div>
+    <header class="section-head"><h2 id="gallery-title">Icon gallery</h2><p class="section-aside">Pick an icon to see it move.</p></header>
+    <div class="gallery" role="group" aria-label="Nine original icons" id="gallery"></div>
   </section>
   <section class="section usage" aria-labelledby="use-title">
-    <div><h2 id="use-title">从动效到组件</h2><p class="section-aside">在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。</p></div>
+    <div><h2 id="use-title">From motion to component</h2><p class="section-aside">Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.</p></div>
     <div class="prompt">
-      <blockquote id="prompt">用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。</blockquote>
-      <button type="button" class="text-button" id="copy">复制提示词 <span aria-hidden="true">↗</span></button>
+      <blockquote id="prompt">Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.</blockquote>
+      <button type="button" class="text-button" id="copy">Copy prompt <span aria-hidden="true">↗</span></button>
       <p class="fine" id="copy-status" role="status"></p>
-      <textarea id="fallback" hidden rows="3" readonly aria-label="可手动复制的提示词"></textarea>
+      <textarea id="fallback" hidden rows="3" readonly aria-label="Prompt to copy manually"></textarea>
     </div>
   </section>
 </main>
@@ -484,12 +485,59 @@ h1 span{display:block}
   customElements.define('living-icon',LivingIcon);
   window.LivingIcons=api;
 })();
+</script><script id="li-language">
+window.LivingLocale=(()=>{
+  'use strict';
+  const en={"Living Icons — 形态极简，运动有生命":"Living Icons — Minimal in form, alive in motion","Living Icons 1.3.1 · 动效调试台":"Living Icons 1.3.1 · Motion Studio","Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。":"Interactive, tunable motion icons for real UI states.","页面导航":"Page navigation","控制台导航":"Studio navigation","浅色模式":"Light mode","深色模式":"Dark mode","形态极简":"Minimal in form.","运动有生命":"Alive in motion.","自然的动效，让等待、完成与异常一眼可读。":"Natural motion makes waiting, success, and errors easy to read.","打开控制台":"Open Studio","GitHub 上的 Skill":"Skill on GitHub","示例状态":"Preview state","静息":"Idle","等待":"Waiting","处理中":"In progress","处理":"Active","完成":"Success","异常":"Error","禁用":"Disabled","原版图标":"Icon gallery","选一个图标，看看它怎么动。":"Pick an icon to see it move.","原版九款图标":"Nine original icons","从动效到组件":"From motion to component","在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。":"Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.","用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。":"Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.","复制提示词":"Copy prompt","可手动复制的提示词":"Prompt to copy manually","已复制提示词。":"Prompt copied.","可在下方手动复制。":"Copy the prompt below.","返回介绍":"Back to introduction","动效控制台":"Motion Studio","选一个图标，切换状态，调好再导出。":"Pick an icon, switch states, and tune the motion before exporting.","实时预览":"Live preview","预览主题":"Preview theme","浅色":"Light","深色":"Dark","放大预览":"Enlarged preview","实际尺寸 ·":"Actual size ·","灵感":"Ideas","参数":"Parameters","恢复预设":"Reset preset","状态":"State","演示成功":"Demo success","演示失败":"Demo failure","减少动效":"Reduce motion","动效":"Motion","正在调节完成态":"Editing success state","悬停和过渡":"Hover and transitions","数值以实际尺寸为基准。":"Values use the actual icon size.","复制 JSON":"Copy JSON","导出 HTML":"Export HTML","下载 Web 组件":"Download Web Component","图标":"Icons","9 款原版预设":"9 original presets","九款图标":"Nine presets","复制配置":"Copy preset","选中以下内容后可手动复制。":"Select and copy the text below.","配置 JSON":"Preset JSON","关闭":"Close","左右位移":"Horizontal drift","上下位移":"Vertical drift","伸缩幅度":"Stretch","倾斜幅度":"Tilt","循环时长":"Cycle length","悬停上移":"Hover lift","悬停放大":"Hover scale","过渡时长":"Transition","减少动效已开启，仍可调参并导出。":"Reduced motion is on. You can still tune and export.","禁用态是静态的，且不会触发操作。":"Disabled is static and does not trigger actions.","当前图标各状态已恢复预设":"All states for this icon were reset.","已复制当前图标的完整配置":"Full icon preset copied.","已导出实际尺寸的可独立打开 HTML":"Standalone HTML exported at actual size.","我的灵感":"My ideas","文稿":"Manuscript","投递记录":"Outbox","应用锁":"App lock","纸团 · 更新":"Paperball · Update","云同步":"Cloud sync","灵感灯":"Idea light","稿件":"Draft","投递":"Delivery","收藏":"Favorite","液滴保存":"Save","提醒":"Reminder","锁扣":"Lock","更新":"Update","草稿":"Draft note","冰蓝 / 柔雾 · 浮力与极光":"Ice blue, soft haze · buoyancy and aurora","浅琥珀 / 暖光 · 呼吸与发光":"Pale amber, warm light · breathing glow","灰蓝 / 折角纸 · 轻柔形变":"Slate blue, folded paper · soft flex","天蓝 / 三面折纸 · 展翼与飞行":"Sky blue, paper folds · lift and glide","玫瑰粉 / 柔软光泽 · 柔软心跳":"Rose pink, soft sheen · gentle heartbeat","清蓝 / 局部水光 · 液态聚合":"Clear blue, water highlight · surface tension","奶油金 / 暖金底面 · 惯性摇摆":"Warm gold, soft underside · pendulum swing","银蓝 / 柔光锁体 · 弹性锁扣":"Silver blue, diffuse light · spring latch","雾蓝 / 双向循环 · 能量流动":"Mist blue, circular arrows · flowing rotation","冰蓝 · 柔雾":"Ice blue · soft haze","所有灵感已云同步":"All ideas synced to the cloud","等待同步…":"Waiting to sync…","正在同步灵感…":"Syncing ideas…","灵感同步失败":"Sync failed","云同步不可用":"Sync unavailable","灵感就绪":"Idea ready","等待点亮":"Waiting to light up","正在点亮灵感":"Lighting up the idea","灵感已点亮":"Idea lit","点亮失败":"Could not light up","灵感灯不可用":"Idea light unavailable","稿件就绪":"Draft ready","等待编辑":"Waiting to edit","正在编辑稿件":"Editing draft","稿件编辑已完成":"Draft editing complete","稿件处理失败":"Could not process draft","稿件不可用":"Draft unavailable","可以投递":"Ready to send","排队投递":"Queued to send","正在投递":"Sending","投递成功":"Delivered","投递失败":"Delivery failed","投递不可用":"Delivery unavailable","尚未收藏":"Not favorited","等待收藏":"Queued to favorite","正在收藏":"Adding to favorites","已收藏":"Favorited","收藏失败":"Could not favorite","收藏不可用":"Favorites unavailable","可以保存":"Ready to save","等待保存":"Waiting to save","正在保存":"Saving","已保存":"Saved","保存失败":"Could not save","保存不可用":"Save unavailable","提醒就绪":"Reminder ready","等待提醒":"Reminder pending","正在提醒":"Sending reminder","提醒已处理":"Reminder handled","提醒失败":"Reminder failed","提醒不可用":"Reminder unavailable","已锁定":"Locked","等待解锁":"Waiting to unlock","正在解锁":"Unlocking","已解锁":"Unlocked","解锁失败":"Unlock failed","解锁不可用":"Unlock unavailable","更新就绪":"Update ready","等待更新":"Waiting to update","正在更新":"Updating","更新完成":"Updated","更新失败":"Update failed","更新不可用":"Update unavailable"};
+  const zh={"Living Icons — Minimal in form, alive in motion":"Living Icons — 形态极简，运动有生命","Living Icons 1.3.1 · Motion Studio":"Living Icons 1.3.1 · 动效调试台","Interactive, tunable motion icons for real UI states.":"Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。","Page navigation":"页面导航","Studio navigation":"控制台导航","Light mode":"浅色模式","Dark mode":"深色模式","Minimal in form.":"形态极简","Alive in motion.":"运动有生命","Natural motion makes waiting, success, and errors easy to read.":"自然的动效，让等待、完成与异常一眼可读。","Open Studio":"打开控制台","Skill on GitHub":"GitHub 上的 Skill","Preview state":"示例状态","Idle":"静息","Waiting":"等待","In progress":"处理中","Active":"处理","Success":"完成","Error":"异常","Disabled":"禁用","Icon gallery":"原版图标","Pick an icon to see it move.":"选一个图标，看看它怎么动。","Nine original icons":"原版九款图标","From motion to component":"从动效到组件","Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.":"在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。","Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.":"用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。","Copy prompt":"复制提示词","Prompt to copy manually":"可手动复制的提示词","Prompt copied.":"已复制提示词。","Copy the prompt below.":"可在下方手动复制。","Back to introduction":"返回介绍","Motion Studio":"动效控制台","Pick an icon, switch states, and tune the motion before exporting.":"选一个图标，切换状态，调好再导出。","Live preview":"实时预览","Preview theme":"预览主题","Light":"浅色","Dark":"深色","Enlarged preview":"放大预览","Actual size ·":"实际尺寸 ·","Ideas":"灵感","Parameters":"参数","Reset preset":"恢复预设","State":"状态","Demo success":"演示成功","Demo failure":"演示失败","Reduce motion":"减少动效","Motion":"动效","Editing success state":"正在调节完成态","Hover and transitions":"悬停和过渡","Values use the actual icon size.":"数值以实际尺寸为基准。","Copy JSON":"复制 JSON","Export HTML":"导出 HTML","Download Web Component":"下载 Web 组件","Icons":"图标","9 original presets":"9 款原版预设","Nine presets":"九款图标","Copy preset":"复制配置","Select and copy the text below.":"选中以下内容后可手动复制。","Preset JSON":"配置 JSON","Close":"关闭","Horizontal drift":"左右位移","Vertical drift":"上下位移","Stretch":"伸缩幅度","Tilt":"倾斜幅度","Cycle length":"循环时长","Hover lift":"悬停上移","Hover scale":"悬停放大","Transition":"过渡时长","Reduced motion is on. You can still tune and export.":"减少动效已开启，仍可调参并导出。","Disabled is static and does not trigger actions.":"禁用态是静态的，且不会触发操作。","All states for this icon were reset.":"当前图标各状态已恢复预设","Full icon preset copied.":"已复制当前图标的完整配置","Standalone HTML exported at actual size.":"已导出实际尺寸的可独立打开 HTML","My ideas":"我的灵感","Manuscript":"文稿","Outbox":"投递记录","App lock":"应用锁","Paperball · Update":"纸团 · 更新","Cloud sync":"云同步","Idea light":"灵感灯","Draft":"稿件","Delivery":"投递","Favorite":"收藏","Save":"液滴保存","Reminder":"提醒","Lock":"锁扣","Update":"更新","Draft note":"草稿","Ice blue, soft haze · buoyancy and aurora":"冰蓝 / 柔雾 · 浮力与极光","Pale amber, warm light · breathing glow":"浅琥珀 / 暖光 · 呼吸与发光","Slate blue, folded paper · soft flex":"灰蓝 / 折角纸 · 轻柔形变","Sky blue, paper folds · lift and glide":"天蓝 / 三面折纸 · 展翼与飞行","Rose pink, soft sheen · gentle heartbeat":"玫瑰粉 / 柔软光泽 · 柔软心跳","Clear blue, water highlight · surface tension":"清蓝 / 局部水光 · 液态聚合","Warm gold, soft underside · pendulum swing":"奶油金 / 暖金底面 · 惯性摇摆","Silver blue, diffuse light · spring latch":"银蓝 / 柔光锁体 · 弹性锁扣","Mist blue, circular arrows · flowing rotation":"雾蓝 / 双向循环 · 能量流动","Ice blue · soft haze":"冰蓝 · 柔雾","All ideas synced to the cloud":"所有灵感已云同步","Waiting to sync…":"等待同步…","Syncing ideas…":"正在同步灵感…","Sync failed":"灵感同步失败","Sync unavailable":"云同步不可用","Idea ready":"灵感就绪","Waiting to light up":"等待点亮","Lighting up the idea":"正在点亮灵感","Idea lit":"灵感已点亮","Could not light up":"点亮失败","Idea light unavailable":"灵感灯不可用","Draft ready":"稿件就绪","Waiting to edit":"等待编辑","Editing draft":"正在编辑稿件","Draft editing complete":"稿件编辑已完成","Could not process draft":"稿件处理失败","Draft unavailable":"稿件不可用","Ready to send":"可以投递","Queued to send":"排队投递","Sending":"正在投递","Delivered":"投递成功","Delivery failed":"投递失败","Delivery unavailable":"投递不可用","Not favorited":"尚未收藏","Queued to favorite":"等待收藏","Adding to favorites":"正在收藏","Favorited":"已收藏","Could not favorite":"收藏失败","Favorites unavailable":"收藏不可用","Ready to save":"可以保存","Waiting to save":"等待保存","Saving":"正在保存","Saved":"已保存","Could not save":"保存失败","Save unavailable":"保存不可用","Reminder ready":"提醒就绪","Reminder pending":"等待提醒","Sending reminder":"正在提醒","Reminder handled":"提醒已处理","Reminder failed":"提醒失败","Reminder unavailable":"提醒不可用","Locked":"已锁定","Waiting to unlock":"等待解锁","Unlocking":"正在解锁","Unlocked":"已解锁","Unlock failed":"解锁失败","Unlock unavailable":"解锁不可用","Update ready":"更新就绪","Waiting to update":"等待更新","Updating":"正在更新","Updated":"更新完成","Update failed":"更新失败","Update unavailable":"更新不可用"};
+  const key='living-icons-site-language';
+  const menu=Array.from(document.querySelectorAll('[data-li-lang]'));
+  const links=Array.from(document.querySelectorAll('[data-li-link]')).map(el=>[el,el.getAttribute('href')]);
+  const initialURL=new URL(location.href);
+  const valid=v=>v==='en'||v==='zh-CN';
+  let lang=initialURL.searchParams.get('lang');
+  if(!valid(lang)){try{lang=localStorage.getItem(key)}catch{}}
+  if(!valid(lang))lang='en';
+  const bound=[];
+  const w=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){
+    const n=w.currentNode, v=n.nodeValue, k=v.trim();
+    if(!Object.hasOwn(zh,k)||n.parentElement.closest('script,style,[data-li-lang]'))continue;
+    bound.push([k,s=>{n.nodeValue=v.replace(k,()=>s)}]);
+  }
+  for(const el of document.querySelectorAll('[aria-label],meta[name="description"]')){
+    const a=el.hasAttribute('aria-label')?'aria-label':'content';
+    const k=el.getAttribute(a);
+    if(Object.hasOwn(zh,k))bound.push([k,s=>el.setAttribute(a,s)]);
+  }
+  const subscribers=[];
+  function handle(){
+    document.documentElement.lang=lang;
+    for(const [k,set] of bound)set(lang==='en'?k:zh[k]);
+    for(const el of menu)el.setAttribute('aria-pressed',String(el.dataset.liLang===lang));
+    for(const [el,href] of links){
+      const dst=new URL(href,location.href);
+      dst.searchParams.set('lang',lang);
+      el.href=dst.href;
+    }
+    for(const fn of subscribers)fn();
+  }
+  for(const el of menu)el.addEventListener('click',()=>{
+    lang=el.dataset.liLang;
+    try{localStorage.setItem(key,lang)}catch{}
+    try{const dst=new URL(location.href);dst.searchParams.set('lang',lang);history.replaceState(history.state,'',dst.href)}catch{}
+    handle();
+  });
+  handle();
+  return {t:s=>lang==='en'?(en[s]||s):s,get lang(){return lang},onChange:fn=>subscribers.push(fn)};
+})();
 </script>
 <script>
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const api=window.LivingIcons;
+  const api=window.LivingIcons, I=window.LivingLocale, t=I.t;
+  const states={idle:"静息",active:"处理中",success:"完成",error:"异常"};
   const screen=$('specimen'),bar=$('statebar'),gallery=$('gallery');
   const catalog=api.catalog;
   const cards=new Map();
@@ -499,14 +547,17 @@ h1 span{display:block}
   function refresh(){
     document.documentElement.dataset.theme=theme;
     const themeButton=$('theme');
-    themeButton.textContent=theme==='dark'?'浅色模式':'深色模式';
+    themeButton.textContent=t(theme==='dark'?'浅色模式':'深色模式');
     themeButton.setAttribute('aria-label',themeButton.textContent);
-    $('name').textContent=selected.name;
-    $('state-copy').textContent=selected.labels[state];
+    $('name').textContent=t(selected.name);
+    $('state-copy').textContent=t(selected.labels[state]);
+    screen.label=t(selected.labels[state]);
     screen.icon=selected.id;screen.state=state;screen.theme=theme;
     screen.size=selected.id==='cloud'?208:188;
-    for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.state===state));
-    for(const [id,{button,icon}] of cards){
+    for(const b of bar.children){b.setAttribute('aria-pressed',String(b.dataset.state===state));b.textContent=t(states[b.dataset.state]);}
+    for(const [id,{button,icon,label,item}] of cards){
+      label.textContent=t(item.name);
+      button.setAttribute('aria-label',I.lang==='en'?item.en:item.name+' · '+item.en);
       button.setAttribute('aria-pressed',String(id===selected.id));
       icon.theme=theme;
     }
@@ -519,7 +570,7 @@ h1 span{display:block}
     const icon=document.createElement('living-icon');
     icon.decorative=true;icon.icon=item.id;icon.state=item.defaultState;icon.size=item.id==='cloud'?74:64;
     const label=document.createElement('span');label.className='card-name';label.textContent=item.name;
-    demo.append(icon);button.append(demo,label);gallery.append(button);cards.set(item.id,{button,icon});
+    demo.append(icon);button.append(demo,label);gallery.append(button);cards.set(item.id,{button,icon,label,item});
     button.addEventListener('click',()=>{
       selected=item;state=item.defaultState;refresh();
       if(window.innerWidth<=740 || Math.abs($('exhibit').getBoundingClientRect().top)>window.innerHeight*.65){
@@ -536,9 +587,10 @@ h1 span{display:block}
   $('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';refresh();});
   $('copy').addEventListener('click',async()=>{
     const text=$('prompt').textContent.trim(),extra=$('fallback');
-    try {await navigator.clipboard.writeText(text);$('copy-status').textContent='已复制提示词。';extra.hidden=true;}
-    catch {extra.hidden=false;extra.value=text;extra.focus();extra.select();$('copy-status').textContent='可在下方手动复制。';}
+    try {await navigator.clipboard.writeText(text);$('copy-status').textContent=t('已复制提示词。');extra.hidden=true;}
+    catch {extra.hidden=false;extra.value=text;extra.focus();extra.select();$('copy-status').textContent=t('可在下方手动复制。');}
   });
+  I.onChange(()=>{$('copy-status').textContent='';refresh();});
   refresh();
 })();
 </script>
