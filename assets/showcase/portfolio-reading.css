@@ -125,7 +125,7 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 54rem) {
     /* One heading track, then one track per personal project. */
-    .portfolio-layout { grid-template-rows: auto repeat(5, minmax(var(--project-row-size), 1fr)); align-items: stretch; }
+    .portfolio-layout { grid-template-rows: auto repeat(6, minmax(var(--project-row-size), 1fr)); align-items: stretch; }
     .project-section, .project-list, .career-list { grid-template-rows: subgrid; align-content: normal; row-gap: normal; }
     #work { grid-column: 1; grid-row: 1 / -1; }
     .project-list { grid-row: 2 / -1; }
@@ -137,3 +137,8 @@ a:hover { color: var(--focus); text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
   .project-row-link::before { transition: none; }
 }
+
+.living-icons-entry { padding-block: var(--space-2); min-block-size: var(--project-row-size); }
+.living-icons-links { display: flex; flex-wrap: wrap; gap: .375rem .5rem; margin-block-start: .5rem; }
+.living-icons-links a { display: inline-flex; align-items: center; min-block-size: 2rem; padding-inline: .625rem; border: 1px solid currentColor; border-radius: .35rem; color: var(--ink); font-size: .8125rem; font-weight: 600; text-decoration: none; }
+.living-icons-links a:hover, .living-icons-links a:focus-visible { color: var(--focus); background: var(--hover); }
