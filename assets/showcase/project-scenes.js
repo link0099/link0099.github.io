@@ -85,6 +85,7 @@ function showSlide(index,revealThumb=false){
   if(index<0||index>=slides.length)return
   current=index
   const pic=slides[index], position=(index+1)+' / '+slides.length
+  stage.style.setProperty('--image-ratio',String(Number(pic.getAttribute('width'))/Number(pic.getAttribute('height')) || 1.6))
   slides.forEach((slide,i)=>{slide.hidden=i!==index})
   thumbs.forEach((button,i)=>button.setAttribute('aria-current',String(i===index)))
   const zh=lang==='zh-CN'

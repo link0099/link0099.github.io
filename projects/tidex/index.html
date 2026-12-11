@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://link0099.github.io/projects/tidex/">
   <link rel="icon" href="../../assets/portfolio/tidex.png">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=2">
+  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=3">
   <script>try{const mode=localStorage.getItem('link.home.appearance.v2');if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode}catch{}</script>
-  <script src="/assets/showcase/project-scenes.js?v=1" defer></script>
+  <script src="/assets/showcase/project-scenes.js?v=3" defer></script>
 </head>
 <body>
 <main class="wrap" style="--shot-count:5">
@@ -33,15 +33,24 @@
     </div>
   </header>
   <article aria-labelledby="project-title">
+    <header class="project-intro">
     <h1 id="project-title" data-en="Tidex" data-zh="Tidex">Tidex</h1>
     <p class="intro" id="description" data-en="An A-share review workspace for tracking the market, rotating themes, and preparing for the next session." data-zh="A 股盘后复盘工作台。看大盘、追题材、对照连板，把当天的判断写进下一交易日的计划。">An A-share review workspace for tracking the market, rotating themes, and preparing for the next session.</p>
+    </header>
 
     <section id="carousel" aria-label="Product screenshots" aria-roledescription="carousel">
-      <figure>
+      <div class="scene-head">
         <div class="scene" aria-live="polite" aria-atomic="true">
           <h2 id="scene-title">Market overview</h2>
           <p id="scene-description">Review the main indices, market breadth, and daily turnover.</p>
         </div>
+          <div class="steps">
+            <span id="carousel-count">1 / 5</span>
+            <button type="button" class="tool" id="slide-prev" aria-label="Previous screenshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" class="tool" id="slide-next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+      </div>
+      <div class="stage-slot">
         <button id="carousel-stage" type="button" aria-haspopup="dialog" aria-label="Enlarge image: Market overview">
           <img class="slide" id="t-market" src="/assets/showcase/tidex-market.svg" width="1360" height="850" data-en="Market overview · interface mockup" data-zh="大盘行情 · 界面示意" data-title-en="Market overview" data-title-zh="大盘行情" data-copy-en="Review the main indices, market breadth, and daily turnover." data-copy-zh="对照主要指数、全市场涨跌分布和沪深京成交额。" alt="Market overview · interface mockup" decoding="async">
           <img class="slide" id="t-emotion" src="/assets/showcase/tidex-emotion.svg" width="1360" height="850" data-en="Short-term sentiment · interface mockup" data-zh="短线情绪 · 界面示意" data-title-en="Short-term sentiment" data-title-zh="短线情绪" data-copy-en="Compare limit-up, limit-down, failed limit-ups, and continuation rates." data-copy-zh="把涨停、跌停、炸板和晋级率放在一起看。" alt="Short-term sentiment · interface mockup" decoding="async" loading="lazy" hidden>
@@ -49,14 +58,7 @@
           <img class="slide" id="t-ladder" src="/assets/showcase/tidex-ladder.svg" width="1360" height="850" data-en="Limit-up streaks · interface mockup" data-zh="连板梯队 · 界面示意" data-title-en="Limit-up streaks" data-title-zh="连板梯队" data-copy-en="Follow the stocks extending a streak and see where earlier runs broke down." data-copy-zh="查看连板高度，追踪晋级、断板与反包。" alt="Limit-up streaks · interface mockup" decoding="async" loading="lazy" hidden>
           <img class="slide" id="t-notes" src="/assets/showcase/tidex-notes.svg" width="1360" height="850" data-en="Review notes · interface mockup" data-zh="复盘笔记 · 界面示意" data-title-en="Review notes" data-title-zh="复盘笔记" data-copy-en="Separate today’s observations from the conditions you want to check tomorrow." data-copy-zh="分开记录当天观察和下一交易日的验证计划。" alt="Review notes · interface mockup" decoding="async" loading="lazy" hidden>
         </button>
-        <figcaption class="carousel-foot">
-          <div class="steps">
-            <span id="carousel-count">1 / 5</span>
-            <button type="button" class="tool" id="slide-prev" aria-label="Previous screenshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-            <button type="button" class="tool" id="slide-next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
-        </figcaption>
-      </figure>
+      </div>
       <div id="thumbnails" class="thumbnails" role="group" aria-label="Screenshot thumbnails">
         <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="true" aria-label="1 / 5 · Market overview" data-index="0"><img src="/assets/showcase/tidex-market.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
         <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="2 / 5 · Short-term sentiment" data-index="1"><img src="/assets/showcase/tidex-emotion.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>

@@ -24,9 +24,9 @@ if (!doNotTrack) {
 }
 </script>
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=2">
+  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=3">
   <script>try{const mode=localStorage.getItem('link.home.appearance.v2');if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode}catch{}</script>
-  <script src="/assets/showcase/project-scenes.js?v=1" defer></script>
+  <script src="/assets/showcase/project-scenes.js?v=3" defer></script>
 </head>
 <body>
 <main class="wrap" style="--shot-count:2">
@@ -43,27 +43,29 @@ if (!doNotTrack) {
     </div>
   </header>
   <article aria-labelledby="project-title">
+    <header class="project-intro">
     <h1 id="project-title" data-en="Immortal Idle" data-zh="挂机修仙传">Immortal Idle</h1>
     <p class="intro" id="description" data-en="An idle cultivation game in development. Gather resources, grow your character, and build up your retreat." data-zh="一款开发中的修仙放置游戏。在洞府里积累资源、培养角色，逐步推进修行。">An idle cultivation game in development. Gather resources, grow your character, and build up your retreat.</p>
+    </header>
 
     <section id="carousel" aria-label="Product screenshots" aria-roledescription="carousel">
-      <figure>
+      <div class="scene-head">
         <div class="scene" aria-live="polite" aria-atomic="true">
           <h2 id="scene-title">Cultivation retreat</h2>
           <p id="scene-description">Concept art for the retreat where daily cultivation and character growth begin.</p>
         </div>
-        <button id="carousel-stage" type="button" aria-haspopup="dialog" aria-label="Enlarge image: Cultivation retreat">
-          <img class="slide" id="cave" src="/assets/portfolio/cave.jpg" width="960" height="671" data-en="Cultivation retreat · concept art" data-zh="洞府场景原画" data-title-en="Cultivation retreat" data-title-zh="洞府" data-copy-en="Concept art for the retreat where daily cultivation and character growth begin." data-copy-zh="洞府场景原画，也是日常修行和角色养成的起点。" alt="Cultivation retreat · concept art" decoding="async">
-          <img class="slide" id="market" src="/assets/portfolio/market.jpg" width="960" height="671" data-en="Market town · concept art" data-zh="坊市场景原画" data-title-en="Market town" data-title-zh="坊市" data-copy-en="Concept art for the market, one of the settings for cultivation activities." data-copy-zh="坊市场景原画，用于承载游戏中的修仙活动。" alt="Market town · concept art" decoding="async" loading="lazy" hidden>
-        </button>
-        <figcaption class="carousel-foot">
           <div class="steps">
             <span id="carousel-count">1 / 2</span>
             <button type="button" class="tool" id="slide-prev" aria-label="Previous screenshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
             <button type="button" class="tool" id="slide-next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
-        </figcaption>
-      </figure>
+      </div>
+      <div class="stage-slot">
+        <button id="carousel-stage" type="button" aria-haspopup="dialog" aria-label="Enlarge image: Cultivation retreat">
+          <img class="slide" id="cave" src="/assets/portfolio/cave.jpg" width="960" height="671" data-en="Cultivation retreat · concept art" data-zh="洞府场景原画" data-title-en="Cultivation retreat" data-title-zh="洞府" data-copy-en="Concept art for the retreat where daily cultivation and character growth begin." data-copy-zh="洞府场景原画，也是日常修行和角色养成的起点。" alt="Cultivation retreat · concept art" decoding="async">
+          <img class="slide" id="market" src="/assets/portfolio/market.jpg" width="960" height="671" data-en="Market town · concept art" data-zh="坊市场景原画" data-title-en="Market town" data-title-zh="坊市" data-copy-en="Concept art for the market, one of the settings for cultivation activities." data-copy-zh="坊市场景原画，用于承载游戏中的修仙活动。" alt="Market town · concept art" decoding="async" loading="lazy" hidden>
+        </button>
+      </div>
       <div id="thumbnails" class="thumbnails" role="group" aria-label="Screenshot thumbnails">
         <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="true" aria-label="1 / 2 · Cultivation retreat" data-index="0"><img src="/assets/portfolio/cave.jpg" alt="" width="960" height="671" loading="lazy" draggable="false"></button>
         <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="2 / 2 · Market town" data-index="1"><img src="/assets/portfolio/market.jpg" alt="" width="960" height="671" loading="lazy" draggable="false"></button>
