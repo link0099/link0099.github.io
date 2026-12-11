@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tidex | Link</title>
   <meta name="description" content="Tidex 把大盘情绪、题材轮动、连板梯队和复盘计划放在同一个 A 股盘后工作台。">
-  <meta name="theme-color" content="#fafaf9">
   <meta property="og:title" content="Tidex | Link">
   <meta property="og:description" content="Tidex 把大盘情绪、题材轮动、连板梯队和复盘计划放在同一个 A 股盘后工作台。">
   <meta property="og:type" content="website">
@@ -14,58 +13,70 @@
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://link0099.github.io/projects/tidex/">
   <link rel="icon" href="../../assets/portfolio/tidex.png">
-  <link rel="stylesheet" href="../../assets/showcase/portfolio-reading.css?v=grid-8">
-  <link rel="stylesheet" href="../../assets/showcase/project-detail.css?v=detail-4">
-  <script src="../../assets/showcase/showcase.js" defer></script>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=1">
+  <script>try{const mode=localStorage.getItem('link.home.appearance.v2');if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode}catch{}</script>
+  <script src="/assets/showcase/project-scenes.js?v=1" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="reading-wrap site-top">
-    <p class="site-name">Link</p>
-    <nav aria-label="网站导航">
-      <a href="../../index.html?v=detail-4#work" aria-current="location">项目</a>
-      <a href="https://github.com/link0099" target="_blank" rel="noopener">GitHub</a>
-      <a href="../../blog/index.html" aria-label="博客（已停更）">博客<span class="nav-status">（已停更）</span></a>
-    </nav>
-    <p class="site-bio" id="about">建筑学专业，7 年产品经理职业经历，B 端、C 端产品都做过，也创过业。</p>
+<main class="wrap" style="--shot-count:5">
+  <header class="top">
+    <a class="back" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span id="back-label">Back to home</span></a>
+    <div class="tools">
+      <button type="button" class="tool" id="language" aria-label="Switch to Chinese">中文</button>
+      <button type="button" class="tool" id="appearance" aria-expanded="false" aria-controls="appearance-options" aria-label="Appearance · System"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></button>
+      <div class="menu" id="appearance-options" hidden>
+        <button type="button" data-choice="system" aria-pressed="true"><span data-label>System</span><span aria-hidden="true">✓</span></button>
+        <button type="button" data-choice="light" aria-pressed="false"><span data-label>Light</span><span aria-hidden="true">✓</span></button>
+        <button type="button" data-choice="dark" aria-pressed="false"><span data-label>Dark</span><span aria-hidden="true">✓</span></button>
+      </div>
+    </div>
   </header>
+  <article aria-labelledby="project-title">
+    <h1 id="project-title" data-en="Tidex" data-zh="Tidex">Tidex</h1>
+    <p class="intro" id="description" data-en="An A-share review workspace for tracking the market, rotating themes, and preparing for the next session." data-zh="A 股盘后复盘工作台。看大盘、追题材、对照连板，把当天的判断写进下一交易日的计划。">An A-share review workspace for tracking the market, rotating themes, and preparing for the next session.</p>
 
-  <main class="reading-wrap detail-page" id="main" tabindex="-1">
-    <header class="detail-intro">
-      <a class="detail-return" href="../../index.html?v=detail-4#work"><span aria-hidden="true">←</span>返回主页</a>
-      <h1 class="project-title"><span>Tidex</span> <span class="project-tag">Mac</span> <span class="project-tag">Windows</span></h1>
-      <p>A 股盘后复盘工作台。看大盘、追题材、对照连板，把当天的判断写进下一交易日的计划。</p>
-    </header>
-
-    <section class="detail-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
-      <div class="detail-section-head">
-        <h2 id="walkthrough-title">功能预览</h2>
-        <p class="detail-note">界面示意，使用演示数据。</p>
-      </div>
-      <nav class="tour-tabs" aria-label="功能模块" data-tabs>
-        <a href="#t-market" id="tab-market">大盘行情</a>
-        <a href="#t-emotion" id="tab-emotion">短线情绪</a>
-        <a href="#t-rotation" id="tab-rotation">题材轮动</a>
-        <a href="#t-ladder" id="tab-ladder">连板梯队</a>
-        <a href="#t-notes" id="tab-notes">复盘笔记</a>
-      </nav>
-      <div class="tour-panels" data-panels>
-        <article class="tour-panel detail-split" id="t-market"><div class="tour-visual"><img src="../../assets/showcase/tidex-market.svg" alt="大盘行情界面示意，包含涨跌分布、市场成交额和涨跌停统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>上涨是普遍的，还是集中在少数股票？</h3><p>先对照全市场涨跌分布和主要指数，再看沪深京成交额与前一交易日的变化。指数和多数个股有时会走出不同方向。</p><ul><li>主要指数与全市场涨跌分布</li><li>沪深京成交额对照</li></ul></div></article>
-        <article class="tour-panel detail-split" id="t-emotion"><div class="tour-visual"><img src="../../assets/showcase/tidex-emotion.svg" alt="短线情绪界面示意，显示涨停、跌停、炸板和晋级统计" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>今天短线更活跃，还是更容易亏钱？</h3><p>把涨停、跌停和炸板放在一起看，再对照近期晋级和赚钱效应。竞价与收盘分开看，不把开盘时的强度当成全天结果。</p><ul><li>竞价与收盘强弱对照</li><li>涨停、跌停、炸板与晋级率</li></ul></div></article>
-        <article class="tour-panel detail-split" id="t-rotation"><div class="tour-visual"><img src="../../assets/showcase/tidex-rotation.svg" alt="题材轮动界面示意，按交易日对照各题材表现" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>昨天的热点延续了吗？</h3><p>把多个交易日的题材并排看，分辨一个热点刚启动、正加强，还是已经分歧。找到题材后，再往下看哪些个股在领涨。</p><ul><li>题材表现的跨日对照</li><li>题材个股与影响题材标注</li></ul></div></article>
-        <article class="tour-panel detail-split" id="t-ladder"><div class="tour-visual"><img src="../../assets/showcase/tidex-ladder.svg" alt="连板梯队界面示意，按连板高度排列个股，并标出晋级和断板" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>谁在晋级，谁已经断板？</h3><p>先按连板高度看当天个股，再回查近几天的走势，分辨持续晋级、断板与反包。结合题材和个股定位，理解它为什么值得跟踪。</p><ul><li>连板高度与梯队分布</li><li>晋级、断板、反包的历史轨迹</li></ul></div></article>
-        <article class="tour-panel detail-split" id="t-notes"><div class="tour-visual"><img src="../../assets/showcase/tidex-notes.svg" alt="复盘笔记界面示意，包含今日复盘、下一交易日计划和需要核对的条件" width="1360" height="850" loading="lazy"></div><div class="tour-copy"><h3>明天回看时，能验证今天的哪条判断？</h3><p>把今天的观察和下一交易日的计划分开写，明确还要看什么、什么情况下改变判断。等行情走出来，再回到原来的日期核对。</p><ul><li>按交易日整理复盘和隔日计划</li><li>按自己的方法记录和维护交易模式</li></ul></div></article>
+    <section id="carousel" aria-label="Product screenshots" aria-roledescription="carousel">
+      <figure>
+        <div class="scene" aria-live="polite" aria-atomic="true">
+          <h2 id="scene-title">Market overview</h2>
+          <p id="scene-description">Review the main indices, market breadth, and daily turnover.</p>
+        </div>
+        <button id="carousel-stage" type="button" aria-haspopup="dialog" aria-label="Enlarge image: Market overview">
+          <img class="slide" id="t-market" src="/assets/showcase/tidex-market.svg" width="1360" height="850" data-en="Market overview · interface mockup" data-zh="大盘行情 · 界面示意" data-title-en="Market overview" data-title-zh="大盘行情" data-copy-en="Review the main indices, market breadth, and daily turnover." data-copy-zh="对照主要指数、全市场涨跌分布和沪深京成交额。" alt="Market overview · interface mockup" decoding="async">
+          <img class="slide" id="t-emotion" src="/assets/showcase/tidex-emotion.svg" width="1360" height="850" data-en="Short-term sentiment · interface mockup" data-zh="短线情绪 · 界面示意" data-title-en="Short-term sentiment" data-title-zh="短线情绪" data-copy-en="Compare limit-up, limit-down, failed limit-ups, and continuation rates." data-copy-zh="把涨停、跌停、炸板和晋级率放在一起看。" alt="Short-term sentiment · interface mockup" decoding="async" loading="lazy" hidden>
+          <img class="slide" id="t-rotation" src="/assets/showcase/tidex-rotation.svg" width="1360" height="850" data-en="Theme rotation · interface mockup" data-zh="题材轮动 · 界面示意" data-title-en="Theme rotation" data-title-zh="题材轮动" data-copy-en="Compare themes across trading days and identify the stocks leading each move." data-copy-zh="跨日对照题材表现，查看领涨个股。" alt="Theme rotation · interface mockup" decoding="async" loading="lazy" hidden>
+          <img class="slide" id="t-ladder" src="/assets/showcase/tidex-ladder.svg" width="1360" height="850" data-en="Limit-up streaks · interface mockup" data-zh="连板梯队 · 界面示意" data-title-en="Limit-up streaks" data-title-zh="连板梯队" data-copy-en="Follow the stocks extending a streak and see where earlier runs broke down." data-copy-zh="查看连板高度，追踪晋级、断板与反包。" alt="Limit-up streaks · interface mockup" decoding="async" loading="lazy" hidden>
+          <img class="slide" id="t-notes" src="/assets/showcase/tidex-notes.svg" width="1360" height="850" data-en="Review notes · interface mockup" data-zh="复盘笔记 · 界面示意" data-title-en="Review notes" data-title-zh="复盘笔记" data-copy-en="Separate today’s observations from the conditions you want to check tomorrow." data-copy-zh="分开记录当天观察和下一交易日的验证计划。" alt="Review notes · interface mockup" decoding="async" loading="lazy" hidden>
+        </button>
+        <figcaption class="carousel-foot">
+          <div class="steps">
+            <span id="carousel-count">1 / 5</span>
+            <button type="button" class="tool" id="slide-prev" aria-label="Previous screenshot" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" class="tool" id="slide-next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+      <div id="thumbnails" class="thumbnails" role="group" aria-label="Screenshot thumbnails">
+        <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="true" aria-label="1 / 5 · Market overview" data-index="0"><img src="/assets/showcase/tidex-market.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
+        <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="2 / 5 · Short-term sentiment" data-index="1"><img src="/assets/showcase/tidex-emotion.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
+        <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="3 / 5 · Theme rotation" data-index="2"><img src="/assets/showcase/tidex-rotation.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
+        <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="4 / 5 · Limit-up streaks" data-index="3"><img src="/assets/showcase/tidex-ladder.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
+        <button type="button" class="thumb" aria-controls="carousel-stage" aria-current="false" aria-label="5 / 5 · Review notes" data-index="4"><img src="/assets/showcase/tidex-notes.svg" alt="" width="1360" height="850" loading="lazy" draggable="false"></button>
       </div>
     </section>
-
-    <section class="detail-workflow" id="workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">一轮盘后复盘</h2>
-      <ol class="workflow-list">
-        <li><h3>先核对行情</h3><p>看涨跌分布、成交额和短线情绪，知道今天的市场是什么状态。</p></li>
-        <li><h3>再记下判断</h3><p>把热点经过和关键个股放回时间线，写下你对延续或切换的解释。</p></li>
-        <li><h3>最后写计划</h3><p>给下一交易日留下一份能检验的观察清单，第二天再回头核对。</p></li>
-      </ol>
-    </section>
-  </main>
+  </article>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-caption">
+  <div class="viewer-inner">
+    <img id="viewer-image" alt="">
+    <div class="viewer-bar">
+      <div class="viewer-meta"><span id="viewer-caption"></span><span id="viewer-count"></span></div>
+      <button type="button" class="tool" id="prev" aria-label="Previous screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="tool" id="next" aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" class="tool" id="close" autofocus aria-label="Close preview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
