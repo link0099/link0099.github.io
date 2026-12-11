@@ -1,9 +1,8 @@
-:root{color-scheme:light;--bg:#f8f8f5;--ink:#232423;--muted:#606367;--focus:#535e7b;--hover:#edede8;--panel:#f9f9f6;--line:#dcdeda;--halo1:#e8ebf1;--halo2:#f2ece3;--shadow:#24294122;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#171819;--ink:#f1f2ee;--muted:#b3b8bb;--focus:#c0c9df;--hover:#272b2e;--panel:#26282b;--line:#393d42;--halo1:#1f232d;--halo2:#211f26;--shadow:#0007}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#171819;--ink:#f1f2ee;--muted:#b3b8bb;--focus:#c0c9df;--hover:#272b2e;--panel:#26282b;--line:#393d42;--halo1:#1f232d;--halo2:#211f26;--shadow:#0007}
+:root{color-scheme:light;--bg:#f8f8f5;--ink:#232423;--muted:#606367;--focus:#535e7b;--hover:#edede8;--panel:#f9f9f6;--line:#dcdeda;--shadow:#24294122;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#171819;--ink:#f1f2ee;--muted:#b3b8bb;--focus:#c0c9df;--hover:#272b2e;--panel:#26282b;--line:#393d42;--shadow:#0007}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171819;--ink:#f1f2ee;--muted:#b3b8bb;--focus:#c0c9df;--hover:#272b2e;--panel:#26282b;--line:#393d42;--shadow:#0007}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px var(--font);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:absolute;inset:0 0 auto;height:min(65vh,550px);pointer-events:none;background:radial-gradient(ellipse at 95% 0%,var(--halo1),transparent 62%),radial-gradient(ellipse at 5% 0%,var(--halo2),transparent 56%);mask-image:linear-gradient(#000a,transparent)}
 .wrap{position:relative;width:min(calc(100% - 64px),900px);margin:auto;padding:clamp(16px,3.2dvh,32px) 14px clamp(12px,2.2dvh,24px)}
 .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
 a{color:inherit;text-decoration:none}
@@ -57,7 +56,7 @@ body:has(#viewer[open]){overflow:hidden}
 #viewer-count{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){#carousel #carousel-stage{border-radius:8px}.thumbnails{gap:6px}.viewer-bar{padding-left:9px}.viewer-bar .tool{min-width:34px;padding-inline:6px}#viewer{max-width:calc(100% - 24px)}}
 
-/* Keep the project header and gallery on the homepage reading column. */
+/* Keep the header, gallery controls and screenshot on one shared canvas. */
 #carousel{min-width:0}
 .scene-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;min-width:0}
 .scene{min-width:0}
@@ -91,5 +90,31 @@ body:has(#viewer[open]){overflow:hidden}
   #carousel #carousel-stage{width:min(100%,calc(max(280px,100dvh - 173px) * var(--image-ratio,1.6)))}
 }
 @media(min-width:760px) and (max-height:620px){.wrap{padding-block:12px}.thumbnails{gap:6px}}
+/* Use the actual space below the header rather than sizing from a fixed reading width. */
+@media(min-width:900px) and (min-height:500px){
+  .wrap{
+    --canvas-top:clamp(14px,2.5dvh,26px);
+    --canvas-bottom:clamp(14px,2.2dvh,22px);
+    --project-gap:clamp(16px,2.6dvh,27px);
+    --gallery-gap:clamp(14px,1.6vw,24px);
+    --rail-width:clamp(66px,calc((100dvh - 187px) / 4),96px);
+    --stage-budget:calc(100dvh - var(--canvas-top) - var(--canvas-bottom) - 48px - var(--project-gap) - 36px - 10px);
+    width:min(calc(100% - clamp(40px,9vw,180px)),calc(var(--stage-budget) * var(--gallery-ratio,1.6) + var(--rail-width) + var(--gallery-gap)),1760px);
+    height:100dvh;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr);
+    padding:var(--canvas-top) 0 var(--canvas-bottom);
+  }
+  .wrap article{display:grid;grid-template-rows:minmax(0,1fr);min-height:0;margin-top:var(--project-gap)}
+  #carousel{grid-template-columns:var(--rail-width) minmax(0,1fr);grid-template-rows:minmax(36px,auto) minmax(0,1fr);column-gap:var(--gallery-gap)}
+  .stage-slot{min-height:0;container-type:size}
+  #carousel #carousel-stage{
+    width:min(100%,calc(100cqh * var(--image-ratio,var(--gallery-ratio,1.6))));
+    max-height:100%;
+    aspect-ratio:var(--image-ratio,var(--gallery-ratio,1.6));
+  }
+  .thumbnails{align-self:start}
+}
+
 @media(max-width:400px){.scene-head .steps .tool{min-width:32px}.steps span{margin-right:3px}}
 @media(prefers-reduced-motion:reduce){.thumb{transition:none}}

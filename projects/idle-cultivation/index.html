@@ -24,12 +24,15 @@ if (!doNotTrack) {
 }
 </script>
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=6">
+  <link rel="stylesheet" href="/assets/showcase/portfolio-air.css?v=1">
+  <script src="/assets/showcase/portfolio-air.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/showcase/project-scenes.css?v=8">
   <script>try{const mode=localStorage.getItem('link.home.appearance.v2');if(mode==='light'||mode==='dark')document.documentElement.dataset.theme=mode}catch{}</script>
   <script src="/assets/showcase/project-scenes.js?v=3" defer></script>
 </head>
 <body>
-<main class="wrap" style="--shot-count:2">
+<div class="air" aria-hidden="true"><div class="stars" id="stars"></div></div>
+<main class="wrap" style="--shot-count:2;--gallery-ratio:(960 / 671)">
   <header class="top">
     <a class="back" href="/" aria-labelledby="back-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span id="back-label" class="sr-only">Back to home</span></a>
     <div class="project-intro idle">

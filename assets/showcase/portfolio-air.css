@@ -1,0 +1,11 @@
+/* Shared atmospheric backdrop for the homepage and featured project pages. */
+:root{--halo1:#e0e6f4;--halo2:#f1e8dc;--star:#8797b9}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--halo1:#212633;--halo2:#22212b;--star:#b9c7eb}}
+:root[data-theme=dark]{--halo1:#212633;--halo2:#22212b;--star:#b9c7eb}
+.air{position:absolute;top:0;left:0;right:0;height: min(70vh,620px);pointer-events:none;overflow:hidden;z-index:0;mask-image:linear-gradient(#000 66%,transparent)}
+.air::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(ellipse at 89% 12%,var(--halo1),transparent 49%),radial-gradient(ellipse at 12% 7%,var(--halo2),transparent 39%);animation:drift 25s ease-in-out infinite alternate}
+.stars{position:absolute;inset:0}
+.stars i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:var(--star);opacity:.33;animation:twinkle 7s var(--delay) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-2%,3%,0) scale(1.06)}}
+@keyframes twinkle{from{opacity:.13}to{opacity:.48}}
+@media(prefers-reduced-motion:reduce){.air::before,.stars i{animation:none}}
