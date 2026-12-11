@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Link — independent product maker. Personal products, open-source tools and selected product work.">
 <title>Link — Projects</title>
 <meta name="page-type" content="software">
@@ -18,7 +19,9 @@
 <link rel="alternate" type="application/rss+xml" title="Link's Log RSS" href="/index.xml">
 
 <script>
-try{const t=localStorage.getItem('link.home.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}
+// Use a new preference key so the rollout starts in System mode.
+const homeThemeKey='link.home.appearance.v2';
+try{const t=localStorage.getItem(homeThemeKey);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}
 </script>
 <style>
 :root{color-scheme:light;--bg:#f8f8f5;--ink:#232423;--muted:#606367;--focus:#535e7b;--row:transparent;--row-active:#edede8;--pill:#e9e9e6;--pilltext:#515257;--panel:#f9f9f6;--line:#dcdeda;--halo1:#e0e6f4;--halo2:#f1e8dc;--star:#8797b9;--shadow:#24294122;--ease:cubic-bezier(.22,.7,.24,1);--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -34,7 +37,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .stars i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:var(--star);opacity:.33;animation:twinkle 7s var(--delay) ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-2%,3%,0) scale(1.06)}}
 @keyframes twinkle{from{opacity:.13}to{opacity:.48}}
-.wrap{width:min(calc(100% - 64px),49rem);position:relative;margin:auto;padding:clamp(58px,11vh,118px) 0 85px}
+.wrap{width:min(calc(100% - 64px),900px);position:relative;margin:auto;padding:clamp(58px,11vh,118px) 0 85px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;margin-bottom:clamp(42px,7vh,66px);padding-inline:14px}
 h1{font-size:clamp(60px,9vw,94px);line-height:.93;letter-spacing:-.087em;font-weight:680}
 h1 span{color:var(--focus)}
@@ -257,7 +260,7 @@ button.addEventListener('click',()=>show(menu.hidden));
 menu.addEventListener('click',e=>{
  const option=e.target.closest('[data-mode]');if(!option)return;
  mode=option.dataset.mode;
- try{if(mode==='system')localStorage.removeItem('link.home.theme');else localStorage.setItem('link.home.theme',mode)}catch{}
+ try{if(mode==='system')localStorage.removeItem(homeThemeKey);else localStorage.setItem(homeThemeKey,mode)}catch{}
  paintTheme();show(false,true);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();show(false,true)}});
