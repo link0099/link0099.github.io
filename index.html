@@ -126,6 +126,7 @@ h1 span{color:var(--focus)}
 .tool:is(:hover,:focus-visible):not([aria-expanded=true])+.tool-tip{visibility:visible;opacity:1;transform:translate(-50%,0)}
 .tool-item:has(#blog-link) .tool:is(:hover,:focus-visible)+.tool-tip{transform:none}
 @media(max-width:600px){.tools{gap:2px}.tool{min-width:34px;height:36px;padding-inline:6px}.menu{top:42px}}
+@media(max-width:360px){.intro{grid-template-columns:1fr;row-gap:6px}.tools{grid-column:1;grid-row:2;justify-self:start}.bio{grid-row:3;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -171,8 +172,9 @@ h1 span{color:var(--focus)}
 <div class="tools">
 <div class="tool-item"><button type="button" class="tool" id="language" lang="zh-Hans" aria-label="切换到中文">中文</button><span class="tool-tip" aria-hidden="true" id="tip-language">切换到中文</span></div>
 <div class="tool-item"><button type="button" class="tool" id="appearance" aria-label="Appearance" aria-expanded="false" aria-controls="theme-options"></button><span class="tool-tip" aria-hidden="true" id="tip-appearance">Appearance</span></div>
+<div class="tool-item"><a class="tool" id="weekly-link" href="/post/%E5%A5%BD%E7%8E%A9%E6%94%B6%E5%BD%95/%E6%AF%8F%E5%91%A8%E5%A5%BD%E7%8E%A9/index.html" aria-label="Weekly finds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18.7 11.5a7.8 7.8 0 1 1-7.1-7.2M7.8 13.2a3.5 3.5 0 0 0 5.9 0m-6.4-3h.1m6.5 0h.1M18 2.8c.25 2.75 1.45 3.95 4.2 4.2-2.75.25-3.95 1.45-4.2 4.2-.25-2.75-1.45-3.95-4.2-4.2 2.75-.25 3.95-1.45 4.2-4.2Z"/></svg></a><span class="tool-tip" aria-hidden="true" id="tip-weekly">Weekly finds</span></div>
 <div class="tool-item"><a class="tool" id="profile-link" href="https://github.com/link0099" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.28.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.74 10.74 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v2.45c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a><span class="tool-tip" aria-hidden="true" id="tip-profile">GitHub</span></div>
-<div class="tool-item"><a class="tool" id="blog-link" href="https://link0099.github.io/blog/index.html" target="_blank" rel="noopener noreferrer" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12H6a2 2 0 0 0 0 4h12M4 20V6a2 2 0 0 1 2-2m2 5h6m-6 4h4"/></svg></a><span class="tool-tip" aria-hidden="true" id="tip-blog">Blog</span></div>
+<div class="tool-item"><a class="tool" id="blog-link" href="/blog/index.html" aria-label="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v12H6a2 2 0 0 0 0 4h12M4 20V6a2 2 0 0 1 2-2m2 5h6m-6 4h4"/></svg></a><span class="tool-tip" aria-hidden="true" id="tip-blog">Blog</span></div>
 <div class="menu" id="theme-options" aria-label="Appearance" role="group" hidden></div>
 </div>
 <p class="bio" id="bio">I studied architecture, spent 7 years as a product manager in B2B and B2C, and started a business</p>
@@ -189,6 +191,7 @@ const glyphs={
  light:glyph('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>'),
  dark:glyph('<path d="M20.5 14.5a8.6 8.6 0 0 1-11-11 8.75 8.75 0 1 0 11 11Z"/>'),
  link:glyph('<path d="M7 17 17 7M8 7h9v9"/>'),
+ next:glyph('<path d="m10 7 5 5-5 5"/>'),
  check:glyph('<path d="m5 12 4 4L19 6"/>','check')
 };
 const works=[
@@ -218,7 +221,9 @@ const menu=$('#theme-options'),button=$('#appearance');
 const modes={system:['System','跟随系统'],light:['Light','浅色'],dark:['Dark','深色']};
 function row([id,en,zh,url]){
  const [name,description,...tags]=lang==='en'?en:zh;
- return '<li class="entry '+id+'"><a class="project" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-labelledby="name-'+id+'" aria-describedby="desc-'+id+'"><span class="mark" aria-hidden="true">'+iconArt[id]+'</span><div><div class="line"><h3 class="name" id="name-'+id+'">'+name+'</h3><div class="tags">'+tags.map((label,i)=>'<span class="tag'+(i===0?' kind':'')+'">'+label+'</span>').join('')+'</div></div><p class="desc" id="desc-'+id+'">'+description+'</p></div><span class="cue" aria-hidden="true">'+glyphs.link+'</span></a>'+
+ const external=new URL(url,blog).origin!==new URL(blog).origin;
+ const target=external?' target="_blank" rel="noopener noreferrer"':'';
+ return '<li class="entry '+id+'"><a class="project" href="'+url+'"'+target+' aria-labelledby="name-'+id+'" aria-describedby="desc-'+id+'"><span class="mark" aria-hidden="true">'+iconArt[id]+'</span><div><div class="line"><h3 class="name" id="name-'+id+'">'+name+'</h3><div class="tags">'+tags.map((label,i)=>'<span class="tag'+(i===0?' kind':'')+'">'+label+'</span>').join('')+'</div></div><p class="desc" id="desc-'+id+'">'+description+'</p></div><span class="cue" aria-hidden="true">'+(external?glyphs.link:glyphs.next)+'</span></a>'+
  '</li>';
 }
 function setTip(control,label,value){
@@ -234,6 +239,7 @@ function paint(){
  setTip('#language','#tip-language',loc('Switch to Chinese','切换到英文'));
  setTip('#profile-link','#tip-profile',loc('GitHub profile','访问 GitHub 主页'));
  setTip('#blog-link','#tip-blog',loc('Read the blog','查看博客'));
+ setTip('#weekly-link','#tip-weekly',loc('Weekly finds','每周文章收录'));
  $('#personal-heading').textContent=loc('Personal projects','个人产品');
  $('#career-heading').textContent=loc('Professional projects','职业项目');
  $('#personal').innerHTML=works.slice(0,6).map(row).join('');

@@ -83,15 +83,15 @@ h1 span{display:block}
       <h1 id="hero-title">Minimal in form.<span>Alive in motion.</span></h1>
       <p class="hero-copy">Natural motion makes waiting, success, and errors easy to read.</p>
       <div class="hero-actions">
-        <a class="primary" href="studio.html" data-li-link>Open Studio <span aria-hidden="true">↗</span></a>
-        <a class="secondary" href="https://github.com/link0099/living-icons">Skill on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="primary" href="studio.html" data-li-link>Open Studio <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="https://github.com/link0099/living-icons" target="_blank" rel="noopener noreferrer">Skill on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="exhibit" id="exhibit">
-      <div class="stage" id="motion-stage"><living-icon id="specimen" icon="mail" state="idle" theme="dark" size="188" action></living-icon></div>
-      <div class="exhibit-meta"><p class="exhibit-title" id="name">Delivery</p><span class="status" id="state-copy" aria-live="polite">Ready to send</span></div>
+      <div class="stage" id="motion-stage"><living-icon id="specimen" icon="cloud" state="success" theme="dark" size="208" action></living-icon></div>
+      <div class="exhibit-meta"><p class="exhibit-title" id="name">Cloud sync</p><span class="status" id="state-copy" aria-live="polite">All ideas synced</span></div>
       <div class="statebar" id="statebar" role="group" aria-label="Preview state">
-        <button type="button" data-state="idle" aria-pressed="true">Idle</button><button type="button" data-state="active" aria-pressed="false">In progress</button><button type="button" data-state="success" aria-pressed="false">Success</button><button type="button" data-state="error" aria-pressed="false">Error</button>
+        <button type="button" data-state="idle" aria-pressed="false">Idle</button><button type="button" data-state="active" aria-pressed="false">In progress</button><button type="button" data-state="success" aria-pressed="true">Success</button><button type="button" data-state="error" aria-pressed="false">Error</button>
       </div>
     </div>
   </section>
@@ -541,7 +541,7 @@ window.LivingLocale=(()=>{
   const screen=$('specimen'),bar=$('statebar'),gallery=$('gallery');
   const catalog=api.catalog;
   const cards=new Map();
-  let theme='dark',selected=catalog.find(i=>i.id==='mail'),state=selected.defaultState;
+  let theme='dark',selected=catalog.find(i=>i.id==='cloud'),state=selected.defaultState;
   const choices=['idle','active','success','error'];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function refresh(){
