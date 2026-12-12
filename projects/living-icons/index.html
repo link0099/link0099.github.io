@@ -1,53 +1,106 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Living Icons</title>
+<title>Living Icons — Living Minimalism by Link</title>
+<meta name="description" content="Living Icons by Link. Explore Living Minimalism through interactive motion icons and an open design skill.">
 <style>
 *{box-sizing:border-box}
-body{--ink:#202127;--quiet:#6e7077;margin:0;background:#faf9f6;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;transition:background .35s,color .35s}
-body.dark{--ink:#f6f5f1;--quiet:#a2a5af;background:#17191d;color-scheme:dark}
-header,nav,main,#states,#shelf{display:flex;align-items:center}
-header{justify-content:space-between;padding:0 5vw;height:84px}
-nav{gap:clamp(16px,2.6vw,38px)}
-h1{font-size:22px;letter-spacing:-1px;font-weight:600}
-a,button{font:inherit;text-decoration:none;color:inherit;background:transparent;border:none;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .2s,transform .3s}
+body{--ink:#232428;--sub:#62656d;--line:#dededb;--paper:#faf9f6;margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.dark{--ink:#f0f1f4;--sub:#adb1b9;--paper:#17191d;--line:#34373d;color-scheme:dark}
+header,main,footer{width:min(1120px,88%);margin:auto}
+header,nav,.flex,footer,#states,#shelf,.signature{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:24px 0}
+nav,.flex{gap:clamp(16px,2.6vw,36px)}
+.signature{gap:10px;font-weight:600;font-size:18px;letter-spacing:-.05em}
+.signature i{font:italic 29px Georgia;letter-spacing:-.09em}
+a,button{font:inherit;text-decoration:none;color:inherit;background:transparent;border:none;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .25s,transform .25s}
 a:hover,button:hover{color:var(--ink);transform:translateY(-2px)}
-nav,#states{color:var(--quiet)}
-#studio,button[aria-pressed=true]{color:var(--ink);font-weight:550}
-main{min-height:calc(100svh - 84px);flex-direction:column;justify-content:center;padding:0 12px 7vh}
-#stage{height:clamp(218px,36vh,400px);display:grid;place-items:center}
-h2{font:normal clamp(40px,5.2vw,72px)/1.18 Georgia,"Songti SC",serif;letter-spacing:-.055em;margin:0 0 12px}
-:lang(zh-CN) h2{font-size:clamp(32px,4vw,52px);letter-spacing:.03em}
-#states{gap:clamp(16px,2.4vw,38px);justify-content:center}
-#states button{position:relative}
-[aria-pressed=true]:after{content:"";position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--ink)}
-#shelf{gap:clamp(6px,1.6vw,26px);margin-top:clamp(32px,9vh,110px)}
-#shelf button{position:relative;width:54px;height:64px;padding-bottom:8px}
-#shelf button:hover,#shelf button[aria-pressed=true]{transform:translateY(-4px) scale(1.14)}
-#shelf living-icon{pointer-events:none}
-@media(max-width:680px){
-header{height:68px;font-size:13px}h1{font-size:18px}nav{gap:12px}
-main{min-height:calc(100svh - 68px)}
-#states{font-size:12px;gap:0;width:min(100%,400px);justify-content:space-between}
-#shelf{width:min(100%,440px);gap:0;justify-content:space-between}
-#shelf button{width:11%;height:48px;min-width:0}
-#shelf living-icon{scale:.74;flex-shrink:0}
+nav,footer,#states{font-size:14px;color:var(--sub)}
+nav a:last-child,button[aria-pressed=true]{color:var(--ink);font-weight:550}
+h1,h2,h3,p,figure{margin:0}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(56px,9vh,110px) 0 clamp(76px,12vh,144px)}
+h1,h2{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;line-height:1.04;letter-spacing:-.06em}
+h1{font-size:clamp(60px,7.8vw,106px);white-space:nowrap}
+h1 em,h2 em{font-weight:400}
+.kicker{font-size:13px;color:var(--sub);margin-bottom:22px;letter-spacing:.035em}
+.tag{font-size:clamp(20px,1.95vw,27px);font-weight:500;letter-spacing:-.035em;margin:21px 0 10px}
+.intro,.description{max-width:45ch;color:var(--sub);font-size:16px;line-height:1.8;text-wrap:pretty}
+:lang(zh-CN) .intro{max-width:26em}
+:lang(zh-CN) .tag{letter-spacing:.025em}
+.flex{margin-top:28px;font-size:14px}
+.primary{background:var(--ink);color:var(--paper);padding:0 22px;border-radius:30px}
+.primary:hover{color:var(--paper)}
+figure{text-align:center;min-width:0}
+#stage{display:grid;place-items:center;height:266px}
+#name{font-size:18px;letter-spacing:-.02em;font-weight:550;margin:8px 0 2px}
+#states{justify-content:center;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
+#states button,#shelf button{position:relative}
+[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+#shelf{justify-content:space-between;max-width:470px;margin:29px auto 0}
+#shelf button{width:11%;min-width:0;height:58px;padding-bottom:9px}
+#shelf button:hover,#shelf button[aria-pressed=true]{transform:translateY(-3px) scale(1.13)}
+#shelf living-icon{pointer-events:none;flex-shrink:0}
+.story,.use{border-top:1px solid var(--line);padding:72px 0;display:grid;grid-template-columns:42% 1fr;gap:8%}
+h2{font-size:clamp(38px,4.3vw,58px)}
+:lang(zh-CN) h2{font-size:clamp(30px,3.3vw,44px);letter-spacing:.015em;line-height:1.25}
+.story .description{color:var(--ink);font-size:18px;max-width:48ch}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding-bottom:80px}
+.notes h3{font-size:18px;font-weight:550;margin:12px 0 6px;letter-spacing:-.02em}
+.notes p,.use p{color:var(--sub);line-height:1.85}
+.example{display:flex;align-items:center;gap:16px;height:60px}
+.example span{width:34px;height:1px;background:var(--line)}
+.use a{font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){header,main,footer{width:90%}.hero{gap:3%}#shelf living-icon{scale:.85}#states{font-size:13px;gap:12px}.intro{font-size:15px}}
+@media(max-width:760px){
+header{padding:12px 0}nav{font-size:13px;gap:15px}
+.hero,.story,.use,.notes{grid-template-columns:1fr;gap:30px}
+.hero{padding:42px 0 54px}.kicker{margin-bottom:12px}.tag{margin:14px 0 6px}.flex{margin-top:16px}
+h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
+.story,.use{padding:40px 0;gap:18px}.notes{padding-bottom:48px}
+.story .description{font-size:16px}.notes h3{margin-top:4px}
 }
-@media(max-width:365px){header{padding:0 10px}nav{gap:8px;font-size:12px}#states{font-size:11px}}
+@media(max-width:420px){nav{gap:11px;font-size:12px}#shelf living-icon{scale:.73}#states{gap:10px;font-size:12px}.signature i{font-size:25px}.flex{gap:15px}.primary{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>Living Icons</h1><nav><button id="language"></button><button id="theme"></button><a href="https://github.com/link0099/living-icons">GitHub</a><a id="studio" href="studio.html"></a></nav></header>
+<header><a class="signature" href="https://link0099.github.io/" aria-label="Link"><i>Link</i></a>
+<nav><a href="#philosophy" data-copy="理念|Philosophy"></a><button id="language"></button><button id="theme"></button><a href="https://github.com/link0099/living-icons">GitHub ↗</a></nav></header>
 <main>
-<div id="stage"><living-icon id="hero" action></living-icon></div>
-<h2 aria-live="polite"></h2>
-<div id="states" role="group"></div>
-<div id="shelf" role="group"></div>
+<section class="hero">
+<div>
+<p class="kicker" data-copy="Link 原创设计 · 生命化极简主义|Living Minimalism · An original design by Link"></p>
+<h1>Living <em>Icons</em></h1>
+<p class="tag" data-copy="形态极简，运动有生命。|Minimal in form. Alive in motion."></p>
+<p class="intro" data-copy="一套让图标用自身动作表达状态的设计语言。同步时，光在云层间流动。同步失败，云层变暗，落下细雨。|A design language for icons that move like the things they represent. Light travels through a cloud as it syncs. If the sync fails, the cloud darkens and rain begins to fall."></p>
+<div class="flex"><a class="primary" id="studio" href="studio.html" data-copy="打开控制台 ↗|Open Studio ↗"></a><a href="#skill" data-copy="使用 Skill ↓|Use the Skill ↓"></a></div>
+</div>
+<figure><div id="stage"><living-icon id="hero" action></living-icon></div>
+<figcaption id="name" aria-live="polite"></figcaption>
+<div id="states" role="group"></div><div id="shelf" role="group"></div></figure>
+</section>
+<section id="philosophy" class="story">
+<div><p class="kicker" data-copy="设计理念 · Living Minimalism|Design philosophy"></p><h2 data-copy="生命化极简主义|Living Minimalism"></h2></div>
+<p class="description" data-copy="我希望界面安静，图标却有自己的性格。于是我把有机轻拟物与生命化微交互放在一起，用极少的轮廓和光影保留物体的质感，再让动作说清楚发生了什么。|I want the interface to stay quiet while each icon has a character of its own. I pair soft, organic forms with small physical gestures. A few contours and highlights suggest the material. Movement tells you what changed."></p>
+</section>
+<section class="notes">
+<article><div class="example"><living-icon decorative icon="paper" size="46"></living-icon><living-icon decorative icon="mail" size="46"></living-icon></div>
+<h3 data-copy="保留最熟悉的轮廓|Keep the familiar shape"></h3><p data-copy="一处折角让人认出稿纸，几面明暗不同的折纸就能托起一架纸飞机。缩到工具栏里，轮廓依然清楚。|A folded corner suggests a manuscript. A few shaded folds form a paper plane. Both stay recognizable at toolbar size."></p></article>
+<article><div class="example"><living-icon decorative icon="bell" state="active" size="46"></living-icon></div>
+<h3 data-copy="让材质决定动作|Let the material move"></h3><p data-copy="铃铛从悬挂处摆动，铃舌稍晚一步跟上。提醒处理完，摆幅逐渐收小，直到铃身重新站稳。|The bell swings from its suspension point. Its clapper follows a beat later. Dismiss the reminder and the swing settles."></p></article>
+<article><div class="example"><living-icon decorative icon="heart" size="44"></living-icon><span></span><living-icon decorative icon="heart" state="success" size="44"></living-icon></div>
+<h3 data-copy="让场景决定状态|Follow the task"></h3><p data-copy="本地收藏只需区分未收藏和已收藏。点一下，心形轻轻回弹，变得饱满。云同步则需要让人看出等待、同步、完成与失败。|A local favorite only needs two states. Tap it and the heart springs into a fuller shape. Cloud sync also needs to show a queue, progress and failure."></p></article>
+</section>
+<section id="skill" class="use"><div><p class="kicker">Living Icons Skill</p><h2 data-copy="从场景开始设计|Start with a task"></h2></div>
+<div><p data-copy="把 Living Icons Skill 安装到你的 AI 编程工具，说明图标用在哪里、有哪些状态。你可以这样描述：|Install the Living Icons Skill in your coding agent. Tell it where the icon lives and which states matter. Try this prompt."></p>
+<p style="margin-top:14px;color:var(--ink)" data-copy="“用 $living-icons 设计一个 24 px 的收藏图标。点击后心形轻轻回弹，再点恢复原状。给我看深浅两种背景下的效果。”|“Use $living-icons for a 24 px favorite button. Let the heart spring gently when saved and settle back on the next tap. Show it on light and dark surfaces.”"></p>
+<div class="flex"><a href="https://github.com/link0099/living-icons#use-it-with-an-agent" data-copy="查看安装说明 ↗|Installation guide ↗"></a><button id="copy" data-copy="复制提示词|Copy prompt"></button></div></div></section>
 </main>
-<script id="li-runtime">/* Living Icons 1.4.0 · SVG Web Component · no runtime dependencies. */
+<footer><span>Living Icons © Link</span><a href="#" data-copy="回到顶部 ↑|Back to top ↑"></a></footer>
+<script id="li-runtime">/* Living Icons 1.4.1 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.0';
+  const VERSION = '1.4.1';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -69,6 +122,22 @@ main{min-height:calc(100svh - 68px)}
   const group = (part, markup, extra='') => '<g data-part="'+part+'" '+extra+'>'+markup+'</g>';
   const co = (x,y,r,attrs='') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
   const cloudSvg = "<defs>\n    <radialGradient id=\"base\" cx=\".34\" cy=\".22\" r=\".95\"><stop stop-color=\"var(--high)\"/><stop offset=\".48\" stop-color=\"var(--mid)\"/><stop offset=\"1\" stop-color=\"var(--low)\"/></radialGradient>\n    <radialGradient id=\"blue\"><stop stop-color=\"var(--blue)\" stop-opacity=\".98\"/><stop offset=\".35\" stop-color=\"var(--blue)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--blue)\" stop-opacity=\".32\"/><stop offset=\"1\" stop-color=\"var(--blue)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"white\"><stop stop-color=\"var(--high)\"/><stop offset=\".35\" stop-color=\"var(--high)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--high)\" stop-opacity=\".3\"/><stop offset=\"1\" stop-color=\"var(--high)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"cyan\"><stop stop-color=\"#a8d5f3\" stop-opacity=\".85\"/><stop offset=\".5\" stop-color=\"#a8d5f3\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#a8d5f3\" stop-opacity=\"0\"/></radialGradient>\n    <clipPath id=\"clip\"><path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\"/></clipPath>\n    <filter id=\"soft\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"><feGaussianBlur stdDeviation=\"3.5\"/></filter>\n    <linearGradient id=\"fade\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"160\"><stop stop-color=\"white\" stop-opacity=\".12\"/><stop offset=\".2\" stop-color=\"white\" stop-opacity=\".45\"/><stop offset=\".45\" stop-color=\"white\"/></linearGradient>\n    <mask id=\"mask\" x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><rect x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" fill=\"url(#fade)\"/></mask>\n  </defs><g mask=\"url(#mask)\"><g id=\"body\"><g id=\"material\">\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" transform=\"translate(0 2)\" fill=\"var(--edge)\" opacity=\"var(--shadow)\" filter=\"url(#soft)\"/>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"url(#base)\"/><g clip-path=\"url(#clip)\">\n    <ellipse cx=\"69\" cy=\"24\" rx=\"77\" ry=\"59\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"88\" cy=\"104\" rx=\"76\" ry=\"55\" fill=\"url(#white)\"/>\n    <ellipse cx=\"27\" cy=\"64\" rx=\"50\" ry=\"64\" fill=\"url(#cyan)\"/>\n    <g id=\"aurora\" opacity=\"0\"><ellipse cx=\"80\" cy=\"18\" rx=\"82\" ry=\"58\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"80\" cy=\"103\" rx=\"82\" ry=\"59\" fill=\"url(#white)\"/>\n    <ellipse cx=\"25\" cy=\"60\" rx=\"57\" ry=\"68\" fill=\"url(#cyan)\"/>\n    <g id=\"reverse\"><ellipse cx=\"132\" cy=\"55\" rx=\"45\" ry=\"66\" fill=\"url(#white)\"/></g></g></g>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"none\" stroke=\"var(--edge)\" stroke-opacity=\"var(--edge-alpha)\" stroke-width=\".65\"/>\n  </g></g><g id=\"queue\" opacity=\"0\" fill=\"var(--dot)\">\n    <circle cx=\"68\" cy=\"110\" r=\"2.1\"/><circle cx=\"80\" cy=\"110\" r=\"2.1\"/><circle cx=\"92\" cy=\"110\" r=\"2.1\"/>\n  </g><g id=\"rain\" opacity=\"0\" stroke=\"#91acd6\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <path d=\"M58 95l-2 7\"/><path d=\"M80 100l-2 8\"/><path d=\"M104 96l-2 7\"/>\n  </g></g>";
+  // These are example product flows. Hosts may bind their own vocabulary to the same poses.
+  const scenes={
+    cloud:{success:['已同步','Synced'],waiting:['等待同步','Queued'],active:['同步中','Syncing'],error:['同步失败','Sync failed']},
+    bulb:{idle:['未点亮','Unlit'],success:['已点亮','Lit']},
+    paper:{idle:['草稿','Draft'],active:['编辑中','Editing'],success:['已定稿','Final']},
+    mail:{idle:['待投递','Ready'],waiting:['排队中','Queued'],active:['投递中','Sending'],success:['已投递','Sent'],error:['投递失败','Failed']},
+    heart:{idle:['未收藏','Not saved'],success:['已收藏','Saved']},
+    drop:{active:['保存中','Saving'],success:['已保存','Saved'],error:['保存失败','Save failed']},
+    bell:{idle:['静候','Quiet'],active:['响铃','Ringing'],success:['已处理','Dismissed']},
+    lock:{idle:['已锁定','Locked'],success:['已解锁','Unlocked']},
+    update:{idle:['可更新','Available'],active:['更新中','Updating'],success:['已更新','Updated'],error:['更新失败','Failed']}
+  };
+  function sceneFor(id){
+    const scene=scenes[id];
+    return Object.freeze({states:Object.freeze(Object.keys(scene)),caption:(key,lang='en')=>scene[key]?.[lang==='zh-CN'?0:1]});
+  }
   const art = {
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
       detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
@@ -81,12 +150,12 @@ main{min-height:calc(100svh - 68px)}
         stroke('M43 71V52L37 46M57 71V52L63 46','#d9a247',2)+
         group('rays',stroke('M50 3V9M10 27L16 31M84 31L90 27M9 54H15M85 54H91','#e7b35c',3)),
       motion:{idle:[.1,.35,1,0,4.2],active:[0,.65,2,0,1.55]}},
-    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'轻柔形变', size:24, palette:'slate',
+    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'末行书写', size:24, palette:'slate',
       detail:['稿件就绪','等待编辑','正在编辑稿件','稿件编辑已完成','稿件处理失败','稿件不可用'],
       body:p('M25 16Q25 11 31 11H59L77 30V83Q77 89 70 89H30Q23 89 23 82Z','fill="url(#fill)" stroke="#a3b0c5" stroke-opacity=".5"')+
-        group('fold',tone('M59 11V25Q59 31 66 31H77','#aebed5'))+
-        stroke('M35 44H64M35 54H64M35 64H52','#8296b3',4)+group('cursor',stroke('M64 62V75','#567fd1',3)),
-      motion:{idle:[.12,.35,1,.4,4.8],active:[.2,.95,2,2,2.2]}},
+        tone('M59 11V25Q59 31 66 31H77','#aebed5')+
+        stroke('M35 44H64M35 54H64','#8296b3',4)+group('lastLine',stroke('M35 64H52','#8296b3',4)),
+      motion:{idle:[0,0,0,0,4.8],active:[0,0,0,0,2.6]}},
     mail: {name:'投递', en:'Living Mail', material:'天蓝 / 三面折纸', verb:'展翼与飞行', size:24, palette:'blue',
       detail:['可以投递','排队投递','正在投递','投递成功','投递失败','投递不可用'],
       body:contour('M12 45L87 16L64 84L47 60Z')+
@@ -130,7 +199,7 @@ main{min-height:calc(100svh - 68px)}
   // Each row contains the waiting, working, settled and interrupted poses.
   const poses={
     bulb:[[0,4,0,-.08,-.08],[0,-2,0,.02,.04],[0,-3,0,.08,.06],[0,6,-14,-.05,-.09]],
-    paper:[[-2,2,-6,0,-.04],[1,0,3,0,0],[0,0,0,.06,.04],[1,5,9,-.08,-.14]],
+    paper:[[-2,2,-6,0,-.04],[0,0,0,0,0],[0,0,0,0,0],[1,5,9,-.08,-.14]],
     mail:[[-6,5,10,-.12,-.12],[0,0,-6,0,0],[7,-7,0,-.15,-.15],[0,9,64,-.09,-.09]],
     heart:[[0,3,0,-.16,-.12],[0,-1,0,.03,.06],[0,-2,0,.13,.13],[0,9,-13,-.02,-.25]],
     drop:[[0,-5,0,-.23,-.09],[0,0,0,-.11,.06],[0,9,0,.21,-.23],[3,17,14,.31,-.54]],
@@ -363,7 +432,7 @@ main{min-height:calc(100svh - 68px)}
       if(reduced)this.#pop=1;
       const popOn=s==='success'&&this.#pop<1&&!reduced;
       if(popOn)this.#pop=clamp(this.#pop+dt/.48);
-      const impulse=popOn?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
+      const impulse=popOn&&k!=='paper'?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
       const beat=k==='heart'?Math.max(0,wave)*Math.max(0,Math.cos(phase*2-.9)+.55)/1.55:wave;
       const flight = k==='mail'?Math.sin(phase-.75):wave;
       const mailwave=reduced?0:(k==='mail'?wave*(1-busy)+flight*busy:wave);
@@ -372,10 +441,12 @@ main{min-height:calc(100svh - 68px)}
       const deform=(reduced?0:beat)*m.stretch/100;
       const lean=(reduced?0:(k==='bell'?wave*(.7+.3*Math.cos(2*phase)):Math.sin(phase+1.05))*m.tilt);
       const pose=poses[k],done=w.success;
+      // Make the unlit lamp and unfavourited heart legible even without animation.
+      const rest=(k==='bulb'||k==='heart')?w.idle:0;
       const blend=i=>pose ? waiting*pose[0][i]+busy*pose[1][i]+done*pose[2][i]+error*pose[3][i] : 0;
       const angle=lean+blend(2)+(k==='bell'?impulse*16:0);
-      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
-      n.body.setAttribute('opacity',(1-disabled*.48).toFixed(4));
+      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-rest*.1-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-rest*.1-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
+      n.body.setAttribute('opacity',(1-disabled*.48-rest*.38).toFixed(4));
       n.body.style.filter=disabled||(!isCloud&&error)?'saturate('+(1-.65*error-.7*disabled)+')':'';
       if(isCloud){
         if(!reduced)this.#weather=(this.#weather+dt)%9;
@@ -398,9 +469,13 @@ main{min-height:calc(100svh - 68px)}
           drop.setAttribute('transform','translate(0 '+(reduced?0:-5+18*f)+')');
         });
       }
-      if(n.rays)n.rays.setAttribute('opacity',.36*w.idle+done+busy*(reduced?.8:.7+.29*wave));
-      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9+waiting*14+error*32)+') scale('+(1-.32*done)+') translate(-59 -11)');
-      if(n.cursor)n.cursor.setAttribute('opacity',.53*w.idle+busy*(reduced?1:.55+.45*wave));
+      if(n.rays)n.rays.setAttribute('opacity',done+busy*(reduced?.8:.7+.29*wave));
+      if(n.lastLine){
+        // Keep the baseline and cap radius fixed. Only the right endpoint moves.
+        const progress=reduced?.3:.5-.5*Math.cos(phase);
+        const end=52+busy*(43+21*progress-52)+12*done;
+        n.lastLine.firstElementChild.setAttribute('d','M35 64H'+end.toFixed(3));
+      }
       if(n.trail)n.trail.setAttribute('opacity',.32*w.idle+done+busy*(reduced?1:.72+.28*wave));
       if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*10+8*waiting-13*error-12*impulse)+' '+(-5*done-3*error)+')');
       if(n.shackle){
@@ -417,8 +492,21 @@ main{min-height:calc(100svh - 68px)}
   }
   const api = Object.freeze({
     version:VERSION, states, stateText, limits:numeric,
+    // Bind any number of named business states to physical poses and accessible copy.
+    bindScene(element, mapping){
+      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
+        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
+        return [name,{pose,label}];
+      }));
+      return name=>{
+        const entry=entries.get(name);
+        if(!entry)throw new RangeError('Unknown state: '+name);
+        element.label=entry.label;
+        element.state=entry.pose;
+      };
+    },
     catalog:Object.freeze(Object.entries(art).map(([id,a])=>Object.freeze({
-      id,name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
+      id,...sceneFor(id),name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
       labels:Object.freeze(Object.fromEntries(states.map((key,i)=>[key,a.detail[i]])))
     }))),
     defaults(icon,state){return defaults(hasIcon(icon)?icon:'cloud',states.includes(state)?state:'idle');},
@@ -429,42 +517,51 @@ main{min-height:calc(100svh - 68px)}
 })();
 </script>
 <script>
-const $=id=>document.getElementById(id),{catalog,states}=LivingIcons;
+const $=id=>document.getElementById(id),{catalog}=LivingIcons;
 const query=new URLSearchParams(location.search);
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,value){try{localStorage.setItem(key,value)}catch{}}
 let zh=(query.get('lang')||read('living-icons-site-language'))==='zh-CN',
 dark=(query.get('theme')||read('li-surface')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark',
 item=catalog.find(i=>i.id===query.get('icon'))||catalog[0],
-state=states.includes(query.get('state'))?query.get('state'):item.defaultState;
-function add(parent,action){
- const b=document.createElement('button');b.onclick=action;$(parent).append(b);return b;
-}
+state=item.states.includes(query.get('state'))?query.get('state'):item.defaultState;
 const choices=catalog.map(i=>{
- const b=add('shelf',()=>{item=i;render()});
- b.innerHTML='<living-icon decorative reduced icon="'+i.id+'" size="'+(i.id==='cloud'?48:38)+'"></living-icon>';
- return b;
+ const b=document.createElement('button');
+ b.innerHTML='<living-icon decorative reduced icon="'+i.id+'" state="'+i.defaultState+'" size="'+(i.id==='cloud'?47:38)+'"></living-icon>';
+ b.onclick=()=>{if(item===i)return;item=i;state=i.defaultState;render()};
+ $('shelf').append(b);return b;
 });
-const switches=states.map(s=>add('states',()=>{state=s;render()}));
-function size(){ $('hero').size=Math.min(item.id==='cloud'?320:232,$('stage').clientHeight*(item.id==='cloud'?1.22:.91),innerWidth*.86) }
+function size(){ $('hero').size=Math.min(item.id==='cloud'?312:216,$('stage').clientHeight*(item.id==='cloud'?1.21:.91),innerWidth*.79) }
 function render(){
  const lang=zh?'zh-CN':'en', theme=dark?'dark':'light';
  document.documentElement.lang=lang;document.body.classList.toggle('dark',dark);
+ document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=el.dataset.copy.split('|')[zh?0:1]);
  $('language').textContent=zh?'EN':'中文';
  $('theme').textContent=zh?(dark?'浅色':'深色'):(dark?'Light':'Dark');
- $('studio').textContent=zh?'控制台 ↗':'Studio ↗';
  const params=new URLSearchParams({lang,theme,icon:item.id,state});
  $('studio').href='studio.html?'+params;
- try{history.replaceState(null,'','?'+params)}catch{}
+ try{history.replaceState(null,'','?'+params+location.hash)}catch{}
  $('states').ariaLabel=zh?'状态':'State';$('shelf').ariaLabel=zh?'图标':'Icons';
  const name=i=>zh?i.name:i.en;
- document.querySelector('h2').textContent=name(item);
- choices.forEach((b,j)=>{b.title=b.ariaLabel=name(catalog[j]);b.setAttribute('aria-pressed',catalog[j]===item);b.firstChild.theme=theme});
- switches.forEach((b,j)=>{b.textContent=(zh?['静息','等待','处理中','完成','异常','禁用']:['Idle','Waiting','Active','Success','Error','Disabled'])[j];b.setAttribute('aria-pressed',states[j]===state)});
- const hero=$('hero');hero.theme=theme;hero.icon=item.id;hero.state=state;hero.setAttribute('label',zh?item.labels[state]:item.en+' · '+switches[states.indexOf(state)].textContent);size();
+ $('name').textContent=name(item);
+ choices.forEach((b,j)=>{b.title=b.ariaLabel=name(catalog[j]);b.setAttribute('aria-pressed',catalog[j]===item)});
+ document.querySelectorAll('living-icon').forEach(el=>el.theme=theme);
+ if($('states').dataset.icon!==item.id){
+   $('states').dataset.icon=item.id;
+   $('states').replaceChildren(...item.states.map(key=>{
+     const b=document.createElement('button');b.dataset.state=key;b.onclick=()=>{state=key;render()};return b;
+   }));
+ }
+ for(const b of $('states').children){b.textContent=item.caption(b.dataset.state,lang);b.setAttribute('aria-pressed',b.dataset.state===state)}
+ const hero=$('hero');hero.icon=item.id;hero.state=state;hero.label=name(item)+' · '+item.caption(state,lang);size();
 }
-$('hero').addEventListener('living-activate',()=>{state=states[(states.indexOf(state)+1)%(states.length-1)];render()});
+$('hero').addEventListener('living-activate',()=>{state=item.states[(item.states.indexOf(state)+1)%item.states.length];render()});
 $('language').onclick=()=>{zh=!zh;render();save('living-icons-site-language',document.documentElement.lang)};
 $('theme').onclick=()=>{dark=!dark;render();save('li-surface',dark?'dark':'light')};
+$('copy').onclick=async()=>{
+ const prompt=document.querySelector('#skill p[style]');
+ try{await navigator.clipboard.writeText(prompt.textContent.slice(1,-1));$('copy').textContent=zh?'已复制':'Copied'}
+ catch{getSelection().selectAllChildren(prompt);$('copy').textContent=zh?'已选中，请复制':'Selected for copying'}
+};
 addEventListener('resize',size);render();
 </script></body></html>

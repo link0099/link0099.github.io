@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Living Icons 1.4.0 · Motion Studio</title>
+<title>Living Icons 1.4.1 · Motion Studio</title>
 <style>
 *{box-sizing:border-box}
 :root{--base:#f8f7f3;--ink:#24262b;--muted:#515965;--accent:#375d94;--light:rgba(102,138,190,.10);--line:#a0a6b0;--soft:#efeee9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
@@ -64,7 +64,7 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
 <body>
 <header class="mast">
   <a class="brand" href="./" data-li-link>Living Icons</a>
-  <nav class="mast-end" aria-label="Studio navigation"><a href="./" data-li-link>Back to introduction</a><div class="li-language" role="group" aria-label="Language / 语言"><button type="button" data-li-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-li-lang="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="version">1.4.0</span></nav>
+  <nav class="mast-end" aria-label="Studio navigation"><a href="./" data-li-link>Back to introduction</a><div class="li-language" role="group" aria-label="Language / 语言"><button type="button" data-li-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-li-lang="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="version">1.4.1</span></nav>
 </header>
 <main>
   <header class="intro"><h1>Motion Studio</h1><p class="intro-copy">Pick an icon, switch states, and tune the motion before exporting.</p></header>
@@ -116,12 +116,12 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
 </main>
 <dialog id="copy-fallback" aria-labelledby="copy-title"><h2 id="copy-title">Copy preset</h2><p>Select and copy the text below.</p><textarea readonly aria-label="Preset JSON" rows="12"></textarea><form method="dialog"><button class="primary">Close</button></form></dialog>
 <div id="toast" role="status"></div>
-<script id="li-runtime">/* Living Icons 1.4.0 · SVG Web Component · no runtime dependencies. */
+<script id="li-runtime">/* Living Icons 1.4.1 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.0';
+  const VERSION = '1.4.1';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -143,6 +143,22 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
   const group = (part, markup, extra='') => '<g data-part="'+part+'" '+extra+'>'+markup+'</g>';
   const co = (x,y,r,attrs='') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
   const cloudSvg = "<defs>\n    <radialGradient id=\"base\" cx=\".34\" cy=\".22\" r=\".95\"><stop stop-color=\"var(--high)\"/><stop offset=\".48\" stop-color=\"var(--mid)\"/><stop offset=\"1\" stop-color=\"var(--low)\"/></radialGradient>\n    <radialGradient id=\"blue\"><stop stop-color=\"var(--blue)\" stop-opacity=\".98\"/><stop offset=\".35\" stop-color=\"var(--blue)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--blue)\" stop-opacity=\".32\"/><stop offset=\"1\" stop-color=\"var(--blue)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"white\"><stop stop-color=\"var(--high)\"/><stop offset=\".35\" stop-color=\"var(--high)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--high)\" stop-opacity=\".3\"/><stop offset=\"1\" stop-color=\"var(--high)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"cyan\"><stop stop-color=\"#a8d5f3\" stop-opacity=\".85\"/><stop offset=\".5\" stop-color=\"#a8d5f3\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#a8d5f3\" stop-opacity=\"0\"/></radialGradient>\n    <clipPath id=\"clip\"><path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\"/></clipPath>\n    <filter id=\"soft\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"><feGaussianBlur stdDeviation=\"3.5\"/></filter>\n    <linearGradient id=\"fade\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"160\"><stop stop-color=\"white\" stop-opacity=\".12\"/><stop offset=\".2\" stop-color=\"white\" stop-opacity=\".45\"/><stop offset=\".45\" stop-color=\"white\"/></linearGradient>\n    <mask id=\"mask\" x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><rect x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" fill=\"url(#fade)\"/></mask>\n  </defs><g mask=\"url(#mask)\"><g id=\"body\"><g id=\"material\">\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" transform=\"translate(0 2)\" fill=\"var(--edge)\" opacity=\"var(--shadow)\" filter=\"url(#soft)\"/>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"url(#base)\"/><g clip-path=\"url(#clip)\">\n    <ellipse cx=\"69\" cy=\"24\" rx=\"77\" ry=\"59\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"88\" cy=\"104\" rx=\"76\" ry=\"55\" fill=\"url(#white)\"/>\n    <ellipse cx=\"27\" cy=\"64\" rx=\"50\" ry=\"64\" fill=\"url(#cyan)\"/>\n    <g id=\"aurora\" opacity=\"0\"><ellipse cx=\"80\" cy=\"18\" rx=\"82\" ry=\"58\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"80\" cy=\"103\" rx=\"82\" ry=\"59\" fill=\"url(#white)\"/>\n    <ellipse cx=\"25\" cy=\"60\" rx=\"57\" ry=\"68\" fill=\"url(#cyan)\"/>\n    <g id=\"reverse\"><ellipse cx=\"132\" cy=\"55\" rx=\"45\" ry=\"66\" fill=\"url(#white)\"/></g></g></g>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"none\" stroke=\"var(--edge)\" stroke-opacity=\"var(--edge-alpha)\" stroke-width=\".65\"/>\n  </g></g><g id=\"queue\" opacity=\"0\" fill=\"var(--dot)\">\n    <circle cx=\"68\" cy=\"110\" r=\"2.1\"/><circle cx=\"80\" cy=\"110\" r=\"2.1\"/><circle cx=\"92\" cy=\"110\" r=\"2.1\"/>\n  </g><g id=\"rain\" opacity=\"0\" stroke=\"#91acd6\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <path d=\"M58 95l-2 7\"/><path d=\"M80 100l-2 8\"/><path d=\"M104 96l-2 7\"/>\n  </g></g>";
+  // These are example product flows. Hosts may bind their own vocabulary to the same poses.
+  const scenes={
+    cloud:{success:['已同步','Synced'],waiting:['等待同步','Queued'],active:['同步中','Syncing'],error:['同步失败','Sync failed']},
+    bulb:{idle:['未点亮','Unlit'],success:['已点亮','Lit']},
+    paper:{idle:['草稿','Draft'],active:['编辑中','Editing'],success:['已定稿','Final']},
+    mail:{idle:['待投递','Ready'],waiting:['排队中','Queued'],active:['投递中','Sending'],success:['已投递','Sent'],error:['投递失败','Failed']},
+    heart:{idle:['未收藏','Not saved'],success:['已收藏','Saved']},
+    drop:{active:['保存中','Saving'],success:['已保存','Saved'],error:['保存失败','Save failed']},
+    bell:{idle:['静候','Quiet'],active:['响铃','Ringing'],success:['已处理','Dismissed']},
+    lock:{idle:['已锁定','Locked'],success:['已解锁','Unlocked']},
+    update:{idle:['可更新','Available'],active:['更新中','Updating'],success:['已更新','Updated'],error:['更新失败','Failed']}
+  };
+  function sceneFor(id){
+    const scene=scenes[id];
+    return Object.freeze({states:Object.freeze(Object.keys(scene)),caption:(key,lang='en')=>scene[key]?.[lang==='zh-CN'?0:1]});
+  }
   const art = {
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
       detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
@@ -155,12 +171,12 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
         stroke('M43 71V52L37 46M57 71V52L63 46','#d9a247',2)+
         group('rays',stroke('M50 3V9M10 27L16 31M84 31L90 27M9 54H15M85 54H91','#e7b35c',3)),
       motion:{idle:[.1,.35,1,0,4.2],active:[0,.65,2,0,1.55]}},
-    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'轻柔形变', size:24, palette:'slate',
+    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'末行书写', size:24, palette:'slate',
       detail:['稿件就绪','等待编辑','正在编辑稿件','稿件编辑已完成','稿件处理失败','稿件不可用'],
       body:p('M25 16Q25 11 31 11H59L77 30V83Q77 89 70 89H30Q23 89 23 82Z','fill="url(#fill)" stroke="#a3b0c5" stroke-opacity=".5"')+
-        group('fold',tone('M59 11V25Q59 31 66 31H77','#aebed5'))+
-        stroke('M35 44H64M35 54H64M35 64H52','#8296b3',4)+group('cursor',stroke('M64 62V75','#567fd1',3)),
-      motion:{idle:[.12,.35,1,.4,4.8],active:[.2,.95,2,2,2.2]}},
+        tone('M59 11V25Q59 31 66 31H77','#aebed5')+
+        stroke('M35 44H64M35 54H64','#8296b3',4)+group('lastLine',stroke('M35 64H52','#8296b3',4)),
+      motion:{idle:[0,0,0,0,4.8],active:[0,0,0,0,2.6]}},
     mail: {name:'投递', en:'Living Mail', material:'天蓝 / 三面折纸', verb:'展翼与飞行', size:24, palette:'blue',
       detail:['可以投递','排队投递','正在投递','投递成功','投递失败','投递不可用'],
       body:contour('M12 45L87 16L64 84L47 60Z')+
@@ -204,7 +220,7 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
   // Each row contains the waiting, working, settled and interrupted poses.
   const poses={
     bulb:[[0,4,0,-.08,-.08],[0,-2,0,.02,.04],[0,-3,0,.08,.06],[0,6,-14,-.05,-.09]],
-    paper:[[-2,2,-6,0,-.04],[1,0,3,0,0],[0,0,0,.06,.04],[1,5,9,-.08,-.14]],
+    paper:[[-2,2,-6,0,-.04],[0,0,0,0,0],[0,0,0,0,0],[1,5,9,-.08,-.14]],
     mail:[[-6,5,10,-.12,-.12],[0,0,-6,0,0],[7,-7,0,-.15,-.15],[0,9,64,-.09,-.09]],
     heart:[[0,3,0,-.16,-.12],[0,-1,0,.03,.06],[0,-2,0,.13,.13],[0,9,-13,-.02,-.25]],
     drop:[[0,-5,0,-.23,-.09],[0,0,0,-.11,.06],[0,9,0,.21,-.23],[3,17,14,.31,-.54]],
@@ -437,7 +453,7 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
       if(reduced)this.#pop=1;
       const popOn=s==='success'&&this.#pop<1&&!reduced;
       if(popOn)this.#pop=clamp(this.#pop+dt/.48);
-      const impulse=popOn?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
+      const impulse=popOn&&k!=='paper'?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
       const beat=k==='heart'?Math.max(0,wave)*Math.max(0,Math.cos(phase*2-.9)+.55)/1.55:wave;
       const flight = k==='mail'?Math.sin(phase-.75):wave;
       const mailwave=reduced?0:(k==='mail'?wave*(1-busy)+flight*busy:wave);
@@ -446,10 +462,12 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
       const deform=(reduced?0:beat)*m.stretch/100;
       const lean=(reduced?0:(k==='bell'?wave*(.7+.3*Math.cos(2*phase)):Math.sin(phase+1.05))*m.tilt);
       const pose=poses[k],done=w.success;
+      // Make the unlit lamp and unfavourited heart legible even without animation.
+      const rest=(k==='bulb'||k==='heart')?w.idle:0;
       const blend=i=>pose ? waiting*pose[0][i]+busy*pose[1][i]+done*pose[2][i]+error*pose[3][i] : 0;
       const angle=lean+blend(2)+(k==='bell'?impulse*16:0);
-      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
-      n.body.setAttribute('opacity',(1-disabled*.48).toFixed(4));
+      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-rest*.1-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-rest*.1-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
+      n.body.setAttribute('opacity',(1-disabled*.48-rest*.38).toFixed(4));
       n.body.style.filter=disabled||(!isCloud&&error)?'saturate('+(1-.65*error-.7*disabled)+')':'';
       if(isCloud){
         if(!reduced)this.#weather=(this.#weather+dt)%9;
@@ -472,9 +490,13 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
           drop.setAttribute('transform','translate(0 '+(reduced?0:-5+18*f)+')');
         });
       }
-      if(n.rays)n.rays.setAttribute('opacity',.36*w.idle+done+busy*(reduced?.8:.7+.29*wave));
-      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9+waiting*14+error*32)+') scale('+(1-.32*done)+') translate(-59 -11)');
-      if(n.cursor)n.cursor.setAttribute('opacity',.53*w.idle+busy*(reduced?1:.55+.45*wave));
+      if(n.rays)n.rays.setAttribute('opacity',done+busy*(reduced?.8:.7+.29*wave));
+      if(n.lastLine){
+        // Keep the baseline and cap radius fixed. Only the right endpoint moves.
+        const progress=reduced?.3:.5-.5*Math.cos(phase);
+        const end=52+busy*(43+21*progress-52)+12*done;
+        n.lastLine.firstElementChild.setAttribute('d','M35 64H'+end.toFixed(3));
+      }
       if(n.trail)n.trail.setAttribute('opacity',.32*w.idle+done+busy*(reduced?1:.72+.28*wave));
       if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*10+8*waiting-13*error-12*impulse)+' '+(-5*done-3*error)+')');
       if(n.shackle){
@@ -491,8 +513,21 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
   }
   const api = Object.freeze({
     version:VERSION, states, stateText, limits:numeric,
+    // Bind any number of named business states to physical poses and accessible copy.
+    bindScene(element, mapping){
+      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
+        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
+        return [name,{pose,label}];
+      }));
+      return name=>{
+        const entry=entries.get(name);
+        if(!entry)throw new RangeError('Unknown state: '+name);
+        element.label=entry.label;
+        element.state=entry.pose;
+      };
+    },
     catalog:Object.freeze(Object.entries(art).map(([id,a])=>Object.freeze({
-      id,name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
+      id,...sceneFor(id),name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
       labels:Object.freeze(Object.fromEntries(states.map((key,i)=>[key,a.detail[i]])))
     }))),
     defaults(icon,state){return defaults(hasIcon(icon)?icon:'cloud',states.includes(state)?state:'idle');},
@@ -504,8 +539,8 @@ dialog::backdrop{background:#0008}dialog p{margin:3px 0 7px;color:var(--muted)}d
 </script><script id="li-language">
 window.LivingLocale=(()=>{
   'use strict';
-  const en={"Living Icons — 形态极简，运动有生命":"Living Icons — Minimal in form, alive in motion","Living Icons 1.4.0 · 动效调试台":"Living Icons 1.4.0 · Motion Studio","Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。":"Interactive, tunable motion icons for real UI states.","页面导航":"Page navigation","控制台导航":"Studio navigation","浅色模式":"Light mode","深色模式":"Dark mode","形态极简":"Minimal in form.","运动有生命":"Alive in motion.","自然的动效，让等待、完成与异常一眼可读。":"Natural motion makes waiting, success, and errors easy to read.","打开控制台":"Open Studio","GitHub 上的 Skill":"Skill on GitHub","示例状态":"Preview state","静息":"Idle","等待":"Waiting","处理中":"In progress","处理":"Active","完成":"Success","异常":"Error","禁用":"Disabled","原版图标":"Icon gallery","选一个图标，看看它怎么动。":"Pick an icon to see it move.","原版九款图标":"Nine original icons","从动效到组件":"From motion to component","在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。":"Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.","用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。":"Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.","复制提示词":"Copy prompt","可手动复制的提示词":"Prompt to copy manually","已复制提示词。":"Prompt copied.","可在下方手动复制。":"Copy the prompt below.","返回介绍":"Back to introduction","动效控制台":"Motion Studio","选一个图标，切换状态，调好再导出。":"Pick an icon, switch states, and tune the motion before exporting.","实时预览":"Live preview","预览主题":"Preview theme","浅色":"Light","深色":"Dark","放大预览":"Enlarged preview","实际尺寸 ·":"Actual size ·","灵感":"Ideas","参数":"Parameters","恢复预设":"Reset preset","状态":"State","演示成功":"Demo success","演示失败":"Demo failure","减少动效":"Reduce motion","动效":"Motion","正在调节完成态":"Editing success state","悬停和过渡":"Hover and transitions","数值以实际尺寸为基准。":"Values use the actual icon size.","复制 JSON":"Copy JSON","导出 HTML":"Export HTML","下载 Web 组件":"Download Web Component","图标":"Icons","9 款原版预设":"9 original presets","九款图标":"Nine presets","复制配置":"Copy preset","选中以下内容后可手动复制。":"Select and copy the text below.","配置 JSON":"Preset JSON","关闭":"Close","左右位移":"Horizontal drift","上下位移":"Vertical drift","伸缩幅度":"Stretch","倾斜幅度":"Tilt","循环时长":"Cycle length","悬停上移":"Hover lift","悬停放大":"Hover scale","过渡时长":"Transition","减少动效已开启，仍可调参并导出。":"Reduced motion is on. You can still tune and export.","禁用态是静态的，且不会触发操作。":"Disabled is static and does not trigger actions.","当前图标各状态已恢复预设":"All states for this icon were reset.","已复制当前图标的完整配置":"Full icon preset copied.","已导出实际尺寸的可独立打开 HTML":"Standalone HTML exported at actual size.","我的灵感":"My ideas","文稿":"Manuscript","投递记录":"Outbox","应用锁":"App lock","纸团 · 更新":"Paperball · Update","云同步":"Cloud sync","灵感灯":"Idea light","稿件":"Draft","投递":"Delivery","收藏":"Favorite","液滴保存":"Save","提醒":"Reminder","锁扣":"Lock","更新":"Update","草稿":"Draft note","冰蓝 / 柔雾 · 浮力与极光":"Ice blue, soft haze · buoyancy and aurora","浅琥珀 / 暖光 · 呼吸与发光":"Pale amber, warm light · breathing glow","灰蓝 / 折角纸 · 轻柔形变":"Slate blue, folded paper · soft flex","天蓝 / 三面折纸 · 展翼与飞行":"Sky blue, paper folds · lift and glide","玫瑰粉 / 柔软光泽 · 柔软心跳":"Rose pink, soft sheen · gentle heartbeat","清蓝 / 局部水光 · 液态聚合":"Clear blue, water highlight · surface tension","奶油金 / 暖金底面 · 惯性摇摆":"Warm gold, soft underside · pendulum swing","银蓝 / 柔光锁体 · 弹性锁扣":"Silver blue, diffuse light · spring latch","雾蓝 / 双向循环 · 能量流动":"Mist blue, circular arrows · flowing rotation","冰蓝 · 柔雾":"Ice blue · soft haze","所有灵感已云同步":"All ideas synced to the cloud","等待同步…":"Waiting to sync…","正在同步灵感…":"Syncing ideas…","灵感同步失败":"Sync failed","云同步不可用":"Sync unavailable","灵感就绪":"Idea ready","等待点亮":"Waiting to light up","正在点亮灵感":"Lighting up the idea","灵感已点亮":"Idea lit","点亮失败":"Could not light up","灵感灯不可用":"Idea light unavailable","稿件就绪":"Draft ready","等待编辑":"Waiting to edit","正在编辑稿件":"Editing draft","稿件编辑已完成":"Draft editing complete","稿件处理失败":"Could not process draft","稿件不可用":"Draft unavailable","可以投递":"Ready to send","排队投递":"Queued to send","正在投递":"Sending","投递成功":"Delivered","投递失败":"Delivery failed","投递不可用":"Delivery unavailable","尚未收藏":"Not favorited","等待收藏":"Queued to favorite","正在收藏":"Adding to favorites","已收藏":"Favorited","收藏失败":"Could not favorite","收藏不可用":"Favorites unavailable","可以保存":"Ready to save","等待保存":"Waiting to save","正在保存":"Saving","已保存":"Saved","保存失败":"Could not save","保存不可用":"Save unavailable","提醒就绪":"Reminder ready","等待提醒":"Reminder pending","正在提醒":"Sending reminder","提醒已处理":"Reminder handled","提醒失败":"Reminder failed","提醒不可用":"Reminder unavailable","已锁定":"Locked","等待解锁":"Waiting to unlock","正在解锁":"Unlocking","已解锁":"Unlocked","解锁失败":"Unlock failed","解锁不可用":"Unlock unavailable","更新就绪":"Update ready","等待更新":"Waiting to update","正在更新":"Updating","更新完成":"Updated","更新失败":"Update failed","更新不可用":"Update unavailable"};
-  const zh={"Living Icons — Minimal in form, alive in motion":"Living Icons — 形态极简，运动有生命","Living Icons 1.4.0 · Motion Studio":"Living Icons 1.4.0 · 动效调试台","Interactive, tunable motion icons for real UI states.":"Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。","Page navigation":"页面导航","Studio navigation":"控制台导航","Light mode":"浅色模式","Dark mode":"深色模式","Minimal in form.":"形态极简","Alive in motion.":"运动有生命","Natural motion makes waiting, success, and errors easy to read.":"自然的动效，让等待、完成与异常一眼可读。","Open Studio":"打开控制台","Skill on GitHub":"GitHub 上的 Skill","Preview state":"示例状态","Idle":"静息","Waiting":"等待","In progress":"处理中","Active":"处理","Success":"完成","Error":"异常","Disabled":"禁用","Icon gallery":"原版图标","Pick an icon to see it move.":"选一个图标，看看它怎么动。","Nine original icons":"原版九款图标","From motion to component":"从动效到组件","Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.":"在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。","Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.":"用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。","Copy prompt":"复制提示词","Prompt to copy manually":"可手动复制的提示词","Prompt copied.":"已复制提示词。","Copy the prompt below.":"可在下方手动复制。","Back to introduction":"返回介绍","Motion Studio":"动效控制台","Pick an icon, switch states, and tune the motion before exporting.":"选一个图标，切换状态，调好再导出。","Live preview":"实时预览","Preview theme":"预览主题","Light":"浅色","Dark":"深色","Enlarged preview":"放大预览","Actual size ·":"实际尺寸 ·","Ideas":"灵感","Parameters":"参数","Reset preset":"恢复预设","State":"状态","Demo success":"演示成功","Demo failure":"演示失败","Reduce motion":"减少动效","Motion":"动效","Editing success state":"正在调节完成态","Hover and transitions":"悬停和过渡","Values use the actual icon size.":"数值以实际尺寸为基准。","Copy JSON":"复制 JSON","Export HTML":"导出 HTML","Download Web Component":"下载 Web 组件","Icons":"图标","9 original presets":"9 款原版预设","Nine presets":"九款图标","Copy preset":"复制配置","Select and copy the text below.":"选中以下内容后可手动复制。","Preset JSON":"配置 JSON","Close":"关闭","Horizontal drift":"左右位移","Vertical drift":"上下位移","Stretch":"伸缩幅度","Tilt":"倾斜幅度","Cycle length":"循环时长","Hover lift":"悬停上移","Hover scale":"悬停放大","Transition":"过渡时长","Reduced motion is on. You can still tune and export.":"减少动效已开启，仍可调参并导出。","Disabled is static and does not trigger actions.":"禁用态是静态的，且不会触发操作。","All states for this icon were reset.":"当前图标各状态已恢复预设","Full icon preset copied.":"已复制当前图标的完整配置","Standalone HTML exported at actual size.":"已导出实际尺寸的可独立打开 HTML","My ideas":"我的灵感","Manuscript":"文稿","Outbox":"投递记录","App lock":"应用锁","Paperball · Update":"纸团 · 更新","Cloud sync":"云同步","Idea light":"灵感灯","Draft":"稿件","Delivery":"投递","Favorite":"收藏","Save":"液滴保存","Reminder":"提醒","Lock":"锁扣","Update":"更新","Draft note":"草稿","Ice blue, soft haze · buoyancy and aurora":"冰蓝 / 柔雾 · 浮力与极光","Pale amber, warm light · breathing glow":"浅琥珀 / 暖光 · 呼吸与发光","Slate blue, folded paper · soft flex":"灰蓝 / 折角纸 · 轻柔形变","Sky blue, paper folds · lift and glide":"天蓝 / 三面折纸 · 展翼与飞行","Rose pink, soft sheen · gentle heartbeat":"玫瑰粉 / 柔软光泽 · 柔软心跳","Clear blue, water highlight · surface tension":"清蓝 / 局部水光 · 液态聚合","Warm gold, soft underside · pendulum swing":"奶油金 / 暖金底面 · 惯性摇摆","Silver blue, diffuse light · spring latch":"银蓝 / 柔光锁体 · 弹性锁扣","Mist blue, circular arrows · flowing rotation":"雾蓝 / 双向循环 · 能量流动","Ice blue · soft haze":"冰蓝 · 柔雾","All ideas synced to the cloud":"所有灵感已云同步","Waiting to sync…":"等待同步…","Syncing ideas…":"正在同步灵感…","Sync failed":"灵感同步失败","Sync unavailable":"云同步不可用","Idea ready":"灵感就绪","Waiting to light up":"等待点亮","Lighting up the idea":"正在点亮灵感","Idea lit":"灵感已点亮","Could not light up":"点亮失败","Idea light unavailable":"灵感灯不可用","Draft ready":"稿件就绪","Waiting to edit":"等待编辑","Editing draft":"正在编辑稿件","Draft editing complete":"稿件编辑已完成","Could not process draft":"稿件处理失败","Draft unavailable":"稿件不可用","Ready to send":"可以投递","Queued to send":"排队投递","Sending":"正在投递","Delivered":"投递成功","Delivery failed":"投递失败","Delivery unavailable":"投递不可用","Not favorited":"尚未收藏","Queued to favorite":"等待收藏","Adding to favorites":"正在收藏","Favorited":"已收藏","Could not favorite":"收藏失败","Favorites unavailable":"收藏不可用","Ready to save":"可以保存","Waiting to save":"等待保存","Saving":"正在保存","Saved":"已保存","Could not save":"保存失败","Save unavailable":"保存不可用","Reminder ready":"提醒就绪","Reminder pending":"等待提醒","Sending reminder":"正在提醒","Reminder handled":"提醒已处理","Reminder failed":"提醒失败","Reminder unavailable":"提醒不可用","Locked":"已锁定","Waiting to unlock":"等待解锁","Unlocking":"正在解锁","Unlocked":"已解锁","Unlock failed":"解锁失败","Unlock unavailable":"解锁不可用","Update ready":"更新就绪","Waiting to update":"等待更新","Updating":"正在更新","Updated":"更新完成","Update failed":"更新失败","Update unavailable":"更新不可用"};
+  const en={"Living Icons — 形态极简，运动有生命":"Living Icons — Minimal in form, alive in motion","Living Icons 1.4.1 · 动效调试台":"Living Icons 1.4.1 · Motion Studio","Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。":"Interactive, tunable motion icons for real UI states.","页面导航":"Page navigation","控制台导航":"Studio navigation","浅色模式":"Light mode","深色模式":"Dark mode","形态极简":"Minimal in form.","运动有生命":"Alive in motion.","自然的动效，让等待、完成与异常一眼可读。":"Natural motion makes waiting, success, and errors easy to read.","打开控制台":"Open Studio","GitHub 上的 Skill":"Skill on GitHub","示例状态":"Preview state","静息":"Idle","等待":"Waiting","处理中":"In progress","处理":"Active","完成":"Success","异常":"Error","禁用":"Disabled","原版图标":"Icon gallery","选一个图标，看看它怎么动。":"Pick an icon to see it move.","原版九款图标":"Nine original icons","从动效到组件":"From motion to component","在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。":"Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.","用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。":"Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.","复制提示词":"Copy prompt","可手动复制的提示词":"Prompt to copy manually","已复制提示词。":"Prompt copied.","可在下方手动复制。":"Copy the prompt below.","返回介绍":"Back to introduction","动效控制台":"Motion Studio","选一个图标，切换状态，调好再导出。":"Pick an icon, switch states, and tune the motion before exporting.","实时预览":"Live preview","预览主题":"Preview theme","浅色":"Light","深色":"Dark","放大预览":"Enlarged preview","实际尺寸 ·":"Actual size ·","灵感":"Ideas","参数":"Parameters","恢复预设":"Reset preset","状态":"State","演示成功":"Demo success","演示失败":"Demo failure","减少动效":"Reduce motion","动效":"Motion","正在调节完成态":"Editing success state","悬停和过渡":"Hover and transitions","数值以实际尺寸为基准。":"Values use the actual icon size.","复制 JSON":"Copy JSON","导出 HTML":"Export HTML","下载 Web 组件":"Download Web Component","图标":"Icons","9 款原版预设":"9 original presets","九款图标":"Nine presets","复制配置":"Copy preset","选中以下内容后可手动复制。":"Select and copy the text below.","配置 JSON":"Preset JSON","关闭":"Close","左右位移":"Horizontal drift","上下位移":"Vertical drift","伸缩幅度":"Stretch","倾斜幅度":"Tilt","循环时长":"Cycle length","悬停上移":"Hover lift","悬停放大":"Hover scale","过渡时长":"Transition","减少动效已开启，仍可调参并导出。":"Reduced motion is on. You can still tune and export.","禁用态是静态的，且不会触发操作。":"Disabled is static and does not trigger actions.","当前图标各状态已恢复预设":"All states for this icon were reset.","已复制当前图标的完整配置":"Full icon preset copied.","已导出实际尺寸的可独立打开 HTML":"Standalone HTML exported at actual size.","我的灵感":"My ideas","文稿":"Manuscript","投递记录":"Outbox","应用锁":"App lock","纸团 · 更新":"Paperball · Update","云同步":"Cloud sync","灵感灯":"Idea light","稿件":"Draft","投递":"Delivery","收藏":"Favorite","液滴保存":"Save","提醒":"Reminder","锁扣":"Lock","更新":"Update","草稿":"Draft note","冰蓝 / 柔雾 · 浮力与极光":"Ice blue, soft haze · buoyancy and aurora","浅琥珀 / 暖光 · 呼吸与发光":"Pale amber, warm light · breathing glow","灰蓝 / 折角纸 · 末行书写":"Slate blue, folded paper · writing the last line","天蓝 / 三面折纸 · 展翼与飞行":"Sky blue, paper folds · lift and glide","玫瑰粉 / 柔软光泽 · 柔软心跳":"Rose pink, soft sheen · gentle heartbeat","清蓝 / 局部水光 · 液态聚合":"Clear blue, water highlight · surface tension","奶油金 / 暖金底面 · 惯性摇摆":"Warm gold, soft underside · pendulum swing","银蓝 / 柔光锁体 · 弹性锁扣":"Silver blue, diffuse light · spring latch","雾蓝 / 双向循环 · 能量流动":"Mist blue, circular arrows · flowing rotation","冰蓝 · 柔雾":"Ice blue · soft haze","所有灵感已云同步":"All ideas synced to the cloud","等待同步…":"Waiting to sync…","正在同步灵感…":"Syncing ideas…","灵感同步失败":"Sync failed","云同步不可用":"Sync unavailable","灵感就绪":"Idea ready","等待点亮":"Waiting to light up","正在点亮灵感":"Lighting up the idea","灵感已点亮":"Idea lit","点亮失败":"Could not light up","灵感灯不可用":"Idea light unavailable","稿件就绪":"Draft ready","等待编辑":"Waiting to edit","正在编辑稿件":"Editing draft","稿件编辑已完成":"Draft editing complete","稿件处理失败":"Could not process draft","稿件不可用":"Draft unavailable","可以投递":"Ready to send","排队投递":"Queued to send","正在投递":"Sending","投递成功":"Delivered","投递失败":"Delivery failed","投递不可用":"Delivery unavailable","尚未收藏":"Not favorited","等待收藏":"Queued to favorite","正在收藏":"Adding to favorites","已收藏":"Favorited","收藏失败":"Could not favorite","收藏不可用":"Favorites unavailable","可以保存":"Ready to save","等待保存":"Waiting to save","正在保存":"Saving","已保存":"Saved","保存失败":"Could not save","保存不可用":"Save unavailable","提醒就绪":"Reminder ready","等待提醒":"Reminder pending","正在提醒":"Sending reminder","提醒已处理":"Reminder handled","提醒失败":"Reminder failed","提醒不可用":"Reminder unavailable","已锁定":"Locked","等待解锁":"Waiting to unlock","正在解锁":"Unlocking","已解锁":"Unlocked","解锁失败":"Unlock failed","解锁不可用":"Unlock unavailable","更新就绪":"Update ready","等待更新":"Waiting to update","正在更新":"Updating","更新完成":"Updated","更新失败":"Update failed","更新不可用":"Update unavailable"};
+  const zh={"Living Icons — Minimal in form, alive in motion":"Living Icons — 形态极简，运动有生命","Living Icons 1.4.1 · Motion Studio":"Living Icons 1.4.1 · 动效调试台","Interactive, tunable motion icons for real UI states.":"Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。","Page navigation":"页面导航","Studio navigation":"控制台导航","Light mode":"浅色模式","Dark mode":"深色模式","Minimal in form.":"形态极简","Alive in motion.":"运动有生命","Natural motion makes waiting, success, and errors easy to read.":"自然的动效，让等待、完成与异常一眼可读。","Open Studio":"打开控制台","Skill on GitHub":"GitHub 上的 Skill","Preview state":"示例状态","Idle":"静息","Waiting":"等待","In progress":"处理中","Active":"处理","Success":"完成","Error":"异常","Disabled":"禁用","Icon gallery":"原版图标","Pick an icon to see it move.":"选一个图标，看看它怎么动。","Nine original icons":"原版九款图标","From motion to component":"从动效到组件","Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.":"在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。","Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.":"用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。","Copy prompt":"复制提示词","Prompt to copy manually":"可手动复制的提示词","Prompt copied.":"已复制提示词。","Copy the prompt below.":"可在下方手动复制。","Back to introduction":"返回介绍","Motion Studio":"动效控制台","Pick an icon, switch states, and tune the motion before exporting.":"选一个图标，切换状态，调好再导出。","Live preview":"实时预览","Preview theme":"预览主题","Light":"浅色","Dark":"深色","Enlarged preview":"放大预览","Actual size ·":"实际尺寸 ·","Ideas":"灵感","Parameters":"参数","Reset preset":"恢复预设","State":"状态","Demo success":"演示成功","Demo failure":"演示失败","Reduce motion":"减少动效","Motion":"动效","Editing success state":"正在调节完成态","Hover and transitions":"悬停和过渡","Values use the actual icon size.":"数值以实际尺寸为基准。","Copy JSON":"复制 JSON","Export HTML":"导出 HTML","Download Web Component":"下载 Web 组件","Icons":"图标","9 original presets":"9 款原版预设","Nine presets":"九款图标","Copy preset":"复制配置","Select and copy the text below.":"选中以下内容后可手动复制。","Preset JSON":"配置 JSON","Close":"关闭","Horizontal drift":"左右位移","Vertical drift":"上下位移","Stretch":"伸缩幅度","Tilt":"倾斜幅度","Cycle length":"循环时长","Hover lift":"悬停上移","Hover scale":"悬停放大","Transition":"过渡时长","Reduced motion is on. You can still tune and export.":"减少动效已开启，仍可调参并导出。","Disabled is static and does not trigger actions.":"禁用态是静态的，且不会触发操作。","All states for this icon were reset.":"当前图标各状态已恢复预设","Full icon preset copied.":"已复制当前图标的完整配置","Standalone HTML exported at actual size.":"已导出实际尺寸的可独立打开 HTML","My ideas":"我的灵感","Manuscript":"文稿","Outbox":"投递记录","App lock":"应用锁","Paperball · Update":"纸团 · 更新","Cloud sync":"云同步","Idea light":"灵感灯","Draft":"稿件","Delivery":"投递","Favorite":"收藏","Save":"液滴保存","Reminder":"提醒","Lock":"锁扣","Update":"更新","Draft note":"草稿","Ice blue, soft haze · buoyancy and aurora":"冰蓝 / 柔雾 · 浮力与极光","Pale amber, warm light · breathing glow":"浅琥珀 / 暖光 · 呼吸与发光","Slate blue, folded paper · writing the last line":"灰蓝 / 折角纸 · 末行书写","Sky blue, paper folds · lift and glide":"天蓝 / 三面折纸 · 展翼与飞行","Rose pink, soft sheen · gentle heartbeat":"玫瑰粉 / 柔软光泽 · 柔软心跳","Clear blue, water highlight · surface tension":"清蓝 / 局部水光 · 液态聚合","Warm gold, soft underside · pendulum swing":"奶油金 / 暖金底面 · 惯性摇摆","Silver blue, diffuse light · spring latch":"银蓝 / 柔光锁体 · 弹性锁扣","Mist blue, circular arrows · flowing rotation":"雾蓝 / 双向循环 · 能量流动","Ice blue · soft haze":"冰蓝 · 柔雾","All ideas synced to the cloud":"所有灵感已云同步","Waiting to sync…":"等待同步…","Syncing ideas…":"正在同步灵感…","Sync failed":"灵感同步失败","Sync unavailable":"云同步不可用","Idea ready":"灵感就绪","Waiting to light up":"等待点亮","Lighting up the idea":"正在点亮灵感","Idea lit":"灵感已点亮","Could not light up":"点亮失败","Idea light unavailable":"灵感灯不可用","Draft ready":"稿件就绪","Waiting to edit":"等待编辑","Editing draft":"正在编辑稿件","Draft editing complete":"稿件编辑已完成","Could not process draft":"稿件处理失败","Draft unavailable":"稿件不可用","Ready to send":"可以投递","Queued to send":"排队投递","Sending":"正在投递","Delivered":"投递成功","Delivery failed":"投递失败","Delivery unavailable":"投递不可用","Not favorited":"尚未收藏","Queued to favorite":"等待收藏","Adding to favorites":"正在收藏","Favorited":"已收藏","Could not favorite":"收藏失败","Favorites unavailable":"收藏不可用","Ready to save":"可以保存","Waiting to save":"等待保存","Saving":"正在保存","Saved":"已保存","Could not save":"保存失败","Save unavailable":"保存不可用","Reminder ready":"提醒就绪","Reminder pending":"等待提醒","Sending reminder":"正在提醒","Reminder handled":"提醒已处理","Reminder failed":"提醒失败","Reminder unavailable":"提醒不可用","Locked":"已锁定","Waiting to unlock":"等待解锁","Unlocking":"正在解锁","Unlocked":"已解锁","Unlock failed":"解锁失败","Unlock unavailable":"解锁不可用","Update ready":"更新就绪","Waiting to update":"等待更新","Updating":"正在更新","Updated":"更新完成","Update failed":"更新失败","Update unavailable":"更新不可用"};
   const key='living-icons-site-language';
   const menu=Array.from(document.querySelectorAll('[data-li-lang]'));
   const links=Array.from(document.querySelectorAll('[data-li-link]')).map(el=>[el,el.getAttribute('href')]);
@@ -554,7 +589,7 @@ window.LivingLocale=(()=>{
   const $=(id)=>document.getElementById(id);
   const hero=$('hero'), actual=$('actual'), cards=$('catalog'), stateGroup=$('states');
   const storeKey='living-icons-studio-v1.3';
-  const stateNames={idle:'静息',waiting:'等待',active:'处理',success:'完成',error:'异常',disabled:'禁用'};
+
   const labels={x:'左右位移',y:'上下位移',stretch:'伸缩幅度',tilt:'倾斜幅度',period:'循环时长',hoverLift:'悬停上移',hoverScale:'悬停放大',transitionMs:'过渡时长'};
   const ranges={}, library=Object.fromEntries(api.catalog.map(i=>[i.id,i]));
   const prefs={icon:'cloud',theme:'dark',reduced:false,motions:{}};
@@ -573,7 +608,7 @@ window.LivingLocale=(()=>{
   const request=new URLSearchParams(location.search);
   if(Object.hasOwn(library,request.get('icon')))prefs.icon=request.get('icon');
   if(['dark','light'].includes(request.get('theme')))prefs.theme=request.get('theme');
-  state=api.states.includes(request.get('state'))?request.get('state'):library[prefs.icon].defaultState;
+  state=library[prefs.icon].states.includes(request.get('state'))?request.get('state'):library[prefs.icon].defaultState;
   const systemReduce=matchMedia('(prefers-reduced-motion: reduce)');
   const remember=()=>{try{localStorage.setItem(storeKey,JSON.stringify(prefs));}catch{/* optional */}};
   const config=()=>prefs.motions[prefs.icon]||{};
@@ -595,12 +630,31 @@ window.LivingLocale=(()=>{
     playId++;clearTimeout(playTimer);
   }
   function refresh(){
+    const lang=I.lang;
+    const scene=library[prefs.icon];
+    const caption=key=>scene.caption(key,lang);
+    $('play-error').hidden=!scene.states.includes('error');
+    $('play-ok').textContent=lang==='en'?'Play sequence':'演示流程';
+    stateGroup.style.setProperty('--count',scene.states.length);
+    if(stateGroup.dataset.icon!==prefs.icon){
+      stateGroup.dataset.icon=prefs.icon;
+      stateGroup.replaceChildren(...scene.states.map(key=>{
+        const btn=document.createElement('button');
+        btn.type='button';btn.dataset.state=key;
+        btn.onclick=()=>{interrupt();state=key;refresh()};
+        return btn;
+      }));
+    }
+    for(const btn of stateGroup.children){
+      btn.setAttribute('aria-pressed',String(btn.dataset.state===state));
+      btn.textContent=caption(btn.dataset.state);
+    }
     const selected=library[prefs.icon], patch=config(), reduced=prefs.reduced;
     for(const [el,size] of [[hero,selected.id==='cloud'?205:Math.round(selected.size*5.8)],[actual,selected.size]]){
+      el.label=caption(state);
       if(el.icon!==selected.id)el.icon=selected.id;
       if(el.size!==size)el.size=size;
       if(el.state!==state)el.state=state;
-      el.label=t(selected.labels[state]);
       if(el.theme!==prefs.theme)el.theme=prefs.theme;
       if(el.reduced!==reduced)el.reduced=reduced;
       el.motion=patch;
@@ -608,11 +662,11 @@ window.LivingLocale=(()=>{
     $('icon-title').textContent=t(selected.name);
     $('artist').textContent=selected.en;
     $('icon-trait').textContent=t(selected.material+' · '+selected.verb);
-    $('live-message').textContent=t(selected.labels[state]);
+    $('live-message').textContent=caption(state);
     $('real-value').textContent=selected.size+' PX';
     $('context-label').textContent=t(({cloud:'灵感',bulb:'我的灵感',paper:'文稿',mail:'投递记录',heart:'收藏',drop:'草稿',bell:'提醒',lock:'应用锁',update:'纸团 · 更新'})[selected.id]);
     $('context-label').parentElement.classList.toggle('cloud',selected.id==='cloud');
-    for(const btn of stateGroup.children){btn.setAttribute('aria-pressed',String(btn.dataset.state===state));btn.textContent=t(stateNames[btn.dataset.state]);}
+
     for(const btn of cards.children){
       const item=library[btn.dataset.icon];
       btn.querySelector('strong').textContent=t(item.name);
@@ -623,7 +677,7 @@ window.LivingLocale=(()=>{
       if(preview.theme!==prefs.theme)preview.theme=prefs.theme;
       if(preview.reduced!==reduced)preview.reduced=reduced;
     }
-    $('edit-target').textContent=I.lang==='en'?'Editing: '+t(stateNames[state]):'正在调节'+stateNames[state]+'态';
+    $('edit-target').textContent=(lang==='en'?'Editing · ':'正在调节 · ')+caption(state);
     const usable=state!=='disabled';
     const params={...api.defaults(selected.id,state),...patch[state]};
     for(const [key,[input,output,label]] of Object.entries(ranges)){
@@ -639,20 +693,18 @@ window.LivingLocale=(()=>{
     refresh();remember();
   }
   function play(next){
-    interrupt();const id=playId;
-    state='waiting';refresh();
-    playTimer=setTimeout(()=>{
+    interrupt();
+    const id=playId,keys=library[prefs.icon].states;
+    if(!keys.includes(next))return;
+    const steps=keys.filter(key=>['idle','waiting','active'].includes(key));
+
+    steps.push(next);
+    function advance(){
       if(id!==playId)return;
-      state='active';refresh();
-      playTimer=setTimeout(()=>{
-        if(id!==playId)return;
-        state=next;refresh();
-      },1350);
-    },450);
-  }
-  for(const key of api.states){
-    const btn=document.createElement('button');btn.type='button';btn.dataset.state=key;btn.textContent=stateNames[key];
-    btn.addEventListener('click',()=>{interrupt();state=key;refresh();});stateGroup.append(btn);
+      state=steps.shift();refresh();
+      if(steps.length)playTimer=setTimeout(advance,state==='active'?1350:520);
+    }
+    advance();
   }
   for(const key of Object.keys(labels)){
     const row=document.createElement('div');row.className='range';
@@ -685,15 +737,15 @@ window.LivingLocale=(()=>{
   $('theme-switch').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{prefs.theme=btn.dataset.theme;theme();}));
   $('play-ok').addEventListener('click',()=>play('success'));
   $('play-error').addEventListener('click',()=>play('error'));
-  for(const el of [hero,actual])el.addEventListener('living-activate',()=>{if(state!=='waiting'&&state!=='active')play('success');});
+  for(const el of [hero,actual])el.addEventListener('living-activate',()=>{interrupt();const keys=library[prefs.icon].states;state=keys[(keys.indexOf(state)+1)%keys.length];refresh();});
   const check=$('reduced');check.checked=prefs.reduced;
   check.addEventListener('change',()=>{prefs.reduced=check.checked;refresh();remember();});
   systemReduce.addEventListener('change',refresh);
   $('reset').addEventListener('click',()=>{delete prefs.motions[prefs.icon];refresh();remember();announce(t('当前图标各状态已恢复预设'));});
   function snapshot(){
     const icon=library[prefs.icon];
-    return {version:api.version,icon:icon.id,state,theme:prefs.theme,size:icon.size,reduced:prefs.reduced,
-      motion:Object.fromEntries(api.states.map(key=>[key,{...api.defaults(icon.id,key),...(config()[key]||{})}]))};
+    return {version:api.version,icon:icon.id,state,label:icon.caption(state,I.lang),theme:prefs.theme,size:icon.size,reduced:prefs.reduced,
+      states:icon.states,motion:Object.fromEntries(icon.states.map(key=>[key,{...api.defaults(icon.id,key),...(config()[key]||{})}]))};
   }
   $('copy').addEventListener('click',async()=>{
     const source=JSON.stringify(snapshot(),null,2);
@@ -710,8 +762,8 @@ window.LivingLocale=(()=>{
   $('export').addEventListener('click',()=>{
     const cfg=snapshot(), close='</'+'script>';
     const bg=cfg.theme==='dark'?'#191a1b':'#f5f5f3';
-    const label=t(library[cfg.icon].labels[cfg.state]);
-    const html='<!doctype html><html lang="'+I.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Icons · '+cfg.icon+'</title><style>body{display:grid;min-height:100vh;place-items:center;margin:0;background:'+bg+'}</style></head><body><living-icon id="preview"></living-icon><script>'+runtime+close+'<script>const {icon,state,theme,size,reduced,motion}= '+JSON.stringify(cfg).replaceAll('<','\\u003c')+';Object.assign(document.getElementById("preview"),{icon,state,theme,size,reduced,motion,label:'+JSON.stringify(label).replaceAll('<','\\u003c')+'});'+close+'</body></html>';
+    const label=library[cfg.icon].caption(cfg.state,I.lang);
+    const html='<!doctype html><html lang="'+I.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Icons · '+cfg.icon+'</title><style>body{display:grid;min-height:100vh;place-items:center;margin:0;background:'+bg+'}</style></head><body><living-icon id="preview"></living-icon><script>'+runtime+close+'<script>const {icon,state,theme,size,reduced,motion,label}= '+JSON.stringify(cfg).replaceAll('<','\\u003c')+';Object.assign(document.getElementById("preview"),{icon,state,theme,size,reduced,motion,label:'+JSON.stringify(label).replaceAll('<','\\u003c')+'});'+close+'</body></html>';
     download('living-'+cfg.icon+'.html',html,'text/html');announce(t('已导出实际尺寸的可独立打开 HTML'));
   });
   I.onChange(refresh);
