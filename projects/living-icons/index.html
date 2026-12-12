@@ -17,7 +17,7 @@ body{
  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
  -webkit-font-smoothing:antialiased
 }
-body:not(.ready) :is(a,button,.landscape,#marker){transition:none}
+body:not(.ready) :is(a,button,#marker){transition:none}
 body.dark{
  --paper:#111319;--ink:#f4f2ec;--sub:#b6bac5;--muted:#a1a7b5;--line:#c0c7db26;
 
@@ -48,32 +48,46 @@ svg{display:block;flex:none}
 .dark .moon,body:not(.dark) .sun{display:none}
 #language{font-size:13px;min-width:24px}
 h1,h2,h3,p,figure{margin:0}
-/* Light gathers at the horizon, behind the selected icon. */
+/* The homepage sky, kept inline so this preview also works on its own. */
 .cover{
  position:relative;isolation:isolate;overflow:hidden;
- --zenith:#eae9f8;--sky:#bbcde1;--haze:#ecc9be;--rose:#fff4e6;
- --apricot:#ffdab5;--light:#fff7d9;--far:#b5a6ac;--ridge:#a4a5b5;
- background:radial-gradient(ellipse 56% 66% at 82% 38%,#fcdfc834,transparent);
+ --halo1:#e0e6f4;--halo2:#f1e8dc;--star:#8797b9;--warm:#c59558
 }
-.dark .cover{
- --zenith:#161824;--sky:#4b516f;--haze:#ad7583;--rose:#f8b099;
- --apricot:#ee9970;--light:#ffdaaa;--far:#57415a;--ridge:#2a273d;
- background:radial-gradient(ellipse 68% 67% at 80% 35%,#5343684a,transparent);
+.dark .cover{--halo1:#212633;--halo2:#22212b;--star:#b9c7eb;--warm:#f6d9a9}
+.air{
+ position:absolute;inset:0 0 auto;height:min(78svh,680px);z-index:-1;
+ pointer-events:none;overflow:hidden;mask-image:linear-gradient(#000 66%,transparent)
 }
-.landscape{
- position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
- width:max(87vw,980px);height:clamp(538px,217%,753px);z-index:-2;
- mask-image:radial-gradient(ellipse 52% 51% at 55% 51%,#000 5%,#000d 32%,#0007 59%,transparent 96%);
- opacity:.83;transition:filter 1.15s var(--ease)
+.air::before{
+ content:"";position:absolute;inset:-12% -8%;
+ background:radial-gradient(ellipse at 89% 12%,var(--halo1),transparent 49%),
+            radial-gradient(ellipse at 12% 7%,var(--halo2),transparent 39%);
+ animation:drift 25s ease-in-out infinite alternate
 }
-.dark .landscape{opacity:.76}
-.landscape:has(+ #hero[icon="cloud"][state="error"]){filter:grayscale(.88) sepia(.18) hue-rotate(172deg) brightness(.91)}
-.dark .landscape:has(+ #hero[icon="cloud"][state="error"]){filter:grayscale(.88) sepia(.24) hue-rotate(172deg) brightness(.66)}
-.cover:after{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' d='M0 0H160V160H0Z' filter='url(%23grain)'/%3E%3C/svg%3E");
- opacity:.09;mask-image:radial-gradient(ellipse 60% 58% at 72% 42%,#000,transparent)
+.air i{
+ position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+ border-radius:50%;background:var(--star);opacity:.33;
+ animation:twinkle 7s var(--delay) ease-in-out infinite alternate
 }
+@keyframes drift{to{transform:translate3d(-2%,3%,0) scale(1.06)}}
+@keyframes twinkle{from{opacity:.13}to{opacity:.48}}
+.glint{
+ position:absolute;z-index:-1;pointer-events:none;top:17%;left:min(84%,50% + 148px);
+ width:9px;aspect-ratio:1;background:var(--warm);opacity:.52;rotate:10deg;
+ clip-path:polygon(50% 0,60% 32%,68% 40%,100% 50%,68% 60%,60% 68%,50% 100%,40% 68%,32% 60%,0 50%,32% 40%,40% 32%);
+ animation:glimmer 9s -3s ease-in-out infinite
+}
+.glint + .glint{
+ top:67%;left:max(9%,50% - 174px);width:6px;rotate:-12deg;
+ background:var(--star);animation-delay:-7.5s
+}
+@keyframes glimmer{
+ 0%,100%{opacity:.23;transform:scale(.75)}
+ 46%{opacity:.76;transform:scale(1.08)}
+ 64%{opacity:.48;transform:scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){.air::before,.air i,.glint{animation:none}}
+@media(forced-colors:active){.air,.glint{display:none}}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;
  min-height:clamp(570px,76svh,780px);padding:48px 0 84px}
 .brand{min-width:0;z-index:1}
@@ -159,8 +173,8 @@ footer{font-size:13px}
  .flex{margin-top:19px;gap:23px;font-size:13px}
  .primary{min-height:42px;padding:0 17px 0 19px;gap:10px}
  #stage{height:clamp(164px,25svh,228px)}
- .landscape{width:max(152vw,580px);height:228%;mask-image:radial-gradient(ellipse 56% 47% at 52% 50%,#000 3%,#000d 33%,#0005 66%,transparent 93%)}
- .cover:after{mask-image:radial-gradient(ellipse 78% 38% at 50% 62%,#000,transparent)}
+ #stage .glint{width:7px}
+ #stage .glint + .glint{width:5px}
  #stage:after{width:23%}
  #name,:lang(zh-CN) #name{margin:13px 0 0;font-size:16px}
  #states{font-size:13px;gap:16px}
@@ -186,6 +200,7 @@ footer{font-size:13px}
 @media(forced-colors:active){#states button[aria-pressed=true],#shelf button[aria-pressed=true]{outline:2px solid}}
 </style></head><body>
 <div class="cover">
+<div class="air" id="stars" aria-hidden="true"></div>
 <header>
 <a class="signature" href="https://link0099.github.io/" aria-label="Link">
 <svg class="seal" aria-hidden="true" viewBox="-24 -24 48 48">
@@ -225,49 +240,7 @@ footer{font-size:13px}
  </div>
 </dialog>
 <figure><div id="stage">
-<svg class="landscape" aria-hidden="true" focusable="false" viewBox="0 0 1000 600" preserveAspectRatio="none">
-  <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="var(--zenith)"/>
-      <stop offset=".4" stop-color="var(--sky)"/>
-      <stop offset=".57" stop-color="var(--haze)"/>
-      <stop offset=".665" stop-color="var(--apricot)"/>
-      <stop offset=".79" stop-color="var(--haze)"/>
-      <stop offset="1" stop-color="var(--paper)"/>
-    </linearGradient>
-    <radialGradient id="afterglow">
-      <stop stop-color="var(--light)"/>
-      <stop offset=".42" stop-color="var(--light)" stop-opacity=".4"/>
-      <stop offset="1" stop-color="var(--apricot)" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ridge" x2="0" y1="0" y2="1">
-      <stop stop-color="var(--ridge)"/>
-      <stop offset=".85" stop-color="var(--paper)"/>
-    </linearGradient>
-    <filter id="mist" x="-15%" y="-50%" width="130%" height="200%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".006 .026" numOctaves="4" seed="19" result="vapor"/>
-      <feDisplacementMap in="SourceGraphic" in2="vapor" scale="76" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="8 3"/>
-    </filter>
-    <filter id="soft-edge" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".022 .017" numOctaves="3" seed="4" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="17" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="2.8"/>
-    </filter>
-  </defs>
-  <path fill="url(#sky)" d="M0 0H1000V600H0Z"/>
-  <ellipse cx="594" cy="379" rx="402" ry="141" fill="url(#afterglow)"/>
-  <g filter="url(#mist)">
-    <path fill="var(--rose)" opacity=".54" d="M483 329Q588 291 637 294T762 257Q817 236 922 238Q848 274 763 285T483 329ZM65 290Q170 281 248 312T431 362Q273 350 234 337T65 290Z"/>
-    <path fill="var(--light)" opacity=".4" d="M504 327Q603 300 649 300T824 263Q746 305 665 306T504 327ZM248 352T404 364Q287 352 212 346ZM507 376Q618 368 674 349T842 336Q623 375 507 376Z"/>
-    <path fill="var(--sky)" opacity=".55" d="M61 256Q280 312 298 330Q231 317 161 322ZM631 280Q696 240 782 218T980 195L947 225Q835 229 802 244T631 280Z"/>
-  </g>
-  <g filter="url(#soft-edge)">
-    <path fill="var(--far)" opacity=".59" d="M-15 297Q107 334 147 330C205 322 298 386 370 381Q418 375 468 399L544 411Q652 390 712 357T811 324Q885 286 1015 292V626H-15Z"/>
-    <path fill="url(#ridge)" opacity=".80" d="M-15 294C101 298 167 359 223 353C288 346 359 420 522 426C640 427 710 371 769 367Q792 368 849 343T1015 306V623H-15Z"/>
-    <path fill="var(--paper)" opacity=".58" d="M-15 369C126 319 216 405 348 414Q439 421 489 443C616 418 684 426 813 367Q885 335 1015 339V614H-15Z"/>
-  </g>
-</svg>
+<i class="glint" aria-hidden="true"></i><i class="glint" aria-hidden="true"></i>
 <living-icon id="hero" action></living-icon></div>
 <figcaption id="name" aria-live="polite"></figcaption>
 <div id="states" role="group"></div><div id="shelf" role="group"></div></figure>
@@ -761,6 +734,17 @@ footer{font-size:13px}
 </script>
 <script>
 const $=id=>document.getElementById(id),{catalog}=LivingIcons;
+// Keep the points away from the type and the state controls.
+const specks=[
+ [6,23,2],[14,29,1],[17,13,1],[27,8,2],[35,21,1],[53,6,2],
+ [62,20,1],[73,13,2],[83,19,2],[91,6,1],[93,29,2],[96,16,1],
+ [88,48,1],[95,57,1],[55,39,2],[91,69,1],[48,63,1],[3,54,1]
+];
+$('stars').append(...specks.map(([x,y,size],i)=>{
+ const dot=document.createElement('i');
+ dot.style.cssText=`--x:${x}%;--y:${y}%;--s:${size}px;--delay:-${i%7}s`;
+ return dot;
+}));
 const query=new URLSearchParams(location.search);
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,value){try{localStorage.setItem(key,value)}catch{}}
