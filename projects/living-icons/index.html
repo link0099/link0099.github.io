@@ -4,82 +4,217 @@
 <meta name="description" content="Living Icons by Link. Explore Living Minimalism through interactive motion icons and an open design skill.">
 <style>
 *{box-sizing:border-box}
-body{--ink:#232428;--sub:#62656d;--line:#dededb;--paper:#faf9f6;margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body.dark{--ink:#f0f1f4;--sub:#adb1b9;--paper:#17191d;--line:#34373d;color-scheme:dark}
-header,main,footer{width:min(1120px,88%);margin:auto}
-header,nav,.flex,footer,#states,#shelf,.signature{display:flex;align-items:center}
-header,footer{justify-content:space-between;padding:24px 0}
-nav,.flex{gap:clamp(16px,2.6vw,36px)}
-.signature{gap:10px;font-weight:600;font-size:18px;letter-spacing:-.05em}
-.signature i{font:italic 29px Georgia;letter-spacing:-.09em}
-a,button{font:inherit;text-decoration:none;color:inherit;background:transparent;border:none;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .25s,transform .25s}
-a:hover,button:hover{color:var(--ink);transform:translateY(-2px)}
-nav,footer,#states{font-size:14px;color:var(--sub)}
-nav a:last-child,button[aria-pressed=true]{color:var(--ink);font-weight:550}
-h1,h2,h3,p,figure{margin:0}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:clamp(56px,9vh,110px) 0 clamp(76px,12vh,144px)}
-h1,h2{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;line-height:1.04;letter-spacing:-.06em}
-h1{font-size:clamp(60px,7.8vw,106px);white-space:nowrap}
-h1 em,h2 em{font-weight:400}
-.kicker{font-size:13px;color:var(--sub);margin-bottom:22px;letter-spacing:.035em}
-.tag{font-size:clamp(20px,1.95vw,27px);font-weight:500;letter-spacing:-.035em;margin:21px 0 10px}
-.intro,.description{max-width:45ch;color:var(--sub);font-size:16px;line-height:1.8;text-wrap:pretty}
-:lang(zh-CN) .intro{max-width:26em}
-:lang(zh-CN) .tag{letter-spacing:.025em}
-.flex{margin-top:28px;font-size:14px}
-.primary{background:var(--ink);color:var(--paper);padding:0 22px;border-radius:30px}
-.primary:hover{color:var(--paper)}
-figure{text-align:center;min-width:0}
-#stage{display:grid;place-items:center;height:266px}
-#name{font-size:18px;letter-spacing:-.02em;font-weight:550;margin:8px 0 2px}
-#states{justify-content:center;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
-#states button,#shelf button{position:relative}
-[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
-#shelf{justify-content:space-between;max-width:470px;margin:29px auto 0}
-#shelf button{width:11%;min-width:0;height:58px;padding-bottom:9px}
-#shelf button:hover,#shelf button[aria-pressed=true]{transform:translateY(-3px) scale(1.13)}
-#shelf living-icon{pointer-events:none;flex-shrink:0}
-.story,.use{border-top:1px solid var(--line);padding:72px 0;display:grid;grid-template-columns:42% 1fr;gap:8%}
-h2{font-size:clamp(38px,4.3vw,58px)}
-:lang(zh-CN) h2{font-size:clamp(30px,3.3vw,44px);letter-spacing:.015em;line-height:1.25}
-.story .description{color:var(--ink);font-size:18px;max-width:48ch}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding-bottom:80px}
-.notes h3{font-size:18px;font-weight:550;margin:12px 0 6px;letter-spacing:-.02em}
-.notes p,.use p{color:var(--sub);line-height:1.85}
-.example{display:flex;align-items:center;gap:16px;height:60px}
-.example span{width:34px;height:1px;background:var(--line)}
-.use a{font-size:14px;margin-top:8px}
-footer{border-top:1px solid var(--line)}
-@media(max-width:900px){header,main,footer{width:90%}.hero{gap:3%}#shelf living-icon{scale:.85}#states{font-size:13px;gap:12px}.intro{font-size:15px}}
-@media(max-width:760px){
-header{padding:12px 0}nav{font-size:13px;gap:15px}
-.hero,.story,.use,.notes{grid-template-columns:1fr;gap:30px}
-.hero{padding:42px 0 54px}.kicker{margin-bottom:12px}.tag{margin:14px 0 6px}.flex{margin-top:16px}
-h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
-.story,.use{padding:40px 0;gap:18px}.notes{padding-bottom:48px}
-.story .description{font-size:16px}.notes h3{margin-top:4px}
+:root{
+ --serif:Baskerville,"Baskerville Old Face","Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+ --ease:cubic-bezier(.2,.7,.2,1);
+ scroll-behavior:smooth;scroll-padding-top:28px
 }
-@media(max-width:420px){nav{gap:11px;font-size:12px}#shelf living-icon{scale:.73}#states{gap:10px;font-size:12px}.signature i{font-size:25px}.flex{gap:15px}.primary{padding:0 16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{
+ --paper:#f9f8f5;--ink:#202127;--sub:#5a606d;--muted:#6c6e76;
+ --line:#303c541c;--pearl:#fff;--highlight:#77665b;--vapor:#869ac1;
+ --silk-a:#637fac;--silk-b:#b78354;--silk-c:#9279a2;--silk-alpha:.53;
+ --accent:#627494;--glass:#ffffff65;--edge:#fff9;--sh:#32415a;
+ margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+ -webkit-font-smoothing:antialiased
+}
+body.dark{
+ --paper:#111319;--ink:#f4f2ec;--sub:#b6bac5;--muted:#a1a7b5;--line:#c0c7db26;
+ --pearl:#fffaf2;--highlight:#ddc6a9;--vapor:#424e6b;
+ --silk-a:#9cb6f0;--silk-b:#e8b790;--silk-c:#c5b4e8;--silk-alpha:.63;
+ --glass:#e5edff09;--edge:#edf3ff19;--sh:#03060d;--accent:#bfcbdf;color-scheme:dark
+}
+::selection{background:#9fb7dc50;color:var(--ink)}
+header,main,footer,.hero{width:min(1160px,86%);margin:auto}
+header,nav,.flex,footer,#states,#shelf,.signature,.row,.identity,.primary,.soft,.code-link{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:23px 0;position:relative;z-index:2}
+nav,.flex{gap:clamp(18px,2.45vw,38px)}
+nav,footer{font-size:14px;color:var(--sub)}
+.signature{gap:10px;font:italic 30px/1 var(--serif);letter-spacing:-.055em}
+.seal{width:32px;height:32px;transition:transform .65s var(--ease)}
+.signature:hover .seal{transform:rotate(36deg)}
+header .code-link{gap:7px;color:var(--ink)}
+a,button{
+ font:inherit;text-decoration:none;color:inherit;background:transparent;border:none;padding:0;cursor:pointer;
+ min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+ transition:color .28s,transform .38s var(--ease),background-color .38s,box-shadow .38s
+}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:9px}
+a:hover,button:hover{color:var(--ink)}
+svg{display:block;flex:none}
+.ui{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#theme{width:30px;color:var(--ink);margin-inline:-7px}
+#theme:hover{transform:rotate(20deg)}
+#theme .ui{width:19px;height:19px}
+.dark .moon,body:not(.dark) .sun{display:none}
+#language{font-size:13px;min-width:24px}
+h1,h2,h3,p,figure{margin:0}
+.cover{position:relative;isolation:isolate;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;z-index:-2;
+ background:radial-gradient(ellipse 45% 70% at 75% 40%,#b5c5e33d,transparent),
+ radial-gradient(ellipse 30% 80% at 100% 25%,#e8cdb93b,transparent),linear-gradient(132deg,#fff8,transparent 55%);
+ mask-image:linear-gradient(black 70%,transparent)}
+.dark .cover::before{background:radial-gradient(ellipse 50% 77% at 76% 39%,#303b55a3,transparent),
+ radial-gradient(ellipse 24% 68% at 100% 30%,#a0766638,transparent),linear-gradient(113deg,#070a106b,transparent)}
+#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:var(--silk-alpha);pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent 17%,#0001 33%,#000 60%);overflow:visible}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;
+ min-height:clamp(570px,76svh,780px);padding:48px 0 84px}
+.brand{min-width:0}
+.identity,.kicker{font-size:13px;color:var(--sub);line-height:1.6;letter-spacing:.045em}
+.identity{gap:13px;margin-bottom:20px}
+.identity:before,.kicker:before{content:"";display:inline-block;width:28px;height:1px;background:var(--highlight);opacity:.88}
+.kicker{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+:lang(en) .identity,:lang(en) .kicker{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:550}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.055em}
+h1{font-size:min(8.2vw,110px);white-space:nowrap;line-height:1.07;margin-left:-.035em}
+h1 em{font-weight:400;letter-spacing:-.055em;background:linear-gradient(120deg,#464650,#626e88 62%,#998479);background-clip:text;-webkit-background-clip:text;color:transparent;padding-right:.08em}
+.dark h1 em{background-image:linear-gradient(116deg,#f5f2eb 5%,#cddaf2 50%,#d4c2bd 95%)}
+.tag{font-size:clamp(20px,1.95vw,27px);font-weight:450;letter-spacing:-.03em;margin:23px 0 10px;line-height:1.45}
+:lang(zh-CN) .tag{font-family:var(--serif);font-weight:500;letter-spacing:.07em}
+.intro,.description{max-width:41ch;color:var(--sub);font-size:16px;line-height:1.8;text-wrap:pretty}
+:lang(zh-CN) .intro{max-width:24em;letter-spacing:.02em;text-wrap:balance}
+.flex{margin-top:32px;font-size:14px;font-weight:500}
+.primary{background:linear-gradient(#343843,#202128);color:var(--paper);padding:0 21px 0 23px;border-radius:99px;gap:16px;min-height:46px;box-shadow:inset 0 1px 1px #fff4,0 4px 9px #29334c17,0 12px 28px #29334c12}
+.dark .primary{background:linear-gradient(120deg,#fffcf7,#e1e7f3);box-shadow:inset 0 1px 1px white,0 4px 13px #0003,0 5px 32px #b6cdf119}
+.primary:hover{color:var(--paper);transform:translateY(-2px)}
+.soft{gap:10px;color:var(--sub)}
+.soft:hover .ui,.primary:hover .ui{transform:translateX(3px)}
+.soft .ui,.primary .ui{transition:transform .36s var(--ease)}
+figure{position:relative;text-align:center;min-width:0;--tone:135,166,223}
+#stage{display:grid;place-items:center;height:clamp(265px,33vh,354px);isolation:isolate;position:relative}
+#stage:before,#stage:after{content:"";position:absolute;z-index:-1;pointer-events:none;transition:background-color .6s}
+#stage:before{width:140%;height:180%;top:-39%;border-radius:50%;background-color:rgba(var(--tone),.34);mask-image:radial-gradient(closest-side,#0008,transparent)}
+.dark #stage:before{background-color:rgba(var(--tone),.36)}
+#stage:after{bottom:5%;height:5%;width:28%;border-radius:50%;filter:blur(7px);background:var(--sh);opacity:.19}
+.dark #stage:after{opacity:.48}
+#hero{filter:drop-shadow(0 12px 17px #38445f1f) drop-shadow(0 1px 1px #424e6a0c)}
+.dark #hero{filter:drop-shadow(0 14px 22px #05081742) drop-shadow(0 0 32px rgba(var(--tone),.12))}
+#name{font-weight:500;font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:17px 0 4px}
+:lang(zh-CN) #name{font-size:17px;letter-spacing:.07em}
+#states{gap:clamp(12px,1.7vw,26px);justify-content:center;position:relative;color:var(--sub);font-size:14px;flex-wrap:wrap}
+#states button{white-space:nowrap;position:relative}
+#states button[aria-pressed=true]{color:var(--ink)}
+#marker{position:absolute;left:0;bottom:2px;height:1.5px;width:18px;background:var(--ink);pointer-events:none;transition:transform .45s var(--ease)}
+#shelf{margin:30px auto 0;width:fit-content;max-width:100%;border-radius:25px;padding:7px 8px;
+ position:relative;background:var(--glass);border:1px solid var(--edge);
+ box-shadow:inset 0 1px 0 #fff1,0 7px 30px #2136590c,0 1px 3px #1b2f500a;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dark #shelf{box-shadow:inset 0 1px 0 #fff1,0 10px 36px #0002}
+#shelf button{min-width:0;width:clamp(32px,3.95vw,54px);height:clamp(38px,3.8vw,50px);border-radius:18px;position:relative}
+#shelf button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #34405e15,0 1px 1px #34405e09}
+.dark #shelf button[aria-pressed=true]{background:#ffffff19;box-shadow:inset 0 1px 1px #ffffff12,0 1px 3px #0001}
+#shelf living-icon{pointer-events:none;flex-shrink:0;transition:transform .4s var(--ease)}
+#shelf button[aria-pressed=true] living-icon{transform:scale(1.09)}
+@media(hover:hover){#shelf button:hover living-icon{transform:translateY(-3px) scale(1.15)}}
+.story,.use{display:grid;grid-template-columns:42% 1fr;gap:10%;align-items:start}
+.story{padding:clamp(58px,6vw,92px) 0 50px}
+h2{font-size:clamp(40px,4.1vw,56px)}
+:lang(zh-CN) h2{font-size:clamp(32px,3.2vw,46px);letter-spacing:.015em;line-height:1.25}
+.story .description{color:var(--ink);font-size:18px;max-width:48ch;line-height:1.85}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding-bottom:clamp(64px,7vw,108px)}
+.notes article{padding-top:22px;border-top:1px solid var(--line)}
+.notes h3{font-size:19px;font-weight:550;margin:15px 0 7px;letter-spacing:-.022em}
+.notes p,.use p{color:var(--sub);line-height:1.85;text-wrap:pretty}
+.example{display:flex;align-items:center;gap:14px;height:58px}
+.example span{width:34px;height:1px;background:var(--line)}
+.use{padding:clamp(60px,7vw,100px) 0;clip-path:inset(0 -100vmax);background:#8e9db60e;box-shadow:0 0 0 100vmax #8e9db60e}
+
+
+.use .flex{margin-top:22px}
+.use blockquote{margin:0;color:var(--ink);font-family:var(--serif);font-size:24px;line-height:1.55;letter-spacing:-.015em}
+:lang(zh-CN) blockquote{font-size:21px;line-height:1.8;letter-spacing:.03em}
+#copy{color:var(--sub);gap:8px;font-size:14px}
+#copy:hover{color:var(--ink)}
+#skill h2{margin-bottom:20px}
+footer{font-size:13px}
+
+@media(min-width:761px) and (max-width:1040px){
+ #shelf{padding:5px;border-radius:19px}#shelf button{border-radius:14px}
+ #shelf living-icon{scale:.84}#states{font-size:13px;gap:12px}
+ .hero{gap:3%}.intro{font-size:15px}.story,.use{gap:6%}
+}
+@media(max-width:900px){header,main,footer,.hero{width:90%}}
+@media(max-width:760px){
+ header{padding:11px 0}nav{font-size:13px;gap:18px}
+ .signature{font-size:26px;gap:7px}.seal{width:27px;height:27px}
+ .hero,.story,.use,.notes{grid-template-columns:1fr}
+ .hero{text-align:center;gap:24px;min-height:auto;padding:clamp(28px,5vh,54px) 0 48px}
+ .identity,.flex{justify-content:center}.identity{margin-bottom:10px;font-size:12px}
+ .identity:before{display:none}
+ h1{font-size:clamp(48px,15.6vw,86px)}
+ .tag{margin:10px 0 7px;font-size:20px}
+ .intro,:lang(zh-CN) .intro{font-size:14px;line-height:1.7;max-width:min(355px,96%);margin:auto;text-wrap:balance}
+ .flex{margin-top:19px;gap:23px;font-size:13px}
+ .primary{min-height:42px;padding:0 17px 0 19px;gap:10px}
+ #stage{height:clamp(164px,25svh,228px)}
+ #silk{top:36%;height:52%;mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent)}
+ #stage:after{width:23%}
+ #name,:lang(zh-CN) #name{margin:13px 0 0;font-size:16px}
+ #states{font-size:13px;gap:16px}
+ #shelf{margin-top:19px;border-radius:20px;padding:5px}
+ #shelf button{width:min(9.6vw,46px);border-radius:14px}
+ #shelf living-icon{scale:.86}
+ .story,.use{padding:48px 0;gap:22px}.story .description{font-size:16px}
+ .notes{padding-bottom:50px;gap:26px}.notes article{padding-top:16px}
+ .notes h3{margin-top:8px}.example{height:49px}
+ .use .flex{justify-content:flex-start;margin-top:12px}
+ .use blockquote,:lang(zh-CN) blockquote{font-size:19px}
+ .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#b5c5e33d,transparent)}
+ .dark .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#303b55a3,transparent)}
+}
+@media(max-width:395px){
+ nav{gap:14px}.code-link .ui{display:none}#states{gap:12px}
+ #shelf living-icon{scale:.76}#shelf button{min-height:40px}
+ .identity:lang(en){letter-spacing:.055em;font-size:10px}
+}
+@media(max-width:355px){
+ nav{gap:11px}#shelf living-icon{scale:.68}.seal{width:24px}
+ #states{font-size:12px;gap:9px}.signature{gap:5px}
+}
+@media(max-height:745px) and (max-width:760px){
+ .hero{padding-top:20px;gap:15px}#shelf{margin-top:10px}.flex{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){h1 em{color:CanvasText}#states button[aria-pressed=true],#shelf button[aria-pressed=true]{outline:2px solid}}
 </style></head><body>
-<header><a class="signature" href="https://link0099.github.io/" aria-label="Link"><i>Link</i></a>
-<nav><a href="#philosophy" data-copy="理念|Philosophy"></a><button id="language"></button><button id="theme"></button><a href="https://github.com/link0099/living-icons">GitHub ↗</a></nav></header>
-<main>
+<div class="cover">
+<svg id="silk" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none"></svg>
+<header>
+<a class="signature" href="https://link0099.github.io/" aria-label="Link">
+<svg class="seal" aria-hidden="true" viewBox="-24 -24 48 48">
+<defs>
+ <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="#fff6da"/><stop offset=".34" stop-color="#dac1b2"/><stop offset=".64" stop-color="#a3b3d5"/><stop offset="1" stop-color="#6f7a9a"/></linearGradient>
+ <path id="leaf" d="M0 0 C-14-5-11-22-3-22C5-22 9-9 0 0Z" fill="url(#petal)"/>
+</defs>
+<use href="#leaf"/><use href="#leaf" transform="rotate(60)"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(240)"/><use href="#leaf" transform="rotate(300)"/>
+</svg>Link</a>
+<nav><a href="#philosophy" data-copy="设计理念|Philosophy"></a>
+<a href="https://github.com/link0099/living-icons" class="code-link">GitHub<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<button id="language"></button>
+<button id="theme"><svg class="ui sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.22 4.22l2.13 2.13m11.3 11.3 2.13 2.13M4.22 19.78l2.13-2.13m11.3-11.3 2.13-2.13"/></svg>
+<svg class="ui moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.35A9.45 9.45 0 0 1 9.65 3.2 9 9 0 1 0 20.8 14.35Z"/></svg></button>
+</nav>
+</header>
 <section class="hero">
-<div>
-<p class="kicker" data-copy="Link 原创设计 · 生命化极简主义|Living Minimalism · An original design by Link"></p>
+<div class="brand">
+<p class="identity" data-copy="Link 原创设计 · 生命化极简主义|Living Minimalism by Link"></p>
 <h1>Living <em>Icons</em></h1>
 <p class="tag" data-copy="形态极简，运动有生命。|Minimal in form. Alive in motion."></p>
-<p class="intro" data-copy="一套让图标用自身动作表达状态的设计语言。同步时，光在云层间流动。同步失败，云层变暗，落下细雨。|A design language for icons that move like the things they represent. Light travels through a cloud as it syncs. If the sync fails, the cloud darkens and rain begins to fall."></p>
-<div class="flex"><a class="primary" id="studio" href="studio.html" data-copy="打开控制台 ↗|Open Studio ↗"></a><a href="#skill" data-copy="使用 Skill ↓|Use the Skill ↓"></a></div>
+<p class="intro" data-copy="用光影描绘材质，用动作传达状态。每个图标都有自己的回应方式。|A family of animated icons shaped by soft light. Each object responds to your touch in its own way."></p>
+<div class="flex"><a class="primary" id="studio" href="studio.html"><span data-copy="打开控制台|Open Studio"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a class="soft" href="#skill"><span data-copy="使用 Skill|Use the Skill"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a></div>
 </div>
 <figure><div id="stage"><living-icon id="hero" action></living-icon></div>
 <figcaption id="name" aria-live="polite"></figcaption>
 <div id="states" role="group"></div><div id="shelf" role="group"></div></figure>
 </section>
+</div>
+<main>
 <section id="philosophy" class="story">
 <div><p class="kicker" data-copy="设计理念 · Living Minimalism|Design philosophy"></p><h2 data-copy="生命化极简主义|Living Minimalism"></h2></div>
-<p class="description" data-copy="我希望界面安静，图标却有自己的性格。于是我把有机轻拟物与生命化微交互放在一起，用极少的轮廓和光影保留物体的质感，再让动作说清楚发生了什么。|I want the interface to stay quiet while each icon has a character of its own. I pair soft, organic forms with small physical gestures. A few contours and highlights suggest the material. Movement tells you what changed."></p>
+<p class="description" data-copy="我希望界面安静，图标却有自己的性格。在纸团里，同步时有光在云层间流动，失败时云朵变暗，落下细雨。这是我把有机轻拟物和生命化微交互放在一起的起点。|I want a quiet interface with icons that have a character of their own. In Paperball, light moves through a cloud during sync. If sync fails, the cloud darkens and rain begins to fall. That pairing of soft form and natural motion is the heart of Living Minimalism."></p>
 </section>
 <section class="notes">
 <article><div class="example"><living-icon decorative icon="paper" size="46"></living-icon><living-icon decorative icon="mail" size="46"></living-icon></div>
@@ -89,18 +224,17 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
 <article><div class="example"><living-icon decorative icon="heart" size="44"></living-icon><span></span><living-icon decorative icon="heart" state="success" size="44"></living-icon></div>
 <h3 data-copy="让场景决定状态|Follow the task"></h3><p data-copy="本地收藏只需区分未收藏和已收藏。点一下，心形轻轻回弹，变得饱满。云同步则需要让人看出等待、同步、完成与失败。|A local favorite only needs two states. Tap it and the heart springs into a fuller shape. Cloud sync also needs to show a queue, progress and failure."></p></article>
 </section>
-<section id="skill" class="use"><div><p class="kicker">Living Icons Skill</p><h2 data-copy="从场景开始设计|Start with a task"></h2></div>
-<div><p data-copy="把 Living Icons Skill 安装到你的 AI 编程工具，说明图标用在哪里、有哪些状态。你可以这样描述：|Install the Living Icons Skill in your coding agent. Tell it where the icon lives and which states matter. Try this prompt."></p>
-<p style="margin-top:14px;color:var(--ink)" data-copy="“用 $living-icons 设计一个 24 px 的收藏图标。点击后心形轻轻回弹，再点恢复原状。给我看深浅两种背景下的效果。”|“Use $living-icons for a 24 px favorite button. Let the heart spring gently when saved and settle back on the next tap. Show it on light and dark surfaces.”"></p>
-<div class="flex"><a href="https://github.com/link0099/living-icons#use-it-with-an-agent" data-copy="查看安装说明 ↗|Installation guide ↗"></a><button id="copy" data-copy="复制提示词|Copy prompt"></button></div></div></section>
+<section id="skill" class="use"><div><p class="kicker">Living Icons Skill</p><h2 data-copy="从场景开始设计|Start with a task"></h2><p data-copy="安装 Living Icons Skill，告诉你的 AI 编程工具图标用在哪里，需要表达哪些状态。|Install the Living Icons Skill in your coding agent. Tell it where the icon lives and which states matter."></p>
+<a class="soft" href="https://github.com/link0099/living-icons#use-it-with-an-agent" data-copy="查看安装说明 ↗|Installation guide ↗"></a></div>
+<div><blockquote id="prompt" data-copy="“用 $living-icons 设计一个 24 px 的收藏图标。点击后心形轻轻回弹，再点恢复原状。给我看深浅两种背景下的效果。”|“Use $living-icons for a 24 px favorite button. Let the heart spring gently when saved and settle back on the next tap. Show it on light and dark surfaces.”"></blockquote><div class="flex"><button id="copy"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span id="copy-text" data-copy="复制提示词|Copy prompt"></span></button></div></div></section>
 </main>
 <footer><span>Living Icons © Link</span><a href="#" data-copy="回到顶部 ↑|Back to top ↑"></a></footer>
-<script id="li-runtime">/* Living Icons 1.4.1 · SVG Web Component · no runtime dependencies. */
+<script id="li-runtime">/* Living Icons 1.4.2 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.1';
+  const VERSION = '1.4.2';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -192,7 +326,9 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
       body:'<rect x="20" y="20" width="60" height="60" rx="22" fill="#a5c8e8" opacity=".22"/>'+
         group('rotor',stroke('M26 48A24 24 0 0 1 67 31L75 40M75 40V25M75 40H60','var(--update-top)',7)+
           stroke('M74 52A24 24 0 0 1 33 69L25 60M25 60V75M25 60H40','var(--update-bottom)',7))+
-        co(50,50,6,'fill="#8cb2dc"'),
+        group('hub',co(50,50,6,'fill="#8cb2dc"'))+
+        '<defs><linearGradient id="completion" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--update-top)"/><stop offset="1" stop-color="var(--update-bottom)"/></linearGradient></defs>'+
+        group('confirmation',p('M31 50L44 63L70 37','fill="none" stroke="url(#completion)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"'),'opacity="0"'),
       motion:{idle:[0,.24,.7,0,4.6],active:[0,.4,1,0,1.65]}},
   };
   // Physical offsets (x,y,angle,width delta,height delta), relative to the idle drawing.
@@ -288,6 +424,15 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
     #uid = 'living-'+(++nextId);
     #art; #parts; #hit; #visual; #tip; #svg; #artMarkup; #root;
     #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #weather=0; #pop=1; #seen;
+    #completion;
+    // Called explicitly only when the user requests another demonstration.
+    replayUpdate(){
+      if(this.icon!=='update'||this.state!=='success'||!this.isConnected)return;
+      const start=this.#angle;
+      const turn=360-start;
+      this.#completion={time:0,start,turn:turn<140?turn+360:turn};
+      wake();
+    }
     #click = (event)=> {
       if (!this.action || this.state==='disabled' || this.decorative) return;
       this.dispatchEvent(new CustomEvent('living-activate',{bubbles:true,composed:true,detail:{icon:this.icon,state:this.state,source:event.detail===0?'keyboard':'pointer'}}));
@@ -373,7 +518,8 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
         this.#parts=Object.fromEntries([...this.#svg.querySelectorAll('[data-part], [data-art]')].map(n=>[n.getAttribute('data-art')||n.dataset.part,n]));
         if(cloud)this.#parts.body=this.#svg.querySelector('[data-part=body]');
         this.refreshPalette();
-        this.#seen=undefined;this.#weights={};
+        this.#seen=undefined;this.#weights={};this.#completion=null;
+        if(!cloud)this.#angle=0;
       } else this.refreshPalette();
       this.#makeHit();
       const hit=this.#hit, name=this.label;
@@ -392,7 +538,9 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
       this.#target={...defaults(this.icon,state),...this.#motion[state]};
       if(this.#seen!==state){
         const changed=this.#seen!==undefined;
-        if(state==='success')this.#pop=changed?0:1;
+        if(state==='success')this.#pop=changed&&this.icon!=='update'?0:1;
+        if(this.icon==='update'&&state==='success')this.replayUpdate();
+        else this.#completion=null;
         this.#seen=state;
       }
       this.#applyHover(this.#target);
@@ -483,9 +631,38 @@ h1{font-size:clamp(50px,14vw,84px)}#stage{height:204px}#shelf{margin-top:14px}
         n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(-done*18)+' 31 42)');
       }
       if(n.rotor){
-        this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
+        const run=this.#completion;
+        let arrows=1,mark=0,ink=1;
+        if(run){
+          // The icon's own clock pauses when hidden. No timeout can reach a different icon.
+          run.time+=dt;
+          const t=run.time;
+          const ease=v=>{const u=clamp(v);return u*u*(3-2*u)};
+          if(reduced){
+            arrows=0;mark=1;
+          }else{
+            this.#angle=(run.start+run.turn*ease(t/.96))%360;
+            arrows=1-ease((t-.78)/.19)+ease((t-2.12)/.25);
+            ink=ease((t-.97)/.36);
+            mark=ease((t-.97)/.08)*(1-ease((t-1.92)/.20));
+          }
+          if(t>=(reduced?1.35:2.37)){
+            this.#completion=null;this.#angle=0;
+            arrows=1;mark=0;
+          }
+        }else if(!reduced){
+          this.#angle=(this.#angle+dt*busy*360/Math.max(.6,m.period))%360;
+        }
         const offset=reduced?45*busy:this.#angle;
-        n.rotor.setAttribute('transform','rotate('+(offset+25*waiting-38*error)+' 50 50)');
+        const scale=.78+.22*arrows;
+        n.rotor.setAttribute('transform',`translate(50 50) rotate(${offset+25*waiting-38*error}) scale(${scale}) translate(-50 -50)`);
+        n.rotor.setAttribute('opacity',arrows);
+        n.hub.setAttribute('opacity',arrows);
+        n.confirmation.setAttribute('opacity',mark);
+        n.confirmation.firstElementChild.setAttribute('stroke-dashoffset',1-ink);
+        // Inform preview hosts only. The runtime never changes a product's state.
+        if(run&&!this.#completion)this.dispatchEvent(new CustomEvent('living-update-complete'));
+        if(this.#completion)return true;
       }
       return !reduced&&(fading||moving||rhythmic||popOn||Math.abs(impulse)>.001);
     }
@@ -525,43 +702,88 @@ let zh=(query.get('lang')||read('living-icons-site-language'))==='zh-CN',
 dark=(query.get('theme')||read('li-surface')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark',
 item=catalog.find(i=>i.id===query.get('icon'))||catalog[0],
 state=item.states.includes(query.get('state'))?query.get('state'):item.defaultState;
+// Static curves share a common fold and spread towards the edge of the page.
+const silk=$('silk');
+function drawSilk(){
+ const bands=[
+  {hue:'a',n:68,curve:t=>[680+110*t,520-16*t,370+650*t,520-241*t,325+350*t,788-140*t,635-470*t,1245+40*t,65+400*t,1510,12+280*t]},
+  {hue:'c',n:42,curve:t=>[831-60*t,505,482+160*t,578-148*t,530-80*t,920-65*t,496-175*t,1160+55*t,225+300*t,1510,85+346*t]},
+  {hue:'b',n:44,curve:t=>[790-90*t,520,280+340*t,670-108*t,444-70*t,945-55*t,472-176*t,1280+48*t,355+216*t,1510,170+114*t]}
+ ];
+ const paths=[];
+ for(const {hue,n,curve} of bands){
+  for(let i=0;i<n;i++){
+   const t=i/(n-1),[y,x1,y1,x2,y2,x3,y3,x4,y4,x5,y5]=curve(t);
+   const d='M0 '+y+' C'+x1+' '+y1+' '+x2+' '+y2+' '+x3+' '+y3+' S'+x4+' '+y4+' '+x5+' '+y5;
+   paths.push('<path d="'+d+'" fill="none" stroke="var(--silk-'+hue+')" stroke-width="'+(i===0?1.1:.68)+'" opacity="'+(.035+.32*(1-t)**2)+'"/>');
+  }
+ }
+ silk.innerHTML=paths.join('');
+}
+drawSilk();
+const marker=document.createElement('span');
+marker.id='marker';marker.setAttribute('aria-hidden','true');
+function slide(){
+ const selected=$('states').querySelector('[aria-pressed=true]');
+ if(!selected)return;
+ marker.style.transform='translateX('+(selected.offsetLeft+selected.offsetWidth/2-9)+'px)';
+}
+const hues={cloud:'137,173,232',bulb:'246,183,88',paper:'158,180,226',mail:'124,170,244',heart:'244,133,154',drop:'105,166,224',bell:'255,185,91',lock:'146,173,210',update:'140,186,246'};
+function choose(key){
+ if(state===key){
+   if(item.id==='update'&&key==='success')$('hero').replayUpdate();
+   return;
+ }
+ state=key;render();
+}
 const choices=catalog.map(i=>{
  const b=document.createElement('button');
  b.innerHTML='<living-icon decorative reduced icon="'+i.id+'" state="'+i.defaultState+'" size="'+(i.id==='cloud'?47:38)+'"></living-icon>';
- b.onclick=()=>{if(item===i)return;item=i;state=i.defaultState;render()};
+ b.onclick=()=>{
+   if(item===i)return;
+   item=i;state=i.defaultState;render();
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     $('hero').animate([{opacity:.28,transform:'translateY(5px) scale(.96)'},{opacity:1,transform:'none'}],
+       {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+   }
+ };
  $('shelf').append(b);return b;
 });
-function size(){ $('hero').size=Math.min(item.id==='cloud'?312:216,$('stage').clientHeight*(item.id==='cloud'?1.21:.91),innerWidth*.79) }
+function size(){ $('hero').size=Math.min(item.id==='cloud'?320:245,$('stage').clientHeight*(item.id==='cloud'?1.21:.91),innerWidth*.79);slide() }
 function render(){
  const lang=zh?'zh-CN':'en', theme=dark?'dark':'light';
  document.documentElement.lang=lang;document.body.classList.toggle('dark',dark);
  document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=el.dataset.copy.split('|')[zh?0:1]);
  $('language').textContent=zh?'EN':'中文';
- $('theme').textContent=zh?(dark?'浅色':'深色'):(dark?'Light':'Dark');
+ $('theme').title=$('theme').ariaLabel=zh?(dark?'切换到浅色':'切换到深色'):(dark?'Use light theme':'Use dark theme');
  const params=new URLSearchParams({lang,theme,icon:item.id,state});
  $('studio').href='studio.html?'+params;
  try{history.replaceState(null,'','?'+params+location.hash)}catch{}
  $('states').ariaLabel=zh?'状态':'State';$('shelf').ariaLabel=zh?'图标':'Icons';
  const name=i=>zh?i.name:i.en;
  $('name').textContent=name(item);
+ document.querySelector('figure').style.setProperty('--tone',hues[item.id]);
  choices.forEach((b,j)=>{b.title=b.ariaLabel=name(catalog[j]);b.setAttribute('aria-pressed',catalog[j]===item)});
  document.querySelectorAll('living-icon').forEach(el=>el.theme=theme);
  if($('states').dataset.icon!==item.id){
    $('states').dataset.icon=item.id;
    $('states').replaceChildren(...item.states.map(key=>{
-     const b=document.createElement('button');b.dataset.state=key;b.onclick=()=>{state=key;render()};return b;
-   }));
+     const b=document.createElement('button');b.dataset.state=key;b.onclick=()=>choose(key);return b;
+   }),marker);
  }
- for(const b of $('states').children){b.textContent=item.caption(b.dataset.state,lang);b.setAttribute('aria-pressed',b.dataset.state===state)}
+ for(const b of $('states').querySelectorAll('button')){b.textContent=item.caption(b.dataset.state,lang);b.setAttribute('aria-pressed',b.dataset.state===state)}
  const hero=$('hero');hero.icon=item.id;hero.state=state;hero.label=name(item)+' · '+item.caption(state,lang);size();
 }
+$('hero').addEventListener('living-update-complete',()=>{
+ if(item.id==='update'&&state==='success')choose('idle');
+});
 $('hero').addEventListener('living-activate',()=>{state=item.states[(item.states.indexOf(state)+1)%item.states.length];render()});
 $('language').onclick=()=>{zh=!zh;render();save('living-icons-site-language',document.documentElement.lang)};
 $('theme').onclick=()=>{dark=!dark;render();save('li-surface',dark?'dark':'light')};
 $('copy').onclick=async()=>{
- const prompt=document.querySelector('#skill p[style]');
- try{await navigator.clipboard.writeText(prompt.textContent.slice(1,-1));$('copy').textContent=zh?'已复制':'Copied'}
- catch{getSelection().selectAllChildren(prompt);$('copy').textContent=zh?'已选中，请复制':'Selected for copying'}
+ const prompt=$('prompt');
+ try{await navigator.clipboard.writeText(prompt.textContent.slice(1,-1));$('copy-text').textContent=zh?'已复制':'Copied'}
+ catch{getSelection().selectAllChildren(prompt);$('copy-text').textContent=zh?'已选中，请复制':'Selected for copying'}
 };
-addEventListener('resize',size);render();
+addEventListener('resize',size);render();document.fonts.ready.then(slide);
 </script></body></html>
