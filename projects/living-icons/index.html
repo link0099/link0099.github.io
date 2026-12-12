@@ -1,121 +1,53 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="Interactive, tunable motion icons for real UI states.">
-<title>Living Icons — Minimal in form, alive in motion</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Icons</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#161719;--ink:#f2f1ed;--sub:#adb1b9;--quiet:#989da7;--accent:#c2d6f4;--light:rgba(114,149,201,.09);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:dark}
-:root[data-theme=light]{--bg:#f8f7f3;--ink:#24262b;--sub:#515965;--quiet:#5c6471;--accent:#375d94;--light:rgba(102,138,190,.09);color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p,blockquote{margin:0}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
-.shell{max-width:1200px;margin:auto;padding-inline:clamp(24px,6vw,76px)}
-.mast{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logotype{font-size:16px;font-weight:690;letter-spacing:-.035em;white-space:nowrap}
-.mast-nav{display:flex;align-items:center;gap:clamp(12px,2.8vw,28px);color:var(--sub)}
-.mast-nav a,.text-button{display:inline-flex;align-items:center;min-height:44px;font-size:13px;white-space:nowrap}
-.text-button{padding:0;border:0;background:none;color:var(--sub)}
-.mast-nav a:hover,.text-button:hover{color:var(--ink)}
-.eyebrow{color:var(--quiet);font:500 11px/1.5 var(--mono);letter-spacing:.1em}
-.hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(22px,2.5vw,32px) clamp(34px,4vw,51px)}
-h1{margin:14px 0 15px;font-size:clamp(42px,5.65vw,76px);font-weight:650;line-height:1.08;letter-spacing:-.07em;text-wrap:balance}
-h1 span{display:block}
-.hero-copy{font-size:clamp(14px,1.45vw,16px);line-height:1.8;color:var(--sub);max-width:25em;text-wrap:pretty}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin-top:10px}
-.hero-actions a,.try-link{display:inline-flex;min-height:44px;align-items:center;gap:.55em;font-size:14px;font-weight:620;white-space:nowrap}
-.hero-actions .primary{color:var(--accent)}
-.hero-actions .secondary{color:var(--sub);font-weight:500}
-.hero-actions a:hover,.try-link:hover{text-decoration:underline;text-underline-offset:.28em}
-.exhibit{min-width:0;text-align:center;scroll-margin-top:18px}
-.stage{position:relative;isolation:isolate;min-height:clamp(185px,19.5vw,234px);display:grid;place-items:center}
-.stage::before{content:"";position:absolute;inset:3% 3% -3%;background:radial-gradient(ellipse closest-side,var(--light),transparent);pointer-events:none;z-index:-1}
-.exhibit-meta{display:flex;justify-content:center;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}
-.exhibit-title{font-size:15px;font-weight:650}
-.status{font-size:13px;color:var(--sub)}
-.statebar{display:flex;justify-content:center;flex-wrap:wrap;gap:0 clamp(6px,1.7vw,16px);margin-top:6px}
-.statebar button{min-height:44px;border:0;background:none;padding:0 7px;color:var(--quiet);font-size:13px;white-space:nowrap}
-.statebar button:hover{color:var(--ink)}
-.statebar button[aria-pressed=true]{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.32em}
-.section{scroll-margin-top:30px}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.section h2{font-size:clamp(25px,3.2vw,42px);font-weight:630;line-height:1.24;letter-spacing:-.055em}
-.section-aside{font-size:13px;color:var(--sub)}
-.gallery{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(9px,1.65vw,22px);margin-top:12px}
-.icon-card{display:grid;justify-items:center;align-content:start;gap:5px;background:none;border:0;min-width:0;padding:6px 2px 12px;color:var(--sub);min-height:94px;font-size:13px}
-.icon-card[aria-pressed=true]{color:var(--accent);font-weight:650}
-.icon-card[aria-pressed=true] .card-name{text-decoration:underline;text-underline-offset:.36em}
-.card-demo{height:67px;display:grid;place-items:center;pointer-events:none;transform:translateY(0);transition:transform 200ms ease}
-.icon-card:is(:hover,:focus-visible){color:var(--ink)}
-.icon-card:is(:hover,:focus-visible) .card-demo{transform:translateY(-3px)}
-.usage{margin-block:clamp(41px,5.8vw,74px) clamp(38px,5vw,64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(15px,6vw,80px);align-items:start}
-.usage .section-aside{margin-top:9px;max-width:28em}
-.prompt{font-size:15px;line-height:1.85;min-width:0}
-.prompt blockquote{color:var(--sub);text-wrap:pretty}
-.prompt .text-button{color:var(--accent);margin-top:4px;font-weight:610}
-.prompt textarea{width:100%;background:transparent;color:var(--ink);border:1px solid var(--quiet);border-radius:6px;padding:8px;font:inherit}
-.fine{font-size:12px;color:var(--quiet)}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:700px){.mast{min-height:56px}.hero{grid-template-columns:1fr;gap:12px;padding-block:20px 32px}.stage{min-height:180px}.hero-actions{margin-top:8px}.usage{grid-template-columns:1fr;gap:17px}}
-@media(max-width:520px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:15px}.shell{padding-inline:22px}h1{font-size:clamp(39px,11vw,56px)}}
-@media(prefers-reduced-motion:reduce){.card-demo{transition:none}.icon-card:is(:hover,:focus-visible) .card-demo{transform:none}}
-.li-language{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}.li-language button{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit}.li-language button[aria-pressed=true]{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.3em}.li-language button:hover{color:var(--ink)}:root[lang=en] .hero h1{font-size:clamp(39px,5.26vw,73px);line-height:1.01;letter-spacing:-.064em}:root[lang=en] .hero h1 span{display:block}:root[lang=en] .range{grid-template-columns:105px minmax(0,1fr) 54px}:root[lang=en] .context-example strong{font-size:12px}.statebar button{font-size:12px}.inspector-foot{row-gap:0}.intro-copy{overflow-wrap:anywhere}@media(max-width:450px){.li-language{gap:8px}.li-language button{font-size:12px}.mast-nav,.mast-end{gap:9px}.mast-nav>.text-button,.mast-end>a{font-size:11px}:root[lang=en] .hero h1{font-size:clamp(33px,8.7vw,42px)}:root[lang=en] .range{grid-template-columns:91px minmax(0,1fr) 49px;gap:6px}:root[lang=en] .range label{white-space:normal}.hero-actions{column-gap:13px}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header class="mast">
-  <a class="logotype" href="#top">Living Icons</a>
-  <nav class="mast-nav" aria-label="Page navigation">
-    <div class="li-language" role="group" aria-label="Language / 语言"><button type="button" data-li-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-li-lang="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button></div>
-    <button class="text-button" id="theme" type="button" aria-label="Light mode">Light mode</button>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow">LIVING MINIMALISM · 1.3.1</p>
-      <h1 id="hero-title">Minimal in form.<span>Alive in motion.</span></h1>
-      <p class="hero-copy">Natural motion makes waiting, success, and errors easy to read.</p>
-      <div class="hero-actions">
-        <a class="primary" href="studio.html" data-li-link>Open Studio <span aria-hidden="true">→</span></a>
-        <a class="secondary" href="https://github.com/link0099/living-icons" target="_blank" rel="noopener noreferrer">Skill on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-    <div class="exhibit" id="exhibit">
-      <div class="stage" id="motion-stage"><living-icon id="specimen" icon="cloud" state="success" theme="dark" size="208" action></living-icon></div>
-      <div class="exhibit-meta"><p class="exhibit-title" id="name">Cloud sync</p><span class="status" id="state-copy" aria-live="polite">All ideas synced</span></div>
-      <div class="statebar" id="statebar" role="group" aria-label="Preview state">
-        <button type="button" data-state="idle" aria-pressed="false">Idle</button><button type="button" data-state="active" aria-pressed="false">In progress</button><button type="button" data-state="success" aria-pressed="true">Success</button><button type="button" data-state="error" aria-pressed="false">Error</button>
-      </div>
-    </div>
-  </section>
-  <section class="section" aria-labelledby="gallery-title">
-    <header class="section-head"><h2 id="gallery-title">Icon gallery</h2><p class="section-aside">Pick an icon to see it move.</p></header>
-    <div class="gallery" role="group" aria-label="Nine original icons" id="gallery"></div>
-  </section>
-  <section class="section usage" aria-labelledby="use-title">
-    <div><h2 id="use-title">From motion to component</h2><p class="section-aside">Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.</p></div>
-    <div class="prompt">
-      <blockquote id="prompt">Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.</blockquote>
-      <button type="button" class="text-button" id="copy">Copy prompt <span aria-hidden="true">↗</span></button>
-      <p class="fine" id="copy-status" role="status"></p>
-      <textarea id="fallback" hidden rows="3" readonly aria-label="Prompt to copy manually"></textarea>
-    </div>
-  </section>
+body{--ink:#202127;--quiet:#6e7077;margin:0;background:#faf9f6;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;transition:background .35s,color .35s}
+body.dark{--ink:#f6f5f1;--quiet:#a2a5af;background:#17191d;color-scheme:dark}
+header,nav,main,#states,#shelf{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 5vw;height:84px}
+nav{gap:clamp(16px,2.6vw,38px)}
+h1{font-size:22px;letter-spacing:-1px;font-weight:600}
+a,button{font:inherit;text-decoration:none;color:inherit;background:transparent;border:none;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .2s,transform .3s}
+a:hover,button:hover{color:var(--ink);transform:translateY(-2px)}
+nav,#states{color:var(--quiet)}
+#studio,button[aria-pressed=true]{color:var(--ink);font-weight:550}
+main{min-height:calc(100svh - 84px);flex-direction:column;justify-content:center;padding:0 12px 7vh}
+#stage{height:clamp(218px,36vh,400px);display:grid;place-items:center}
+h2{font:normal clamp(40px,5.2vw,72px)/1.18 Georgia,"Songti SC",serif;letter-spacing:-.055em;margin:0 0 12px}
+:lang(zh-CN) h2{font-size:clamp(32px,4vw,52px);letter-spacing:.03em}
+#states{gap:clamp(16px,2.4vw,38px);justify-content:center}
+#states button{position:relative}
+[aria-pressed=true]:after{content:"";position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+#shelf{gap:clamp(6px,1.6vw,26px);margin-top:clamp(32px,9vh,110px)}
+#shelf button{position:relative;width:54px;height:64px;padding-bottom:8px}
+#shelf button:hover,#shelf button[aria-pressed=true]{transform:translateY(-4px) scale(1.14)}
+#shelf living-icon{pointer-events:none}
+@media(max-width:680px){
+header{height:68px;font-size:13px}h1{font-size:18px}nav{gap:12px}
+main{min-height:calc(100svh - 68px)}
+#states{font-size:12px;gap:0;width:min(100%,400px);justify-content:space-between}
+#shelf{width:min(100%,440px);gap:0;justify-content:space-between}
+#shelf button{width:11%;height:48px;min-width:0}
+#shelf living-icon{scale:.74;flex-shrink:0}
+}
+@media(max-width:365px){header{padding:0 10px}nav{gap:8px;font-size:12px}#states{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Living Icons</h1><nav><button id="language"></button><button id="theme"></button><a href="https://github.com/link0099/living-icons">GitHub</a><a id="studio" href="studio.html"></a></nav></header>
+<main>
+<div id="stage"><living-icon id="hero" action></living-icon></div>
+<h2 aria-live="polite"></h2>
+<div id="states" role="group"></div>
+<div id="shelf" role="group"></div>
 </main>
-</div>
-<script>/* Living Icons 1.3.1 · SVG Web Component · no runtime dependencies. */
+<script id="li-runtime">/* Living Icons 1.4.0 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.3.1';
+  const VERSION = '1.4.0';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -141,7 +73,7 @@ h1 span{display:block}
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
       detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
       body:cloudSvg,
-      motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.1,1.8,0,6]}},
+      motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.008,1.8,0,6]}},
     bulb: {name:'灵感灯', en:'Living Bulb', material:'浅琥珀 / 暖光', verb:'呼吸与发光', size:24, palette:'honey',
       detail:['灵感就绪','等待点亮','正在点亮灵感','灵感已点亮','点亮失败','灵感灯不可用'],
       body:contour('M50 16C19 16 16 48 32 61Q39 67 39 74H61Q61 67 68 61C84 48 81 16 50 16Z')+
@@ -171,7 +103,7 @@ h1 span{display:block}
     drop: {name:'液滴保存', en:'Living Drop', material:'清蓝 / 局部水光', verb:'液态聚合', size:24, palette:'blue', defaultState:'success',
       detail:['可以保存','等待保存','正在保存','已保存','保存失败','保存不可用'],
       body:contour('M50 9C42 27 19 47 19 65C19 85 33 91 50 91C67 91 81 85 81 65C81 47 58 27 50 9Z')+
-        stroke('M30 62Q28 73 37 79','white',5,.65)+group('check',stroke('M39 61L47 69L63 51','white',4)),
+        stroke('M30 62Q28 73 37 79','white',5,.65),
       motion:{idle:[0,.25,1.2,0,4.5],active:[.28,1,4.2,1.2,1.6]}},
     bell: {name:'提醒', en:'Living Bell', material:'奶油金 / 暖金底面', verb:'惯性摇摆', size:24, palette:'honey',
       detail:['提醒就绪','等待提醒','正在提醒','提醒已处理','提醒失败','提醒不可用'],
@@ -194,14 +126,26 @@ h1 span{display:block}
         co(50,50,6,'fill="#8cb2dc"'),
       motion:{idle:[0,.24,.7,0,4.6],active:[0,.4,1,0,1.65]}},
   };
+  // Physical offsets (x,y,angle,width delta,height delta), relative to the idle drawing.
+  // Each row contains the waiting, working, settled and interrupted poses.
+  const poses={
+    bulb:[[0,4,0,-.08,-.08],[0,-2,0,.02,.04],[0,-3,0,.08,.06],[0,6,-14,-.05,-.09]],
+    paper:[[-2,2,-6,0,-.04],[1,0,3,0,0],[0,0,0,.06,.04],[1,5,9,-.08,-.14]],
+    mail:[[-6,5,10,-.12,-.12],[0,0,-6,0,0],[7,-7,0,-.15,-.15],[0,9,64,-.09,-.09]],
+    heart:[[0,3,0,-.16,-.12],[0,-1,0,.03,.06],[0,-2,0,.13,.13],[0,9,-13,-.02,-.25]],
+    drop:[[0,-5,0,-.23,-.09],[0,0,0,-.11,.06],[0,9,0,.21,-.23],[3,17,14,.31,-.54]],
+    bell:[[-2,0,-9,-.04,-.03],[0,0,3,0,0],[0,2,0,.07,-.08],[4,4,21,-.04,-.08]],
+    lock:[[0,2,0,0,-.04],[0,0,0,0,0],[0,4,0,0,0],[0,4,-10,.04,-.08]],
+    update:[[0,0,0,-.14,-.14],[0,0,0,.04,.04],[0,0,0,.12,.12],[0,5,-18,0,-.18]]
+  };
   const common = {waiting:[0,.3,.8,0,4.8],success:[0,0,0,0,4],error:[0,0,0,0,4],disabled:[0,0,0,0,4]};
   const dims = ['x','y','stretch','tilt','period'];
   const styles = `
     :host{display:inline-block;vertical-align:middle;position:relative;width:var(--li-width);height:var(--li-height);
       color:var(--li-ink);--li-ink:#384963;--li-tip:#fff;--li-line:#d9e1ed;--li-focus:#4c70b0;
-      --li-mark-bg:#f6f8fc;--li-ok:#397665;--li-error:#a54353;--li-wait:#667c99}
-    :host([theme="dark"]){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;--li-mark-bg:#232d40;--li-ok:#9ee7cc;--li-error:#ffb2c0;--li-wait:#b9c9e7}
-    @media(prefers-color-scheme:dark){:host(:not([theme="light"])){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;--li-mark-bg:#232d40;--li-ok:#9ee7cc;--li-error:#ffb2c0;--li-wait:#b9c9e7}}
+      }
+    :host([theme="dark"]){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;}
+    @media(prefers-color-scheme:dark){:host(:not([theme="light"])){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;}}
     #hit{position:absolute;display:grid;place-items:center;inset:0;width:100%;height:100%;padding:0;border:0;
       border-radius:8px;background:none;color:inherit;cursor:default;-webkit-tap-highlight-color:transparent}
     #hit.action{cursor:pointer}
@@ -270,15 +214,11 @@ h1 span{display:block}
   const escapeRefs = (str,uid) => str.replaceAll(/id="([a-z-]+)"/g,'data-art="$1" id="'+uid+'-$1"')
     .replaceAll(/url\(#([a-z-]+)\)/g,'url(#'+uid+'-$1)');
   const selectAttr = (value,choices,fallback) => choices.includes(value)?value:fallback;
-  const statusPaths = {
-    success:'m -4 0 2.6 2.6 5.8-6.1',error:'M0-4v4m0 3.3v.1',
-    waiting:'M-4 0h.1M0 0h.1M4 0h.1',active:'M-4 2v-4m4 6v-8m4 6v-4',disabled:'m-3 3 6-6'
-  };
   class LivingIcon extends HTMLElement {
     static observedAttributes=['icon','state','size','theme','label','action','reduced','decorative'];
     #uid = 'living-'+(++nextId);
     #art; #parts; #hit; #visual; #tip; #svg; #artMarkup; #root;
-    #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #pop=1; #seen;
+    #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #weather=0; #pop=1; #seen;
     #click = (event)=> {
       if (!this.action || this.state==='disabled' || this.decorative) return;
       this.dispatchEvent(new CustomEvent('living-activate',{bubbles:true,composed:true,detail:{icon:this.icon,state:this.state,source:event.detail===0?'keyboard':'pointer'}}));
@@ -357,13 +297,8 @@ h1 span{display:block}
       if(a!==this.#art){
         this.#art=a;
         const cloud=this.icon==='cloud', dim=cloud?'0 0 160 125':'0 0 100 100';
-        const bx=cloud?125:76,by=cloud?92:77,scale=cloud?1.18:1;
-        const marks=Object.entries(statusPaths).map(([state,path])=>group('mark-'+state,
-          '<circle r="9.5" fill="var(--li-mark-bg)" stroke="currentColor" stroke-width=".8"/>'+p(path,
-          'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'),
-          'opacity="0" transform="translate('+bx+' '+by+') scale('+scale+')" style="color:var(--li-'+({error:'error',success:'ok',waiting:'wait',active:'wait',disabled:'wait'}[state])+')"')).join('');
         this.#artMarkup=escapeRefs('<defs><linearGradient id="fill" x1="0" y1="0" x2="'+(a.palette==='honey'||a.palette==='blue'?'.8':'.9')+'" y2="1"><stop stop-color="var(--start)"/><stop offset="1" stop-color="var(--end)"/></linearGradient></defs>'+
-          group('body',a.body)+marks,this.#uid);
+          group('body',a.body),this.#uid);
         this.#visual.innerHTML='<svg viewBox="'+dim+'" aria-hidden="true" focusable="false">'+this.#artMarkup+'</svg>';
         this.#svg=this.#visual.firstElementChild;
         this.#parts=Object.fromEntries([...this.#svg.querySelectorAll('[data-part], [data-art]')].map(n=>[n.getAttribute('data-art')||n.dataset.part,n]));
@@ -436,10 +371,15 @@ h1 span{display:block}
       const shiftY=(k==='mail'? -mailwave:wave)*m.y-impulse*(isCloud?0:1.3);
       const deform=(reduced?0:beat)*m.stretch/100;
       const lean=(reduced?0:(k==='bell'?wave*(.7+.3*Math.cos(2*phase)):Math.sin(phase+1.05))*m.tilt);
-      n.body.setAttribute('transform','translate('+(shiftX*px).toFixed(4)+' '+(shiftY*px).toFixed(4)+') translate('+cx+' '+cy+') rotate('+lean.toFixed(4)+') scale('+(1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
+      const pose=poses[k],done=w.success;
+      const blend=i=>pose ? waiting*pose[0][i]+busy*pose[1][i]+done*pose[2][i]+error*pose[3][i] : 0;
+      const angle=lean+blend(2)+(k==='bell'?impulse*16:0);
+      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
       n.body.setAttribute('opacity',(1-disabled*.48).toFixed(4));
-      n.body.style.filter=disabled||error?'saturate('+(1-.65*error-.7*disabled)+')':'';
+      n.body.style.filter=disabled||(!isCloud&&error)?'saturate('+(1-.65*error-.7*disabled)+')':'';
       if(isCloud){
+        if(!reduced)this.#weather=(this.#weather+dt)%9;
+        n.material.style.filter=error?'saturate('+(1-.65*error)+') brightness('+(1-.15*error)+')':'';
         const rotation=reduced?0:dt*busy*(504/Math.max(.6,m.period));
         this.#angle=(this.#angle+rotation)%360;
         this.#counter=(this.#counter-rotation*.64)%360;
@@ -447,28 +387,30 @@ h1 span{display:block}
         n.aurora.setAttribute('transform','rotate('+(reduced?0:this.#angle)+' 80 60)');
         n.reverse.setAttribute('transform','rotate('+(reduced?0:this.#counter-this.#angle)+' 80 60)');
         n.rain.setAttribute('opacity',error.toFixed(4));n.queue.setAttribute('opacity',waiting.toFixed(4));
-        Array.from(n.rain.children).forEach((d,i)=>{
-          const f=(phase/Math.PI/2+i*.32)%1;
-          d.setAttribute('opacity',reduced?1:Math.sin(f*Math.PI));d.setAttribute('transform','translate(0 '+(reduced?0:(-3+f*9))+')');
+        if(waiting) Array.from(n.queue.children).forEach((point,i)=>{
+          const f=((this.#weather-i*.22)%3+3)%3;
+          point.setAttribute('opacity',reduced?1:clamp((f-.15)/.4)*clamp((2.45-f)/.45));
+          point.setAttribute('transform','translate('+(reduced?0:-20*(1-clamp(f/.55))+20*clamp((f-2)/.45))+' 0)');
         });
-        Array.from(n.queue.children).forEach((d,i)=>{
-          d.setAttribute('opacity',reduced?1:.28+.72*(.5+.5*Math.sin(phase-i*1.2)));
+        if(error) Array.from(n.rain.children).forEach((drop,i)=>{
+          const f=(this.#weather/1.8+i*.33)%1;
+          drop.setAttribute('opacity',reduced?1:Math.sin(Math.PI*f));
+          drop.setAttribute('transform','translate(0 '+(reduced?0:-5+18*f)+')');
         });
       }
-      if(n.rays)n.rays.setAttribute('opacity',(.57+busy*(reduced?.43:(.25+.18*wave))).toFixed(3));
-      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9)+') translate(-59 -11)');
-      if(n.cursor)n.cursor.setAttribute('opacity',(.53*w.idle+busy*(reduced?1:.55+.45*wave)).toFixed(3));
-      if(n.trail)n.trail.setAttribute('opacity',(.82*(1-busy)+busy*(reduced?1:.72+.28*wave)).toFixed(3));
-      if(n.check)n.check.setAttribute('opacity',w.success.toFixed(4));
-      if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*3)+' 0)');
-      if(n.shackle){const lift=(reduced?busy*.6:busy*(.45+.35*wave))*8+w.success*10;
-        n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(lift*1.45)+' 31 42)');}
-      if(n.rotor){this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
-        n.rotor.setAttribute('transform','rotate('+(reduced?0:this.#angle)+' 50 50)');}
-      for(const key of Object.keys(statusPaths)){
-        let weight=w[key];
-        if((isCloud && (key==='waiting'||key==='success')) || ((k==='lock'||k==='drop')&&key==='success') || (key==='active'&&!reduced))weight=0;
-        n['mark-'+key].setAttribute('opacity',weight.toFixed(4));
+      if(n.rays)n.rays.setAttribute('opacity',.36*w.idle+done+busy*(reduced?.8:.7+.29*wave));
+      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9+waiting*14+error*32)+') scale('+(1-.32*done)+') translate(-59 -11)');
+      if(n.cursor)n.cursor.setAttribute('opacity',.53*w.idle+busy*(reduced?1:.55+.45*wave));
+      if(n.trail)n.trail.setAttribute('opacity',.32*w.idle+done+busy*(reduced?1:.72+.28*wave));
+      if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*10+8*waiting-13*error-12*impulse)+' '+(-5*done-3*error)+')');
+      if(n.shackle){
+        const lift=(reduced?busy*.6:busy*(.45+.35*wave))*6+done*10+waiting*2;
+        n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(-done*18)+' 31 42)');
+      }
+      if(n.rotor){
+        this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
+        const offset=reduced?45*busy:this.#angle;
+        n.rotor.setAttribute('transform','rotate('+(offset+25*waiting-38*error)+' 50 50)');
       }
       return !reduced&&(fading||moving||rhythmic||popOn||Math.abs(impulse)>.001);
     }
@@ -485,113 +427,44 @@ h1 span{display:block}
   customElements.define('living-icon',LivingIcon);
   window.LivingIcons=api;
 })();
-</script><script id="li-language">
-window.LivingLocale=(()=>{
-  'use strict';
-  const en={"Living Icons — 形态极简，运动有生命":"Living Icons — Minimal in form, alive in motion","Living Icons 1.3.1 · 动效调试台":"Living Icons 1.3.1 · Motion Studio","Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。":"Interactive, tunable motion icons for real UI states.","页面导航":"Page navigation","控制台导航":"Studio navigation","浅色模式":"Light mode","深色模式":"Dark mode","形态极简":"Minimal in form.","运动有生命":"Alive in motion.","自然的动效，让等待、完成与异常一眼可读。":"Natural motion makes waiting, success, and errors easy to read.","打开控制台":"Open Studio","GitHub 上的 Skill":"Skill on GitHub","示例状态":"Preview state","静息":"Idle","等待":"Waiting","处理中":"In progress","处理":"Active","完成":"Success","异常":"Error","禁用":"Disabled","原版图标":"Icon gallery","选一个图标，看看它怎么动。":"Pick an icon to see it move.","原版九款图标":"Nine original icons","从动效到组件":"From motion to component","在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。":"Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.","用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。":"Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.","复制提示词":"Copy prompt","可手动复制的提示词":"Prompt to copy manually","已复制提示词。":"Prompt copied.","可在下方手动复制。":"Copy the prompt below.","返回介绍":"Back to introduction","动效控制台":"Motion Studio","选一个图标，切换状态，调好再导出。":"Pick an icon, switch states, and tune the motion before exporting.","实时预览":"Live preview","预览主题":"Preview theme","浅色":"Light","深色":"Dark","放大预览":"Enlarged preview","实际尺寸 ·":"Actual size ·","灵感":"Ideas","参数":"Parameters","恢复预设":"Reset preset","状态":"State","演示成功":"Demo success","演示失败":"Demo failure","减少动效":"Reduce motion","动效":"Motion","正在调节完成态":"Editing success state","悬停和过渡":"Hover and transitions","数值以实际尺寸为基准。":"Values use the actual icon size.","复制 JSON":"Copy JSON","导出 HTML":"Export HTML","下载 Web 组件":"Download Web Component","图标":"Icons","9 款原版预设":"9 original presets","九款图标":"Nine presets","复制配置":"Copy preset","选中以下内容后可手动复制。":"Select and copy the text below.","配置 JSON":"Preset JSON","关闭":"Close","左右位移":"Horizontal drift","上下位移":"Vertical drift","伸缩幅度":"Stretch","倾斜幅度":"Tilt","循环时长":"Cycle length","悬停上移":"Hover lift","悬停放大":"Hover scale","过渡时长":"Transition","减少动效已开启，仍可调参并导出。":"Reduced motion is on. You can still tune and export.","禁用态是静态的，且不会触发操作。":"Disabled is static and does not trigger actions.","当前图标各状态已恢复预设":"All states for this icon were reset.","已复制当前图标的完整配置":"Full icon preset copied.","已导出实际尺寸的可独立打开 HTML":"Standalone HTML exported at actual size.","我的灵感":"My ideas","文稿":"Manuscript","投递记录":"Outbox","应用锁":"App lock","纸团 · 更新":"Paperball · Update","云同步":"Cloud sync","灵感灯":"Idea light","稿件":"Draft","投递":"Delivery","收藏":"Favorite","液滴保存":"Save","提醒":"Reminder","锁扣":"Lock","更新":"Update","草稿":"Draft note","冰蓝 / 柔雾 · 浮力与极光":"Ice blue, soft haze · buoyancy and aurora","浅琥珀 / 暖光 · 呼吸与发光":"Pale amber, warm light · breathing glow","灰蓝 / 折角纸 · 轻柔形变":"Slate blue, folded paper · soft flex","天蓝 / 三面折纸 · 展翼与飞行":"Sky blue, paper folds · lift and glide","玫瑰粉 / 柔软光泽 · 柔软心跳":"Rose pink, soft sheen · gentle heartbeat","清蓝 / 局部水光 · 液态聚合":"Clear blue, water highlight · surface tension","奶油金 / 暖金底面 · 惯性摇摆":"Warm gold, soft underside · pendulum swing","银蓝 / 柔光锁体 · 弹性锁扣":"Silver blue, diffuse light · spring latch","雾蓝 / 双向循环 · 能量流动":"Mist blue, circular arrows · flowing rotation","冰蓝 · 柔雾":"Ice blue · soft haze","所有灵感已云同步":"All ideas synced to the cloud","等待同步…":"Waiting to sync…","正在同步灵感…":"Syncing ideas…","灵感同步失败":"Sync failed","云同步不可用":"Sync unavailable","灵感就绪":"Idea ready","等待点亮":"Waiting to light up","正在点亮灵感":"Lighting up the idea","灵感已点亮":"Idea lit","点亮失败":"Could not light up","灵感灯不可用":"Idea light unavailable","稿件就绪":"Draft ready","等待编辑":"Waiting to edit","正在编辑稿件":"Editing draft","稿件编辑已完成":"Draft editing complete","稿件处理失败":"Could not process draft","稿件不可用":"Draft unavailable","可以投递":"Ready to send","排队投递":"Queued to send","正在投递":"Sending","投递成功":"Delivered","投递失败":"Delivery failed","投递不可用":"Delivery unavailable","尚未收藏":"Not favorited","等待收藏":"Queued to favorite","正在收藏":"Adding to favorites","已收藏":"Favorited","收藏失败":"Could not favorite","收藏不可用":"Favorites unavailable","可以保存":"Ready to save","等待保存":"Waiting to save","正在保存":"Saving","已保存":"Saved","保存失败":"Could not save","保存不可用":"Save unavailable","提醒就绪":"Reminder ready","等待提醒":"Reminder pending","正在提醒":"Sending reminder","提醒已处理":"Reminder handled","提醒失败":"Reminder failed","提醒不可用":"Reminder unavailable","已锁定":"Locked","等待解锁":"Waiting to unlock","正在解锁":"Unlocking","已解锁":"Unlocked","解锁失败":"Unlock failed","解锁不可用":"Unlock unavailable","更新就绪":"Update ready","等待更新":"Waiting to update","正在更新":"Updating","更新完成":"Updated","更新失败":"Update failed","更新不可用":"Update unavailable"};
-  const zh={"Living Icons — Minimal in form, alive in motion":"Living Icons — 形态极简，运动有生命","Living Icons 1.3.1 · Motion Studio":"Living Icons 1.3.1 · 动效调试台","Interactive, tunable motion icons for real UI states.":"Living Icons · 以生命化极简主义设计可交互、可调参的 UI 动效图标。","Page navigation":"页面导航","Studio navigation":"控制台导航","Light mode":"浅色模式","Dark mode":"深色模式","Minimal in form.":"形态极简","Alive in motion.":"运动有生命","Natural motion makes waiting, success, and errors easy to read.":"自然的动效，让等待、完成与异常一眼可读。","Open Studio":"打开控制台","Skill on GitHub":"GitHub 上的 Skill","Preview state":"示例状态","Idle":"静息","Waiting":"等待","In progress":"处理中","Active":"处理","Success":"完成","Error":"异常","Disabled":"禁用","Icon gallery":"原版图标","Pick an icon to see it move.":"选一个图标，看看它怎么动。","Nine original icons":"原版九款图标","From motion to component":"从动效到组件","Tune timing and movement in Studio. Export a preset, standalone HTML, or a Web Component. React integration is also available.":"在控制台调整节奏和幅度，导出配置、独立 HTML 或 Web Component。也支持 React 接入。","Use $living-icons to design a 24 px delivery icon. Keep the paper plane’s soft blue folds and preview waiting, sending, success, and failure.":"用 $living-icons 设计一个 24 px 的投递图标。保留纸飞机的雾蓝折面，预览等待、投递中、成功和失败。","Copy prompt":"复制提示词","Prompt to copy manually":"可手动复制的提示词","Prompt copied.":"已复制提示词。","Copy the prompt below.":"可在下方手动复制。","Back to introduction":"返回介绍","Motion Studio":"动效控制台","Pick an icon, switch states, and tune the motion before exporting.":"选一个图标，切换状态，调好再导出。","Live preview":"实时预览","Preview theme":"预览主题","Light":"浅色","Dark":"深色","Enlarged preview":"放大预览","Actual size ·":"实际尺寸 ·","Ideas":"灵感","Parameters":"参数","Reset preset":"恢复预设","State":"状态","Demo success":"演示成功","Demo failure":"演示失败","Reduce motion":"减少动效","Motion":"动效","Editing success state":"正在调节完成态","Hover and transitions":"悬停和过渡","Values use the actual icon size.":"数值以实际尺寸为基准。","Copy JSON":"复制 JSON","Export HTML":"导出 HTML","Download Web Component":"下载 Web 组件","Icons":"图标","9 original presets":"9 款原版预设","Nine presets":"九款图标","Copy preset":"复制配置","Select and copy the text below.":"选中以下内容后可手动复制。","Preset JSON":"配置 JSON","Close":"关闭","Horizontal drift":"左右位移","Vertical drift":"上下位移","Stretch":"伸缩幅度","Tilt":"倾斜幅度","Cycle length":"循环时长","Hover lift":"悬停上移","Hover scale":"悬停放大","Transition":"过渡时长","Reduced motion is on. You can still tune and export.":"减少动效已开启，仍可调参并导出。","Disabled is static and does not trigger actions.":"禁用态是静态的，且不会触发操作。","All states for this icon were reset.":"当前图标各状态已恢复预设","Full icon preset copied.":"已复制当前图标的完整配置","Standalone HTML exported at actual size.":"已导出实际尺寸的可独立打开 HTML","My ideas":"我的灵感","Manuscript":"文稿","Outbox":"投递记录","App lock":"应用锁","Paperball · Update":"纸团 · 更新","Cloud sync":"云同步","Idea light":"灵感灯","Draft":"稿件","Delivery":"投递","Favorite":"收藏","Save":"液滴保存","Reminder":"提醒","Lock":"锁扣","Update":"更新","Draft note":"草稿","Ice blue, soft haze · buoyancy and aurora":"冰蓝 / 柔雾 · 浮力与极光","Pale amber, warm light · breathing glow":"浅琥珀 / 暖光 · 呼吸与发光","Slate blue, folded paper · soft flex":"灰蓝 / 折角纸 · 轻柔形变","Sky blue, paper folds · lift and glide":"天蓝 / 三面折纸 · 展翼与飞行","Rose pink, soft sheen · gentle heartbeat":"玫瑰粉 / 柔软光泽 · 柔软心跳","Clear blue, water highlight · surface tension":"清蓝 / 局部水光 · 液态聚合","Warm gold, soft underside · pendulum swing":"奶油金 / 暖金底面 · 惯性摇摆","Silver blue, diffuse light · spring latch":"银蓝 / 柔光锁体 · 弹性锁扣","Mist blue, circular arrows · flowing rotation":"雾蓝 / 双向循环 · 能量流动","Ice blue · soft haze":"冰蓝 · 柔雾","All ideas synced to the cloud":"所有灵感已云同步","Waiting to sync…":"等待同步…","Syncing ideas…":"正在同步灵感…","Sync failed":"灵感同步失败","Sync unavailable":"云同步不可用","Idea ready":"灵感就绪","Waiting to light up":"等待点亮","Lighting up the idea":"正在点亮灵感","Idea lit":"灵感已点亮","Could not light up":"点亮失败","Idea light unavailable":"灵感灯不可用","Draft ready":"稿件就绪","Waiting to edit":"等待编辑","Editing draft":"正在编辑稿件","Draft editing complete":"稿件编辑已完成","Could not process draft":"稿件处理失败","Draft unavailable":"稿件不可用","Ready to send":"可以投递","Queued to send":"排队投递","Sending":"正在投递","Delivered":"投递成功","Delivery failed":"投递失败","Delivery unavailable":"投递不可用","Not favorited":"尚未收藏","Queued to favorite":"等待收藏","Adding to favorites":"正在收藏","Favorited":"已收藏","Could not favorite":"收藏失败","Favorites unavailable":"收藏不可用","Ready to save":"可以保存","Waiting to save":"等待保存","Saving":"正在保存","Saved":"已保存","Could not save":"保存失败","Save unavailable":"保存不可用","Reminder ready":"提醒就绪","Reminder pending":"等待提醒","Sending reminder":"正在提醒","Reminder handled":"提醒已处理","Reminder failed":"提醒失败","Reminder unavailable":"提醒不可用","Locked":"已锁定","Waiting to unlock":"等待解锁","Unlocking":"正在解锁","Unlocked":"已解锁","Unlock failed":"解锁失败","Unlock unavailable":"解锁不可用","Update ready":"更新就绪","Waiting to update":"等待更新","Updating":"正在更新","Updated":"更新完成","Update failed":"更新失败","Update unavailable":"更新不可用"};
-  const key='living-icons-site-language';
-  const menu=Array.from(document.querySelectorAll('[data-li-lang]'));
-  const links=Array.from(document.querySelectorAll('[data-li-link]')).map(el=>[el,el.getAttribute('href')]);
-  const initialURL=new URL(location.href);
-  const valid=v=>v==='en'||v==='zh-CN';
-  let lang=initialURL.searchParams.get('lang');
-  if(!valid(lang)){try{lang=localStorage.getItem(key)}catch{}}
-  if(!valid(lang))lang='en';
-  const bound=[];
-  const w=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){
-    const n=w.currentNode, v=n.nodeValue, k=v.trim();
-    if(!Object.hasOwn(zh,k)||n.parentElement.closest('script,style,[data-li-lang]'))continue;
-    bound.push([k,s=>{n.nodeValue=v.replace(k,()=>s)}]);
-  }
-  for(const el of document.querySelectorAll('[aria-label],meta[name="description"]')){
-    const a=el.hasAttribute('aria-label')?'aria-label':'content';
-    const k=el.getAttribute(a);
-    if(Object.hasOwn(zh,k))bound.push([k,s=>el.setAttribute(a,s)]);
-  }
-  const subscribers=[];
-  function handle(){
-    document.documentElement.lang=lang;
-    for(const [k,set] of bound)set(lang==='en'?k:zh[k]);
-    for(const el of menu)el.setAttribute('aria-pressed',String(el.dataset.liLang===lang));
-    for(const [el,href] of links){
-      const dst=new URL(href,location.href);
-      dst.searchParams.set('lang',lang);
-      el.href=dst.href;
-    }
-    for(const fn of subscribers)fn();
-  }
-  for(const el of menu)el.addEventListener('click',()=>{
-    lang=el.dataset.liLang;
-    try{localStorage.setItem(key,lang)}catch{}
-    try{const dst=new URL(location.href);dst.searchParams.set('lang',lang);history.replaceState(history.state,'',dst.href)}catch{}
-    handle();
-  });
-  handle();
-  return {t:s=>lang==='en'?(en[s]||s):s,get lang(){return lang},onChange:fn=>subscribers.push(fn)};
-})();
 </script>
 <script>
-(() => {
-  'use strict';
-  const $=id=>document.getElementById(id);
-  const api=window.LivingIcons, I=window.LivingLocale, t=I.t;
-  const states={idle:"静息",active:"处理中",success:"完成",error:"异常"};
-  const screen=$('specimen'),bar=$('statebar'),gallery=$('gallery');
-  const catalog=api.catalog;
-  const cards=new Map();
-  let theme='dark',selected=catalog.find(i=>i.id==='cloud'),state=selected.defaultState;
-  const choices=['idle','active','success','error'];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  function refresh(){
-    document.documentElement.dataset.theme=theme;
-    const themeButton=$('theme');
-    themeButton.textContent=t(theme==='dark'?'浅色模式':'深色模式');
-    themeButton.setAttribute('aria-label',themeButton.textContent);
-    $('name').textContent=t(selected.name);
-    $('state-copy').textContent=t(selected.labels[state]);
-    screen.label=t(selected.labels[state]);
-    screen.icon=selected.id;screen.state=state;screen.theme=theme;
-    screen.size=selected.id==='cloud'?208:188;
-    for(const b of bar.children){b.setAttribute('aria-pressed',String(b.dataset.state===state));b.textContent=t(states[b.dataset.state]);}
-    for(const [id,{button,icon,label,item}] of cards){
-      label.textContent=t(item.name);
-      button.setAttribute('aria-label',I.lang==='en'?item.en:item.name+' · '+item.en);
-      button.setAttribute('aria-pressed',String(id===selected.id));
-      icon.theme=theme;
-    }
-  }
-  for(const item of catalog){
-    const button=document.createElement('button');
-    button.type='button';button.className='icon-card';
-    button.setAttribute('aria-label',item.name+' · '+item.en);
-    const demo=document.createElement('span');demo.className='card-demo';
-    const icon=document.createElement('living-icon');
-    icon.decorative=true;icon.icon=item.id;icon.state=item.defaultState;icon.size=item.id==='cloud'?74:64;
-    const label=document.createElement('span');label.className='card-name';label.textContent=item.name;
-    demo.append(icon);button.append(demo,label);gallery.append(button);cards.set(item.id,{button,icon,label,item});
-    button.addEventListener('click',()=>{
-      selected=item;state=item.defaultState;refresh();
-      if(window.innerWidth<=740 || Math.abs($('exhibit').getBoundingClientRect().top)>window.innerHeight*.65){
-        $('exhibit').scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'nearest'});
-      }
-      screen.shadowRoot.querySelector('button')?.focus({preventScroll:true});
-    });
-  }
-  bar.addEventListener('click',event=>{
-    const k=event.target.closest('button')?.dataset.state;
-    if(choices.includes(k)){state=k;refresh();}
-  });
-  screen.addEventListener('living-activate',()=>{state=choices[(choices.indexOf(state)+1)%choices.length];refresh();});
-  $('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';refresh();});
-  $('copy').addEventListener('click',async()=>{
-    const text=$('prompt').textContent.trim(),extra=$('fallback');
-    try {await navigator.clipboard.writeText(text);$('copy-status').textContent=t('已复制提示词。');extra.hidden=true;}
-    catch {extra.hidden=false;extra.value=text;extra.focus();extra.select();$('copy-status').textContent=t('可在下方手动复制。');}
-  });
-  I.onChange(()=>{$('copy-status').textContent='';refresh();});
-  refresh();
-})();
-</script>
-</body></html>
+const $=id=>document.getElementById(id),{catalog,states}=LivingIcons;
+const query=new URLSearchParams(location.search);
+function read(key){try{return localStorage.getItem(key)}catch{return null}}
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+let zh=(query.get('lang')||read('living-icons-site-language'))==='zh-CN',
+dark=(query.get('theme')||read('li-surface')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark',
+item=catalog.find(i=>i.id===query.get('icon'))||catalog[0],
+state=states.includes(query.get('state'))?query.get('state'):item.defaultState;
+function add(parent,action){
+ const b=document.createElement('button');b.onclick=action;$(parent).append(b);return b;
+}
+const choices=catalog.map(i=>{
+ const b=add('shelf',()=>{item=i;render()});
+ b.innerHTML='<living-icon decorative reduced icon="'+i.id+'" size="'+(i.id==='cloud'?48:38)+'"></living-icon>';
+ return b;
+});
+const switches=states.map(s=>add('states',()=>{state=s;render()}));
+function size(){ $('hero').size=Math.min(item.id==='cloud'?320:232,$('stage').clientHeight*(item.id==='cloud'?1.22:.91),innerWidth*.86) }
+function render(){
+ const lang=zh?'zh-CN':'en', theme=dark?'dark':'light';
+ document.documentElement.lang=lang;document.body.classList.toggle('dark',dark);
+ $('language').textContent=zh?'EN':'中文';
+ $('theme').textContent=zh?(dark?'浅色':'深色'):(dark?'Light':'Dark');
+ $('studio').textContent=zh?'控制台 ↗':'Studio ↗';
+ const params=new URLSearchParams({lang,theme,icon:item.id,state});
+ $('studio').href='studio.html?'+params;
+ try{history.replaceState(null,'','?'+params)}catch{}
+ $('states').ariaLabel=zh?'状态':'State';$('shelf').ariaLabel=zh?'图标':'Icons';
+ const name=i=>zh?i.name:i.en;
+ document.querySelector('h2').textContent=name(item);
+ choices.forEach((b,j)=>{b.title=b.ariaLabel=name(catalog[j]);b.setAttribute('aria-pressed',catalog[j]===item);b.firstChild.theme=theme});
+ switches.forEach((b,j)=>{b.textContent=(zh?['静息','等待','处理中','完成','异常','禁用']:['Idle','Waiting','Active','Success','Error','Disabled'])[j];b.setAttribute('aria-pressed',states[j]===state)});
+ const hero=$('hero');hero.theme=theme;hero.icon=item.id;hero.state=state;hero.setAttribute('label',zh?item.labels[state]:item.en+' · '+switches[states.indexOf(state)].textContent);size();
+}
+$('hero').addEventListener('living-activate',()=>{state=states[(states.indexOf(state)+1)%(states.length-1)];render()});
+$('language').onclick=()=>{zh=!zh;render();save('living-icons-site-language',document.documentElement.lang)};
+$('theme').onclick=()=>{dark=!dark;render();save('li-surface',dark?'dark':'light')};
+addEventListener('resize',size);render();
+</script></body></html>
