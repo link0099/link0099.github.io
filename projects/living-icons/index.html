@@ -11,22 +11,21 @@
 }
 body{
  --paper:#f9f8f5;--ink:#202127;--sub:#5a606d;--muted:#6c6e76;
- --line:#303c541c;--pearl:#fff;--highlight:#77665b;--vapor:#869ac1;
- --silk-a:#637fac;--silk-b:#b78354;--silk-c:#9279a2;--silk-alpha:.53;
+ --line:#303c541c;
  --accent:#627494;--glass:#ffffff65;--edge:#fff9;--sh:#32415a;
  margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
  -webkit-font-smoothing:antialiased
 }
+body:not(.ready) :is(a,button,.landscape,#marker){transition:none}
 body.dark{
  --paper:#111319;--ink:#f4f2ec;--sub:#b6bac5;--muted:#a1a7b5;--line:#c0c7db26;
- --pearl:#fffaf2;--highlight:#ddc6a9;--vapor:#424e6b;
- --silk-a:#9cb6f0;--silk-b:#e8b790;--silk-c:#c5b4e8;--silk-alpha:.63;
+
  --glass:#e5edff09;--edge:#edf3ff19;--sh:#03060d;--accent:#bfcbdf;color-scheme:dark
 }
 ::selection{background:#9fb7dc50;color:var(--ink)}
 header,main,footer,.hero{width:min(1160px,86%);margin:auto}
-header,nav,.flex,footer,#states,#shelf,.signature,.row,.identity,.primary,.soft,.code-link{display:flex;align-items:center}
+header,nav,.flex,footer,#states,#shelf,.signature,.primary,.soft,.code-link{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:23px 0;position:relative;z-index:2}
 nav,.flex{gap:clamp(18px,2.45vw,38px)}
 nav,footer{font-size:14px;color:var(--sub)}
@@ -49,23 +48,35 @@ svg{display:block;flex:none}
 .dark .moon,body:not(.dark) .sun{display:none}
 #language{font-size:13px;min-width:24px}
 h1,h2,h3,p,figure{margin:0}
-.cover{position:relative;isolation:isolate;overflow:hidden}
-.cover::before{content:"";position:absolute;inset:0;z-index:-2;
- background:radial-gradient(ellipse 45% 70% at 75% 40%,#b5c5e33d,transparent),
- radial-gradient(ellipse 30% 80% at 100% 25%,#e8cdb93b,transparent),linear-gradient(132deg,#fff8,transparent 55%);
- mask-image:linear-gradient(black 70%,transparent)}
-.dark .cover::before{background:radial-gradient(ellipse 50% 77% at 76% 39%,#303b55a3,transparent),
- radial-gradient(ellipse 24% 68% at 100% 30%,#a0766638,transparent),linear-gradient(113deg,#070a106b,transparent)}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:var(--silk-alpha);pointer-events:none;
- mask-image:linear-gradient(90deg,transparent 17%,#0001 33%,#000 60%);overflow:visible}
+/* Light gathers at the horizon, behind the selected icon. */
+.cover{
+ position:relative;isolation:isolate;overflow:hidden;
+ --zenith:#eae9f8;--sky:#bbcde1;--haze:#ecc9be;--rose:#fff4e6;
+ --apricot:#ffdab5;--light:#fff7d9;--far:#b5a6ac;--ridge:#a4a5b5;
+ background:radial-gradient(ellipse 56% 66% at 82% 38%,#fcdfc834,transparent);
+}
+.dark .cover{
+ --zenith:#161824;--sky:#4b516f;--haze:#ad7583;--rose:#f8b099;
+ --apricot:#ee9970;--light:#ffdaaa;--far:#57415a;--ridge:#2a273d;
+ background:radial-gradient(ellipse 68% 67% at 80% 35%,#5343684a,transparent);
+}
+.landscape{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+ width:max(87vw,980px);height:clamp(538px,217%,753px);z-index:-2;
+ mask-image:radial-gradient(ellipse 52% 51% at 55% 51%,#000 5%,#000d 32%,#0007 59%,transparent 96%);
+ opacity:.83;transition:filter 1.15s var(--ease)
+}
+.dark .landscape{opacity:.76}
+.landscape:has(+ #hero[icon="cloud"][state="error"]){filter:grayscale(.88) sepia(.18) hue-rotate(172deg) brightness(.91)}
+.dark .landscape:has(+ #hero[icon="cloud"][state="error"]){filter:grayscale(.88) sepia(.24) hue-rotate(172deg) brightness(.66)}
+.cover:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23888' d='M0 0H160V160H0Z' filter='url(%23grain)'/%3E%3C/svg%3E");
+ opacity:.09;mask-image:radial-gradient(ellipse 60% 58% at 72% 42%,#000,transparent)
+}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;
  min-height:clamp(570px,76svh,780px);padding:48px 0 84px}
-.brand{min-width:0}
-.identity,.kicker{font-size:13px;color:var(--sub);line-height:1.6;letter-spacing:.045em}
-.identity{gap:13px;margin-bottom:20px}
-.identity:before,.kicker:before{content:"";display:inline-block;width:28px;height:1px;background:var(--highlight);opacity:.88}
-.kicker{display:flex;align-items:center;gap:11px;margin-bottom:16px}
-:lang(en) .identity,:lang(en) .kicker{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:550}
+.brand{min-width:0;z-index:1}
 h2{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.055em}
 h1{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;font-size:min(7.12vw,96px);line-height:1.1;letter-spacing:-.031em;word-spacing:.022em;font-weight:540;font-optical-sizing:auto;white-space:nowrap;margin-left:-.047em}
 .tag{font-size:clamp(20px,1.95vw,27px);font-weight:450;letter-spacing:-.03em;margin:23px 0 10px;line-height:1.45}
@@ -82,10 +93,10 @@ h1{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Aria
 figure{position:relative;text-align:center;min-width:0;--tone:135,166,223}
 #stage{display:grid;place-items:center;height:clamp(265px,33vh,354px);isolation:isolate;position:relative}
 #stage:before,#stage:after{content:"";position:absolute;z-index:-1;pointer-events:none;transition:background-color .6s}
-#stage:before{width:140%;height:180%;top:-39%;border-radius:50%;background-color:rgba(var(--tone),.34);mask-image:radial-gradient(closest-side,#0008,transparent)}
-.dark #stage:before{background-color:rgba(var(--tone),.36)}
-#stage:after{bottom:5%;height:5%;width:28%;border-radius:50%;filter:blur(7px);background:var(--sh);opacity:.19}
-.dark #stage:after{opacity:.48}
+#stage:before{width:140%;height:180%;top:-39%;border-radius:50%;background-color:rgba(var(--tone),.14);mask-image:radial-gradient(closest-side,#0008,transparent)}
+.dark #stage:before{background-color:rgba(var(--tone),.18)}
+#stage:after{bottom:5%;height:5%;width:26%;border-radius:50%;filter:blur(10px);background:var(--sh);opacity:.12}
+.dark #stage:after{opacity:.31}
 #hero{filter:drop-shadow(0 12px 17px #38445f1f) drop-shadow(0 1px 1px #424e6a0c)}
 .dark #hero{filter:drop-shadow(0 14px 22px #05081742) drop-shadow(0 0 32px rgba(var(--tone),.12))}
 #name{font-weight:500;font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:17px 0 4px}
@@ -140,16 +151,16 @@ footer{font-size:13px}
  header{padding:11px 0}nav{font-size:13px;gap:18px}
  .signature{font-size:26px;gap:7px}.seal{width:27px;height:27px}
  .hero,.story,.notes{grid-template-columns:1fr}
- .hero{text-align:center;gap:24px;min-height:auto;padding:clamp(28px,5vh,54px) 0 48px}
- .identity,.flex{justify-content:center}.identity{margin-bottom:10px;font-size:12px}
- .identity:before{display:none}
+ .hero{text-align:center;gap:24px;min-height:auto;padding:clamp(32px,5.8vh,60px) 0 48px}
+ .flex{justify-content:center}
  h1{font-size:clamp(42px,13.6vw,82px)}
  .tag{margin:10px 0 7px;font-size:20px}
  .intro,:lang(zh-CN) .intro{font-size:14px;line-height:1.7;max-width:min(355px,96%);margin:auto;text-wrap:balance}
  .flex{margin-top:19px;gap:23px;font-size:13px}
  .primary{min-height:42px;padding:0 17px 0 19px;gap:10px}
  #stage{height:clamp(164px,25svh,228px)}
- #silk{top:36%;height:52%;mask-image:linear-gradient(transparent,#000 28%,#000 80%,transparent)}
+ .landscape{width:max(152vw,580px);height:228%;mask-image:radial-gradient(ellipse 56% 47% at 52% 50%,#000 3%,#000d 33%,#0005 66%,transparent 93%)}
+ .cover:after{mask-image:radial-gradient(ellipse 78% 38% at 50% 62%,#000,transparent)}
  #stage:after{width:23%}
  #name,:lang(zh-CN) #name{margin:13px 0 0;font-size:16px}
  #states{font-size:13px;gap:16px}
@@ -159,13 +170,10 @@ footer{font-size:13px}
  .story{padding:48px 0;gap:22px}.story .description{font-size:16px}
  .notes{padding-bottom:50px;gap:26px}.notes article{padding-top:16px}
  .notes h3{margin-top:8px}.example{height:49px}
- .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#b5c5e33d,transparent)}
- .dark .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#303b55a3,transparent)}
 }
 @media(max-width:395px){
  nav{gap:14px}.code-link .ui{display:none}#states{gap:12px}
  #shelf living-icon{scale:.76}#shelf button{min-height:40px}
- .identity:lang(en){letter-spacing:.055em;font-size:10px}
 }
 @media(max-width:355px){
  nav{gap:11px}#shelf living-icon{scale:.68}.seal{width:24px}
@@ -178,7 +186,6 @@ footer{font-size:13px}
 @media(forced-colors:active){#states button[aria-pressed=true],#shelf button[aria-pressed=true]{outline:2px solid}}
 </style></head><body>
 <div class="cover">
-<svg id="silk" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none"></svg>
 <header>
 <a class="signature" href="https://link0099.github.io/" aria-label="Link">
 <svg class="seal" aria-hidden="true" viewBox="-24 -24 48 48">
@@ -198,7 +205,6 @@ footer{font-size:13px}
 </header>
 <section class="hero">
 <div class="brand">
-<p class="identity" data-copy="Link 原创设计 · 生命化极简主义|Living Minimalism by Link"></p>
 <h1>Living Icons</h1>
 <p class="tag" data-copy="形态极简，运动有生命。|Minimal in form. Alive in motion."></p>
 <p class="intro" data-copy="用光影描绘材质，用动作传达状态。
@@ -218,15 +224,59 @@ footer{font-size:13px}
  <button id="copy" aria-live="polite"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span id="copy-text" data-copy="复制提示词|Copy prompt"></span></button>
  </div>
 </dialog>
-<figure><div id="stage"><living-icon id="hero" action></living-icon></div>
+<figure><div id="stage">
+<svg class="landscape" aria-hidden="true" focusable="false" viewBox="0 0 1000 600" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--zenith)"/>
+      <stop offset=".4" stop-color="var(--sky)"/>
+      <stop offset=".57" stop-color="var(--haze)"/>
+      <stop offset=".665" stop-color="var(--apricot)"/>
+      <stop offset=".79" stop-color="var(--haze)"/>
+      <stop offset="1" stop-color="var(--paper)"/>
+    </linearGradient>
+    <radialGradient id="afterglow">
+      <stop stop-color="var(--light)"/>
+      <stop offset=".42" stop-color="var(--light)" stop-opacity=".4"/>
+      <stop offset="1" stop-color="var(--apricot)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2="0" y1="0" y2="1">
+      <stop stop-color="var(--ridge)"/>
+      <stop offset=".85" stop-color="var(--paper)"/>
+    </linearGradient>
+    <filter id="mist" x="-15%" y="-50%" width="130%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .026" numOctaves="4" seed="19" result="vapor"/>
+      <feDisplacementMap in="SourceGraphic" in2="vapor" scale="76" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="8 3"/>
+    </filter>
+    <filter id="soft-edge" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .017" numOctaves="3" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1000V600H0Z"/>
+  <ellipse cx="594" cy="379" rx="402" ry="141" fill="url(#afterglow)"/>
+  <g filter="url(#mist)">
+    <path fill="var(--rose)" opacity=".54" d="M483 329Q588 291 637 294T762 257Q817 236 922 238Q848 274 763 285T483 329ZM65 290Q170 281 248 312T431 362Q273 350 234 337T65 290Z"/>
+    <path fill="var(--light)" opacity=".4" d="M504 327Q603 300 649 300T824 263Q746 305 665 306T504 327ZM248 352T404 364Q287 352 212 346ZM507 376Q618 368 674 349T842 336Q623 375 507 376Z"/>
+    <path fill="var(--sky)" opacity=".55" d="M61 256Q280 312 298 330Q231 317 161 322ZM631 280Q696 240 782 218T980 195L947 225Q835 229 802 244T631 280Z"/>
+  </g>
+  <g filter="url(#soft-edge)">
+    <path fill="var(--far)" opacity=".59" d="M-15 297Q107 334 147 330C205 322 298 386 370 381Q418 375 468 399L544 411Q652 390 712 357T811 324Q885 286 1015 292V626H-15Z"/>
+    <path fill="url(#ridge)" opacity=".80" d="M-15 294C101 298 167 359 223 353C288 346 359 420 522 426C640 427 710 371 769 367Q792 368 849 343T1015 306V623H-15Z"/>
+    <path fill="var(--paper)" opacity=".58" d="M-15 369C126 319 216 405 348 414Q439 421 489 443C616 418 684 426 813 367Q885 335 1015 339V614H-15Z"/>
+  </g>
+</svg>
+<living-icon id="hero" action></living-icon></div>
 <figcaption id="name" aria-live="polite"></figcaption>
 <div id="states" role="group"></div><div id="shelf" role="group"></div></figure>
 </section>
 </div>
 <main>
 <section id="philosophy" class="story">
-<div><p class="kicker" data-copy="设计理念 · Living Minimalism|Design philosophy"></p><h2 data-copy="生命化极简主义|Living Minimalism"></h2></div>
-<p class="description" data-copy="我希望界面安静，图标却有自己的性格。在纸团里，同步时有光在云层间流动，失败时云朵变暗，落下细雨。这是我把有机轻拟物和生命化微交互放在一起的起点。|I want a quiet interface with icons that have a character of their own. In Paperball, light moves through a cloud during sync. If sync fails, the cloud darkens and rain begins to fall. That pairing of soft form and natural motion is the heart of Living Minimalism."></p>
+<h2 data-copy="生命化极简主义|Living Minimalism"></h2>
+<p class="description" data-copy="我希望界面安静，图标却有自己的性格。同步时，光在云层间流动。失败时，云朵暗下来，落一阵细雨。我把有机轻拟物和生命化微交互放在一起，就是从这朵云开始的。|I wanted a quiet interface where each icon had a character of its own. It started with a cloud. Light moves through it as it syncs. If the sync fails, the cloud darkens and a fine rain falls."></p>
 </section>
 <section class="notes">
 <article><div class="example"><living-icon decorative icon="paper" size="46"></living-icon><living-icon decorative icon="mail" size="46"></living-icon></div>
@@ -283,7 +333,7 @@ footer{font-size:13px}
   }
   const art = {
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
-      detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
+      detail:['已同步','等待同步…','正在同步…','已同步','同步失败','云同步不可用'],
       body:cloudSvg,
       motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.008,1.8,0,6]}},
     bulb: {name:'灵感灯', en:'Living Bulb', material:'浅琥珀 / 暖光', verb:'呼吸与发光', size:24, palette:'honey',
@@ -718,25 +768,6 @@ let zh=(query.get('lang')||read('living-icons-site-language'))==='zh-CN',
 dark=(query.get('theme')||read('li-surface')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark',
 item=catalog.find(i=>i.id===query.get('icon'))||catalog[0],
 state=item.states.includes(query.get('state'))?query.get('state'):item.defaultState;
-// Static curves share a common fold and spread towards the edge of the page.
-const silk=$('silk');
-function drawSilk(){
- const bands=[
-  {hue:'a',n:68,curve:t=>[680+110*t,520-16*t,370+650*t,520-241*t,325+350*t,788-140*t,635-470*t,1245+40*t,65+400*t,1510,12+280*t]},
-  {hue:'c',n:42,curve:t=>[831-60*t,505,482+160*t,578-148*t,530-80*t,920-65*t,496-175*t,1160+55*t,225+300*t,1510,85+346*t]},
-  {hue:'b',n:44,curve:t=>[790-90*t,520,280+340*t,670-108*t,444-70*t,945-55*t,472-176*t,1280+48*t,355+216*t,1510,170+114*t]}
- ];
- const paths=[];
- for(const {hue,n,curve} of bands){
-  for(let i=0;i<n;i++){
-   const t=i/(n-1),[y,x1,y1,x2,y2,x3,y3,x4,y4,x5,y5]=curve(t);
-   const d='M0 '+y+' C'+x1+' '+y1+' '+x2+' '+y2+' '+x3+' '+y3+' S'+x4+' '+y4+' '+x5+' '+y5;
-   paths.push('<path d="'+d+'" fill="none" stroke="var(--silk-'+hue+')" stroke-width="'+(i===0?1.1:.68)+'" opacity="'+(.035+.32*(1-t)**2)+'"/>');
-  }
- }
- silk.innerHTML=paths.join('');
-}
-drawSilk();
 const marker=document.createElement('span');
 marker.id='marker';marker.setAttribute('aria-hidden','true');
 function slide(){
@@ -822,4 +853,5 @@ $('copy').onclick=async()=>{
  catch{getSelection().selectAllChildren(prompt);$('copy-text').textContent=zh?'已选中，请复制':'Selected for copying'}
 };
 addEventListener('resize',size);render();if(location.hash==='#skill')$('use-skill').click();document.fonts.ready.then(slide);
+requestAnimationFrame(()=>document.body.classList.add('ready'));
 </script></body></html>
