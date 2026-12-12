@@ -66,14 +66,12 @@ h1,h2,h3,p,figure{margin:0}
 .identity:before,.kicker:before{content:"";display:inline-block;width:28px;height:1px;background:var(--highlight);opacity:.88}
 .kicker{display:flex;align-items:center;gap:11px;margin-bottom:16px}
 :lang(en) .identity,:lang(en) .kicker{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:550}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.055em}
-h1{font-size:min(8.2vw,110px);white-space:nowrap;line-height:1.07;margin-left:-.035em}
-h1 em{font-weight:400;letter-spacing:-.055em;background:linear-gradient(120deg,#464650,#626e88 62%,#998479);background-clip:text;-webkit-background-clip:text;color:transparent;padding-right:.08em}
-.dark h1 em{background-image:linear-gradient(116deg,#f5f2eb 5%,#cddaf2 50%,#d4c2bd 95%)}
+h2{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.055em}
+h1{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;font-size:min(7.12vw,96px);line-height:1.1;letter-spacing:-.031em;word-spacing:.022em;font-weight:540;font-optical-sizing:auto;white-space:nowrap;margin-left:-.047em}
 .tag{font-size:clamp(20px,1.95vw,27px);font-weight:450;letter-spacing:-.03em;margin:23px 0 10px;line-height:1.45}
 :lang(zh-CN) .tag{font-family:var(--serif);font-weight:500;letter-spacing:.07em}
-.intro,.description{max-width:41ch;color:var(--sub);font-size:16px;line-height:1.8;text-wrap:pretty}
-:lang(zh-CN) .intro{max-width:24em;letter-spacing:.02em;text-wrap:balance}
+.intro,.description{max-width:43ch;color:var(--sub);font-size:16px;line-height:1.8;text-wrap:balance}
+:lang(zh-CN) .intro{white-space:pre-line;max-width:25em;letter-spacing:.01em;text-wrap:balance}
 .flex{margin-top:32px;font-size:14px;font-weight:500}
 .primary{background:linear-gradient(#343843,#202128);color:var(--paper);padding:0 21px 0 23px;border-radius:99px;gap:16px;min-height:46px;box-shadow:inset 0 1px 1px #fff4,0 4px 9px #29334c17,0 12px 28px #29334c12}
 .dark .primary{background:linear-gradient(120deg,#fffcf7,#e1e7f3);box-shadow:inset 0 1px 1px white,0 4px 13px #0003,0 5px 32px #b6cdf119}
@@ -107,7 +105,7 @@ figure{position:relative;text-align:center;min-width:0;--tone:135,166,223}
 #shelf living-icon{pointer-events:none;flex-shrink:0;transition:transform .4s var(--ease)}
 #shelf button[aria-pressed=true] living-icon{transform:scale(1.09)}
 @media(hover:hover){#shelf button:hover living-icon{transform:translateY(-3px) scale(1.15)}}
-.story,.use{display:grid;grid-template-columns:42% 1fr;gap:10%;align-items:start}
+.story{display:grid;grid-template-columns:42% 1fr;gap:10%;align-items:start}
 .story{padding:clamp(58px,6vw,92px) 0 50px}
 h2{font-size:clamp(40px,4.1vw,56px)}
 :lang(zh-CN) h2{font-size:clamp(32px,3.2vw,46px);letter-spacing:.015em;line-height:1.25}
@@ -115,34 +113,37 @@ h2{font-size:clamp(40px,4.1vw,56px)}
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding-bottom:clamp(64px,7vw,108px)}
 .notes article{padding-top:22px;border-top:1px solid var(--line)}
 .notes h3{font-size:19px;font-weight:550;margin:15px 0 7px;letter-spacing:-.022em}
-.notes p,.use p{color:var(--sub);line-height:1.85;text-wrap:pretty}
+.notes p{color:var(--sub);line-height:1.85;text-wrap:pretty}
 .example{display:flex;align-items:center;gap:14px;height:58px}
 .example span{width:34px;height:1px;background:var(--line)}
-.use{padding:clamp(60px,7vw,100px) 0;clip-path:inset(0 -100vmax);background:#8e9db60e;box-shadow:0 0 0 100vmax #8e9db60e}
-
-
-.use .flex{margin-top:22px}
-.use blockquote{margin:0;color:var(--ink);font-family:var(--serif);font-size:24px;line-height:1.55;letter-spacing:-.015em}
-:lang(zh-CN) blockquote{font-size:21px;line-height:1.8;letter-spacing:.03em}
-#copy{color:var(--sub);gap:8px;font-size:14px}
-#copy:hover{color:var(--ink)}
-#skill h2{margin-bottom:20px}
+#skill{padding:clamp(22px,5vw,36px);width:min(470px,92vw);max-height:90svh;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:24px;box-shadow:0 26px 90px #05081133}
+#skill::backdrop{background:#0c0f195e;backdrop-filter:blur(9px)}
+body:has(dialog[open]){overflow:hidden}
+#skill h2{font:600 clamp(22px,4vw,28px)/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.035em;margin:0 36px 12px 0}
+#close-skill{position:absolute;top:16px;right:16px;width:38px;border-radius:50%;min-height:38px;background:var(--line)}
+#skill .help{color:var(--sub);font-size:14px;line-height:1.8}
+.guide{display:inline-flex;font-size:14px;color:var(--ink);font-weight:550}
+.examples{display:flex;gap:22px;margin:12px 0 10px;font-size:14px}
+.examples button{color:var(--sub);border-bottom:2px solid transparent}
+.examples button[aria-pressed=true]{color:var(--ink);border-color:currentColor}
+.sample-copy{padding:18px 18px 10px;background:var(--line);border-radius:14px;font-size:14px;line-height:1.8}
+#copy{gap:8px;color:var(--ink);font-weight:550;margin-top:6px}
 footer{font-size:13px}
 
 @media(min-width:761px) and (max-width:1040px){
  #shelf{padding:5px;border-radius:19px}#shelf button{border-radius:14px}
  #shelf living-icon{scale:.84}#states{font-size:13px;gap:12px}
- .hero{gap:3%}.intro{font-size:15px}.story,.use{gap:6%}
+ .hero{gap:3%}.intro{font-size:15px}.story{gap:6%}
 }
 @media(max-width:900px){header,main,footer,.hero{width:90%}}
 @media(max-width:760px){
  header{padding:11px 0}nav{font-size:13px;gap:18px}
  .signature{font-size:26px;gap:7px}.seal{width:27px;height:27px}
- .hero,.story,.use,.notes{grid-template-columns:1fr}
+ .hero,.story,.notes{grid-template-columns:1fr}
  .hero{text-align:center;gap:24px;min-height:auto;padding:clamp(28px,5vh,54px) 0 48px}
  .identity,.flex{justify-content:center}.identity{margin-bottom:10px;font-size:12px}
  .identity:before{display:none}
- h1{font-size:clamp(48px,15.6vw,86px)}
+ h1{font-size:clamp(42px,13.6vw,82px)}
  .tag{margin:10px 0 7px;font-size:20px}
  .intro,:lang(zh-CN) .intro{font-size:14px;line-height:1.7;max-width:min(355px,96%);margin:auto;text-wrap:balance}
  .flex{margin-top:19px;gap:23px;font-size:13px}
@@ -155,11 +156,9 @@ footer{font-size:13px}
  #shelf{margin-top:19px;border-radius:20px;padding:5px}
  #shelf button{width:min(9.6vw,46px);border-radius:14px}
  #shelf living-icon{scale:.86}
- .story,.use{padding:48px 0;gap:22px}.story .description{font-size:16px}
+ .story{padding:48px 0;gap:22px}.story .description{font-size:16px}
  .notes{padding-bottom:50px;gap:26px}.notes article{padding-top:16px}
  .notes h3{margin-top:8px}.example{height:49px}
- .use .flex{justify-content:flex-start;margin-top:12px}
- .use blockquote,:lang(zh-CN) blockquote{font-size:19px}
  .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#b5c5e33d,transparent)}
  .dark .cover::before{background:radial-gradient(ellipse 86% 42% at 50% 58%,#303b55a3,transparent)}
 }
@@ -176,7 +175,7 @@ footer{font-size:13px}
  .hero{padding-top:20px;gap:15px}#shelf{margin-top:10px}.flex{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){h1 em{color:CanvasText}#states button[aria-pressed=true],#shelf button[aria-pressed=true]{outline:2px solid}}
+@media(forced-colors:active){#states button[aria-pressed=true],#shelf button[aria-pressed=true]{outline:2px solid}}
 </style></head><body>
 <div class="cover">
 <svg id="silk" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none"></svg>
@@ -200,12 +199,25 @@ footer{font-size:13px}
 <section class="hero">
 <div class="brand">
 <p class="identity" data-copy="Link 原创设计 · 生命化极简主义|Living Minimalism by Link"></p>
-<h1>Living <em>Icons</em></h1>
+<h1>Living Icons</h1>
 <p class="tag" data-copy="形态极简，运动有生命。|Minimal in form. Alive in motion."></p>
-<p class="intro" data-copy="用光影描绘材质，用动作传达状态。每个图标都有自己的回应方式。|A family of animated icons shaped by soft light. Each object responds to your touch in its own way."></p>
-<div class="flex"><a class="primary" id="studio" href="studio.html"><span data-copy="打开控制台|Open Studio"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<a class="soft" href="#skill"><span data-copy="使用 Skill|Use the Skill"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a></div>
+<p class="intro" data-copy="用光影描绘材质，用动作传达状态。
+让 Skill 按场景判断，或自己定义每种状态。|Describe an interaction. Living Icons can infer its states or animate the ones you choose."></p>
+<div class="flex"><button class="primary" id="use-skill" aria-haspopup="dialog" aria-controls="skill"><span data-copy="使用 Skill|Use the Skill"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<a class="soft" id="studio" href="studio.html"><span data-copy="打开控制台|Open Studio"></span><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
 </div>
+<dialog id="skill" aria-labelledby="skill-title">
+ <form method="dialog"><button id="close-skill" value="close" autofocus><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+ <h2 id="skill-title" data-copy="使用 Living Icons|Use Living Icons"></h2>
+ <p class="help" data-copy="首次使用时，先把 Skill 安装到你的 AI 编程工具。新建会话，粘贴下方示例即可开始。|Install the skill in your coding agent, then paste an example into a new chat."></p>
+ <a class="soft guide" href="https://github.com/link0099/living-icons#use-it-with-an-agent" target="_blank" rel="noopener" data-copy="查看安装说明 ↗|Installation guide ↗"></a>
+ <div class="examples" role="group"><button id="inferred" aria-pressed="true" data-copy="自动判断|Automatic"></button><button id="manual" aria-pressed="false" data-copy="自定义状态|Custom states"></button></div>
+ <div class="sample-copy">
+ <p id="prompt" data-copy="用 $living-icons 设计一个 24 px 的收藏图标。收藏只保存在本地，点一次收藏，再点一次取消。请按场景判断需要几种状态，给我看深浅主题的动效预览。|Use $living-icons to design a 24 px favorite icon. Favorites are local. Tap to save and tap again to remove. Infer the states from this interaction and preview both light and dark themes."></p>
+ <p id="custom-prompt" hidden data-copy="用 $living-icons 设计一个 24 px 的收藏图标，按顺序展示 4 种状态：未收藏、提交中、已收藏、提交失败。通过心形自身的变化表达状态，给我看交互预览。|Use $living-icons for a 24 px favorite icon with four states in order — not saved, saving, saved, and save failed. Express each state through the heart itself and show an interactive preview."></p>
+ <button id="copy" aria-live="polite"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span id="copy-text" data-copy="复制提示词|Copy prompt"></span></button>
+ </div>
+</dialog>
 <figure><div id="stage"><living-icon id="hero" action></living-icon></div>
 <figcaption id="name" aria-live="polite"></figcaption>
 <div id="states" role="group"></div><div id="shelf" role="group"></div></figure>
@@ -224,17 +236,14 @@ footer{font-size:13px}
 <article><div class="example"><living-icon decorative icon="heart" size="44"></living-icon><span></span><living-icon decorative icon="heart" state="success" size="44"></living-icon></div>
 <h3 data-copy="让场景决定状态|Follow the task"></h3><p data-copy="本地收藏只需区分未收藏和已收藏。点一下，心形轻轻回弹，变得饱满。云同步则需要让人看出等待、同步、完成与失败。|A local favorite only needs two states. Tap it and the heart springs into a fuller shape. Cloud sync also needs to show a queue, progress and failure."></p></article>
 </section>
-<section id="skill" class="use"><div><p class="kicker">Living Icons Skill</p><h2 data-copy="从场景开始设计|Start with a task"></h2><p data-copy="安装 Living Icons Skill，告诉你的 AI 编程工具图标用在哪里，需要表达哪些状态。|Install the Living Icons Skill in your coding agent. Tell it where the icon lives and which states matter."></p>
-<a class="soft" href="https://github.com/link0099/living-icons#use-it-with-an-agent" data-copy="查看安装说明 ↗|Installation guide ↗"></a></div>
-<div><blockquote id="prompt" data-copy="“用 $living-icons 设计一个 24 px 的收藏图标。点击后心形轻轻回弹，再点恢复原状。给我看深浅两种背景下的效果。”|“Use $living-icons for a 24 px favorite button. Let the heart spring gently when saved and settle back on the next tap. Show it on light and dark surfaces.”"></blockquote><div class="flex"><button id="copy"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span id="copy-text" data-copy="复制提示词|Copy prompt"></span></button></div></div></section>
 </main>
 <footer><span>Living Icons © Link</span><a href="#" data-copy="回到顶部 ↑|Back to top ↑"></a></footer>
-<script id="li-runtime">/* Living Icons 1.4.2 · SVG Web Component · no runtime dependencies. */
+<script id="li-runtime">/* Living Icons 1.5.0 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.2';
+  const VERSION = '1.5.0';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -671,13 +680,20 @@ footer{font-size:13px}
     version:VERSION, states, stateText, limits:numeric,
     // Bind any number of named business states to physical poses and accessible copy.
     bindScene(element, mapping){
-      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
-        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
-        return [name,{pose,label}];
-      }));
+      const entries=new Map();
+      const rows=Array.isArray(mapping)?mapping:Object.entries(mapping).map(([id,entry])=>({...entry,id}));
+      const base=element.motion||{};
+      const tunes=rows.some(row=>row?.motion);
+      if(!rows.length)throw new TypeError('Expected one or more states');
+      for(const {id,pose,label,motion} of rows){
+        if(typeof id!=='string'||!id.trim()||entries.has(id)||!states.includes(pose)||
+          typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+id);
+        entries.set(id,{pose,label,motion:clean({[pose]:motion})[pose]});
+      }
       return name=>{
         const entry=entries.get(name);
         if(!entry)throw new RangeError('Unknown state: '+name);
+        if(tunes)element.motion={...base,[entry.pose]:{...base[entry.pose],...entry.motion}};
         element.label=entry.label;
         element.state=entry.pose;
       };
@@ -780,10 +796,30 @@ $('hero').addEventListener('living-update-complete',()=>{
 $('hero').addEventListener('living-activate',()=>{state=item.states[(item.states.indexOf(state)+1)%item.states.length];render()});
 $('language').onclick=()=>{zh=!zh;render();save('living-icons-site-language',document.documentElement.lang)};
 $('theme').onclick=()=>{dark=!dark;render();save('li-surface',dark?'dark':'light')};
+function example(custom){
+ $('inferred').setAttribute('aria-pressed',!custom);
+ $('manual').setAttribute('aria-pressed',custom);
+ $('prompt').hidden=custom;
+ $('custom-prompt').hidden=!custom;
+ $('copy-text').textContent=zh?'复制提示词':'Copy prompt';
+}
+$('inferred').onclick=()=>example(false);
+$('manual').onclick=()=>example(true);
+$('use-skill').onclick=()=>{
+ $('close-skill').ariaLabel=zh?'关闭':'Close';
+ $('skill').querySelector('.examples').ariaLabel=zh?'示例类型':'Examples';
+ example($('prompt').hidden);
+ $('skill').showModal();
+};
+$('skill').onclick=e=>{
+ if(e.target!==$('skill'))return;
+ const b=e.target.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close();
+};
 $('copy').onclick=async()=>{
- const prompt=$('prompt');
- try{await navigator.clipboard.writeText(prompt.textContent.slice(1,-1));$('copy-text').textContent=zh?'已复制':'Copied'}
+ const prompt=$('prompt').hidden?$('custom-prompt'):$('prompt');
+ try{await navigator.clipboard.writeText(prompt.textContent);$('copy-text').textContent=zh?'已复制':'Copied'}
  catch{getSelection().selectAllChildren(prompt);$('copy-text').textContent=zh?'已选中，请复制':'Selected for copying'}
 };
-addEventListener('resize',size);render();document.fonts.ready.then(slide);
+addEventListener('resize',size);render();if(location.hash==='#skill')$('use-skill').click();document.fonts.ready.then(slide);
 </script></body></html>
