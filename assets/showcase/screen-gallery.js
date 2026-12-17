@@ -1,5 +1,5 @@
 // Product pages use matching pairs of light and dark screenshots.
-export function mountScreens(product) {
+export function mountScreens(product, render) {
   const root = document.documentElement;
   const tabs = [...document.querySelectorAll('[data-view]')];
   const captions = document.querySelectorAll('[data-caption]');
@@ -16,7 +16,8 @@ export function mountScreens(product) {
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab === next)));
     captions.forEach(caption => { caption.hidden = caption.dataset.caption !== name; });
     next.parentElement.setAttribute('aria-label', t('选择界面','Choose a view'));
-    if (preview.getAttribute('src') !== url) preview.src = url;
+    if (render) render(preview, name, url);
+    else if (preview.getAttribute('src') !== url) preview.src = url;
     preview.alt = product + ' · ' + (next.querySelector('.full') || next).textContent + t('（模拟数据）',' (simulated data)');
   }
 

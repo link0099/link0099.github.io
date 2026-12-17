@@ -1,8 +1,9 @@
-import {mountScreens} from '/assets/showcase/screen-gallery.js';
+import {mountScreens} from '/assets/showcase/screen-gallery.js?v=2';
 
 const root = document.documentElement;
 const $ = selector => document.querySelector(selector);
 const contact = $('#contact');
+const trial = $('#trial');
 
 function paintTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -20,18 +21,143 @@ $('#theme').addEventListener('click', () => {
   paintTheme();
   showExcerpt();
 });
-$('#trial').addEventListener('click', () => contact.showModal());
-contact.addEventListener('click', event => { if (event.target === contact) contact.close(); });
+function placeContact() {
+  const rect = trial.getBoundingClientRect();
+  const viewport = root.clientWidth;
+  const width = Math.min(244, viewport - 24);
+  const center = rect.left + rect.width / 2;
+  const left = Math.max(12, Math.min(center - width / 2, viewport - width - 12));
+  contact.style.setProperty('--left', left + 'px');
+  contact.style.setProperty('--top', (rect.bottom + 10) + 'px');
+  contact.style.setProperty('--arrow', (center - left - 1) + 'px');
+}
+
+if ('showPopover' in contact) {
+  contact.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open') placeContact();
+  });
+} else {
+  // Older WebViews without native light dismissal.
+  const toggle = open => {
+    if (open) placeContact();
+    contact.toggleAttribute('data-open', open);
+    trial.setAttribute('aria-expanded', String(open));
+  };
+  trial.addEventListener('click', () => toggle(!contact.hasAttribute('data-open')));
+  document.addEventListener('click', event => {
+    if (!contact.contains(event.target) && !trial.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') toggle(false);
+  });
+}
+// The header sticks to the top, so scrolling never changes the anchor position.
+window.addEventListener('resize', () => {
+  if (contact.getClientRects().length) placeContact();
+});
 paintTheme();
-mountScreens('Tidex');
+
+// The inline images make every selection independent of the current connection.
+// Keep the same view visible while the browser decodes the full-size capture.
+const shots = [...document.querySelectorAll('[data-quick]')];
+const tabs = [...document.querySelectorAll('[data-view]')];
+const connection = navigator.connection;
+const conserveData = connection?.saveData || /2g/.test(connection?.effectiveType);
+const standard = url => url.replace('screens/', 'screens/standard/');
+const source = name => './screens/' + name + '-' + root.dataset.theme + '.webp';
+const suitedToDisplay = url => {
+  const width = $('#demo').clientWidth * (window.devicePixelRatio || 1);
+  return conserveData || width <= 1600 ? standard(url) : url;
+};
+
+let generation = 0;
+let warmTimer;
+let renderTimer;
+const warmed = new Map();
+function warm(url) {
+  if (warmed.has(url)) return warmed.get(url);
+  const image = new Image();
+  image.fetchPriority = 'low';
+  image.decoding = 'async';
+  warmed.set(url, image);
+  image.onerror = () => warmed.delete(url);
+  image.src = url;
+  return image;
+}
+
+// Fetch one light file at a time in the background and stop on a theme change.
+function warmOthers(active, version) {
+  if (conserveData || document.hidden || generation !== version) return;
+  const other = tabs.find(tab => {
+    const name = tab.dataset.view;
+    return name !== active && !warmed.has(standard(source(name)));
+  });
+  if (!other) return;
+  const next = warm(standard(source(other.dataset.view)));
+  next.addEventListener('load', () => warmOthers(active, version), {once:true});
+}
+
+function render(preview, name, url) {
+  const target = suitedToDisplay(url);
+  if (preview.getAttribute('src') === target && preview.classList.contains('ready')) return;
+  const version = ++generation;
+  clearTimeout(renderTimer);
+  clearTimeout(warmTimer);
+  shots.forEach(shot => { shot.hidden = shot.dataset.quick !== name; });
+  preview.classList.remove('ready');
+
+  const small = standard(url);
+  const warmedShot = warmed.get(small);
+  const isWarm = warmedShot?.complete && warmedShot.naturalWidth;
+  async function load(src) {
+    // Decode off-screen. A late response must never replace a newer selection.
+    const image = new Image();
+    image.fetchPriority = 'high';
+    image.src = src;
+    try {
+      await image.decode();
+    } catch {
+      if (version === generation && src !== small && !isWarm) return load(small);
+      return;
+    }
+    if (version !== generation) return;
+    preview.src = src;
+    preview.classList.add('ready');
+    if (src === small && target !== small && isWarm) {
+      renderTimer = setTimeout(() => load(target), 160);
+    } else {
+      warmTimer = setTimeout(() => warmOthers(name, version), 150);
+    }
+  }
+
+  if (isWarm) load(small);
+  else if (version === 1) load(target);
+  else renderTimer = setTimeout(() => load(target), 60);
+}
+
+if (!conserveData) {
+  for (const tab of tabs) {
+    tab.addEventListener('pointerenter', () => {
+      if (tab.getAttribute('aria-pressed') !== 'true') warm(standard(source(tab.dataset.view)));
+    });
+  }
+}
+mountScreens('Tidex', render);
 
 // The question and the matching close-up use the same index and screenshot set.
 const questions = [...document.querySelectorAll('.question button')];
 const excerpts = [...document.querySelectorAll('.excerpt')];
 function showExcerpt() {
   const image = $('.excerpt:not([hidden]) img');
-  const src = './screens/' + image.dataset.screen + '-' + root.dataset.theme + '.webp';
-  if (image.getAttribute('src') !== src) image.src = src;
+  const src = suitedToDisplay(source(image.dataset.screen));
+  if (image.getAttribute('src') !== src) {
+    const fallback = shots.find(shot => shot.dataset.quick === image.dataset.screen && shot.classList.contains(root.dataset.theme));
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = fallback.src;
+    };
+    image.src = src;
+  }
 }
 
 questions.forEach((button, index) => {
@@ -49,57 +175,9 @@ questions.forEach((button, index) => {
 });
 showExcerpt();
 
-const links = [...document.querySelectorAll('nav a')];
-const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
-let lastChapter = -1;
-function highlightChapter() {
-  const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 3;
-  let current = 0;
-  chapters.forEach((section, i) => {
-    if ((atEnd && window.scrollY > 0) || section.getBoundingClientRect().top <= window.innerHeight * .33) current = i;
-  });
-  if (lastChapter === current) return;
-  lastChapter = current;
-  links.forEach((link, i) => {
-    if (i === current) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
+const header = $('header');
+function updateHeader() {
+  header.classList.toggle('stuck', window.scrollY > 2);
 }
-window.addEventListener('scroll', highlightChapter, {passive:true});
-window.addEventListener('resize', highlightChapter);
-highlightChapter();
-
-// Interpolate two cubic curves per swell. Render once and let the SVG scale with the page.
-function drawTide() {
-  const group = $('#waves');
-  function curve(start, end, position) {
-    const p = start.map((n, i) => Math.round(n + (end[i] - n) * position));
-    return 'M0 ' + p[0] + ' C' + p.slice(1,7).join(' ') + ' S' + p.slice(7).join(' ');
-  }
-  function path(d, opacity, fill) {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    line.setAttribute('d', d);
-    line.setAttribute('opacity', opacity);
-    if (fill) line.setAttribute('fill','url(#water)');
-    else {
-      line.setAttribute('stroke','url(#foam)');
-      line.setAttribute('stroke-width','.95');
-    }
-    group.append(line);
-  }
-  function swell(crest, foot, strength) {
-    path(curve(crest,foot,0) + ' V750H0Z', strength, true);
-    for (let i=0; i<48; i++) {
-      const t = i/48;
-      const alpha = i === 0 ? .69 : (.26 - .22*t);
-      path(curve(crest,foot,t*(.5 + t*.5)), strength*alpha);
-    }
-  }
-  swell([236, 237,68, 341,461, 736,456, 1318,69, 1600,182],
-        [330, 234,388, 366,327, 770,515, 1262,340, 1600,390], .47);
-  swell([132, 248,203, 277,485, 762,423, 1412,130, 1600,264],
-        [400, 213,275, 335,434, 775,452, 1395,525, 1600,165], .83);
-  swell([380, 121,229, 402,391, 828,484, 1337,487, 1600,129],
-        [516, 198,395, 361,381, 841,528, 1429,253, 1600,495], .54);
-}
-drawTide();
+window.addEventListener('scroll', updateHeader, {passive:true});
+updateHeader();
