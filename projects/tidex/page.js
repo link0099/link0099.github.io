@@ -19,7 +19,6 @@ $('#theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('tidex.theme', root.dataset.theme); } catch {}
   paintTheme();
-  showExcerpt();
 });
 function placeContact() {
   const rect = trial.getBoundingClientRect();
@@ -143,37 +142,6 @@ if (!conserveData) {
   }
 }
 mountScreens('Tidex', render);
-
-// The question and the matching close-up use the same index and screenshot set.
-const questions = [...document.querySelectorAll('.question button')];
-const excerpts = [...document.querySelectorAll('.excerpt')];
-function showExcerpt() {
-  const image = $('.excerpt:not([hidden]) img');
-  const src = suitedToDisplay(source(image.dataset.screen));
-  if (image.getAttribute('src') !== src) {
-    const fallback = shots.find(shot => shot.dataset.quick === image.dataset.screen && shot.classList.contains(root.dataset.theme));
-    image.onerror = () => {
-      image.onerror = null;
-      image.src = fallback.src;
-    };
-    image.src = src;
-  }
-}
-
-questions.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-expanded') === 'true') return;
-    questions.forEach((item, i) => {
-      const active = index === i;
-      item.setAttribute('aria-expanded',String(active));
-      item.setAttribute('aria-disabled',String(active));
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
-      excerpts[i].hidden = !active;
-    });
-    showExcerpt();
-  });
-});
-showExcerpt();
 
 const header = $('header');
 function updateHeader() {

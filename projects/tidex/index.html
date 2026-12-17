@@ -19,9 +19,9 @@
       if (theme === 'dark' || theme === 'light') html.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="./product.css?v=5">
+  <link rel="stylesheet" href="./product.css?v=6">
   <link rel="modulepreload" href="/assets/showcase/screen-gallery.js?v=2">
-  <script type="module" src="./page.js?v=5"></script>
+  <script type="module" src="./page.js?v=6"></script>
 </head>
 <body id="overview">
   <header>
@@ -91,90 +91,32 @@
         </figure>
       </section>
     </div>
-    <section id="assist" class="chapter" aria-labelledby="assist-title">
-      <div class="assist-intro">
-        <h2 id="assist-title">把盘后的整理交给 AI</h2>
-        <p>通过 Tidex CLI 连接 Codex、Claude Code 等本机助手。首次连接只读，授权并在助手中确认计划后，任务会在每个交易日执行。</p>
-        <dl class="schedule">
-          <div><dt>18:00</dt><dd>更新个股行情、资金切换、新股日程等 9 项数据。</dd></div>
-          <div><dt>21:00</dt><dd>按指定来源补全个股题材，保留手动修改。</dd></div>
+    <div class="after-close">
+      <section id="assist" aria-labelledby="assist-title">
+        <h2 id="assist-title">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M10 3c1.4 6.6 2.4 7.6 9 9-6.6 1.4-7.6 2.4-9 9-1.4-6.6-2.4-7.6-9-9 6.6-1.4 7.6-2.4 9-9Z"/><path d="M19 1v6m-3-3h6" stroke-linecap="round"/></svg>
+          AI 协助
+        </h2>
+        <p>用 Tidex CLI 连接 Codex 或 Claude Code。</p>
+        <dl>
+          <div><dt>18:00</dt><dd>更新行情、新股日程等 9 项数据。</dd></div>
+          <div><dt>21:00</dt><dd>按指定来源补齐题材，保留手动修改。</dd></div>
         </dl>
-        <small>Tidex CLI 不读写复盘笔记和交易记录。</small>
-      </div>
-      <figure class="receipt">
-          <svg class="assist-wave" aria-hidden="true" viewBox="0 0 300 158" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <defs>
-          <linearGradient id="assistFading"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".28" stop-color="currentColor"/><stop offset=".72" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
-          <linearGradient id="assistShell" x2=".28" y2="1"><stop stop-color="#b6deff"/><stop offset=".48" stop-color="#80baff"/><stop offset="1" stop-color="#4583ec"/></linearGradient>
-          <linearGradient id="assistVisor" x2="0" y2="1"><stop stop-color="#173362"/><stop offset="1" stop-color="#112342"/></linearGradient>
-          <path id="assistSpark" d="M0-9C1-3.2 3.2-1 9 0 3.2 1 1 3.2 0 9-1 3.2-3.2 1-9 0-3.2-1-1-3.2 0-9Z"/>
-          </defs>
-          <g stroke="url(#assistFading)" stroke-width=".85" opacity=".22">
-          <path d="M0 81Q40 84 73 64T151 65T230 54T302 71"/>
-          <path d="M0 85Q40 87 73 70T151 69T230 60T302 75"/>
-          <path d="M0 89Q40 90 73 76T151 73T230 66T302 79"/>
-          <path d="M0 69Q40 68 73 82T151 85T230 92T302 79"/>
-          <path d="M0 73Q40 71 73 88T151 89T230 98T302 83"/>
-          <path d="M0 77Q40 74 73 94T151 93T230 104T302 87"/>
-          </g>
-          <path d="M84 79H130M166 79H208" stroke-dasharray="2 6" stroke-width="1.6" opacity=".78"/>
-          <g transform="translate(58 79) scale(1.08) translate(-58 -79)">
-          <rect x="36" y="57" width="44" height="44" rx="11" fill="#27282e" stroke="#ffffff" stroke-opacity=".16"/>
-          <path d="M45 69h26l-3.5 5.8H60v16h-5.6v-16H45z" fill="#f4f6f7" stroke="none"/>
-          </g>
-          <path class="assist-tick" d="m140 79 5.4 5.5 10.8-12" stroke-width="3.4"/>
-          <g class="assist-agent" stroke="none" transform="translate(215 57)">
-          <path d="M0 20C0 6 9 1 25 1s25 5 25 19v3c0 13-9 18-24 18h-5l-10 6c-1.4.8-2.6-.1-2.4-1.6L10 38C3 35 0 30 0 23Z" fill="url(#assistShell)"/>
-          <path d="M6 20c0-8 6-11 19-11s19 3 19 11v2c0 8-6 11-19 11S6 30 6 22Z" fill="url(#assistVisor)"/>
-          <path class="eyes" d="M17 18v6m14-6v6" stroke="#bceaff" stroke-width="4.2"/>
-          <use href="#assistSpark" transform="translate(49 -1)" fill="currentColor"/>
-          <use href="#assistSpark" transform="translate(58 9) scale(.46)" fill="currentColor"/>
-          </g>
-          </svg>
-        <figcaption>今日记录<span>12 月 11 日 · 模拟数据</span></figcaption>
-        <ul>
-          <li><time>21:06</time><strong>修改影响题材</strong><span>修改 18 只，保留 40 只</span></li>
-          <li><time>21:00</time><strong>读取题材个股</strong><span>读取 58 只候选个股</span></li>
-          <li><time>18:00</time><strong>更新行情</strong><span>已更新 9 项</span></li>
-        </ul>
-      </figure>
-    </section>
-    <section id="walkthrough" class="chapter" aria-labelledby="example-title">
-      <div class="chapter-head">
-        <h2 id="example-title">收盘后，复盘这三件事</h2>
-        <span>12 月 11 日 · 模拟行情</span>
-      </div>
-      <div class="story">
-        <div class="questions">
-          <div class="question">
-            <h3><button type="button" id="ask-sentiment" aria-controls="answer-sentiment" aria-expanded="true" aria-disabled="true">短线情绪回暖了吗？</button></h3>
-            <p id="answer-sentiment">今天有 58 只个股涨停，比昨天多了 13 只。连板股从 13 只增至 16 只，封板率也从 69% 升到 75%。</p>
-          </div>
-          <div class="question">
-            <h3><button type="button" id="ask-themes" aria-controls="answer-themes" aria-expanded="false">哪些题材正在走强？</button></h3>
-            <p id="answer-themes" hidden>过去三个交易日，算力题材的涨停股从 6 只增至 12 只，机器人题材从 12 只降至 8 只。</p>
-          </div>
-          <div class="question">
-            <h3><button type="button" id="ask-review" aria-controls="answer-review" aria-expanded="false">下个交易日，重点看什么？</button></h3>
-            <p id="answer-review" hidden>云柯科技走出 5 连板，算力题材里有多少首板股能晋级二板？写进隔日计划，下个交易日打开首页就能回看。</p>
-          </div>
-        </div>
-        <div class="details" aria-live="polite">
-          <figure class="excerpt sentiment">
-            <div class="crop"><img loading="lazy" fetchpriority="low" data-screen="sentiment" width="3072" height="1792" alt="对照涨停、连板家数和封板率"></div>
-            <figcaption>短线情绪 · 近七个交易日</figcaption>
-          </figure>
-          <figure class="excerpt themes" hidden>
-            <div class="crop"><img loading="lazy" fetchpriority="low" data-screen="themes" width="3072" height="1792" alt="对照近三日的题材强弱"></div>
-            <figcaption>题材轮动 · 题材运行</figcaption>
-          </figure>
-          <figure class="excerpt review" hidden>
-            <div class="crop"><img loading="lazy" fetchpriority="low" data-screen="review" width="3072" height="1792" alt="对照复盘笔记与隔日交易计划"></div>
-            <figcaption>复盘计划 · 隔日交易计划</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+        <small>默认只读，授权并确认计划后按交易日执行。<span>CLI 不读写复盘笔记和交易记录。</span></small>
+      </section>
+      <section id="walkthrough" aria-labelledby="example-title">
+        <h2 id="example-title">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8"/><path d="m17.75 2.75 3.5 3.5L12 15.5l-4.5 1 1-4.5Z"/></svg>
+          复盘示例
+          <span>12 月 11 日 · 模拟行情</span>
+        </h2>
+        <dl>
+          <div><dt>短线情绪</dt><dd>58 只涨停，封板率从 69% 升至 75%。</dd></div>
+          <div><dt>题材轮动</dt><dd>三天内，算力涨停股从 6 只增至 12 只。</dd></div>
+          <div><dt>隔日计划</dt><dd>算力首板股里，明天有几只晋级二板？</dd></div>
+        </dl>
+      </section>
+    </div>
   </main>
   <footer>
     <div class="signature"><img width="26" height="26" alt="" src="/assets/portfolio/tidex.png">Tidex</div>
